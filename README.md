@@ -17,5 +17,6 @@
 
 - [Как устроен сайт, как добавить урок или курс и как опубликовать изменения](CONTRIBUTING.md)
 - [Правила для ИИ, который редактирует репозиторий](AGENTS.md)
+- [Как подключить домен «крутой-учитель.рф» к GitHub Pages](CONTRIBUTING.md#как-подключить-свой-домен)
 
 Для первой публикации на GitHub откройте **Settings → Pages**. В разделе **Build and deployment** выберите **Deploy from a branch**, ветку **main**, папку **/(root)** и нажмите **Save**. После успешной сборки адрес появится в этих же настройках. Следующие изменения в ветке `main` будут публиковаться автоматически. [Инструкция GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
