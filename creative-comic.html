@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модуль 3. Комикс. История и раскадровка · Информатика</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<article class="lesson">
+<header class="lesson-header">
+<p class="lesson-path"><a href="creative-ai.html">Все уроки курса «Нейросети для творчества»</a></p>
+<h1><span class="lesson-label">Тема урока</span>Модуль 3. Комикс. История и раскадровка</h1>
+<p class="lesson-goal"><strong>Цель урока</strong> Придумать законченную историю и показать её в трёх или четырёх связанных кадрах.</p>
+<p class="lesson-goal"><strong>Понадобится</strong> Лист бумаги или редактор для рисования, черновик для сюжета и доступ к ИИ, если захочешь проверить историю или попробовать создать первый кадр.</p>
+</header>
+<nav class="lesson-contents" aria-labelledby="lesson-contents">
+<h2 id="lesson-contents">Содержание · 40 минут</h2>
+<ol>
+<li><a href="#idea">Придумай историю</a> — 8 мин</li>
+<li><a href="#panels">Разложи события по кадрам</a> — 9 мин</li>
+<li><a href="#draw">Сделай раскадровку</a> — 15 мин</li>
+<li><a href="#check">Проверь и сохрани</a> — 8 мин</li>
+</ol>
+</nav>
+<section class="lesson-step" id="idea">
+<h2><span class="step-index">01</span> Придумай историю</h2>
+<p>Запиши три вещи: чего хочет герой, что ему мешает и чем всё заканчивается. Выбери место, где это происходит.</p>
+<p><strong>Пример.</strong> Робот Бип хочет сам собрать бумажный домик. Он принимает крышу за стену, и домик падает. Бип просит Машу помочь. Вместе они заканчивают работу.</p>
+<div class="inline-prompt">
+<label for="comic-story">Запрос для проверки истории</label>
+<textarea id="comic-story" rows="5" spellcheck="false">Проверь замысел моего комикса: [вставь историю].
+
+Скажи, понятно ли, чего хочет герой, что ему мешает и чем заканчивается история. Если один переход непонятен, задай мне вопрос. Сохрани моих героев и мою задумку.</textarea>
+<div class="copy-row"><button type="button" data-copy="comic-story">Скопировать запрос</button><span role="status"></span></div>
+</div>
+</section>
+<section class="lesson-step" id="panels">
+<h2><span class="step-index">02</span> Разложи события по кадрам</h2>
+<p>В каждом кадре покажи один момент, который можно увидеть. Оставь три кадра, если хватает начала, проблемы и финала. Добавь четвёртый, если нужно показать решение отдельно.</p>
+<div class="portfolio-outline comic-example" aria-label="Раскадровка истории Бипа">
+<div><strong>1. Начало</strong><span>Бип и Маша стоят у стола с бумажными деталями.</span></div>
+<div><strong>2. Проблема</strong><span>Бип держит крышу вместо стены. Домик перекосился.</span></div>
+<div><strong>3. Решение</strong><span>Бип просит помощи. Маша придерживает стену.</span></div>
+<div><strong>4. Финал</strong><span>Готовый домик стоит на столе. Бип и Маша дают друг другу пять.</span></div>
+</div>
+</section>
+<section class="lesson-step" id="draw">
+<h2><span class="step-index">03</span> Сделай раскадровку</h2>
+<p>Раздели лист на три прямоугольника или сделай сетку 2 × 2 для четырёх кадров. Пронумеруй их. Схематично нарисуй героев и важные предметы.</p>
+<ol>
+<li>Отметь, кто где стоит, куда смотрит и что делает.</li>
+<li>Реши, что показать крупно. Если важна эмоция, приблизь лицо. Если важно место действия, покажи его целиком.</li>
+<li>Добавь короткие реплики там, где они проясняют действие. Оставь место для облачков.</li>
+</ol>
+<details class="inline-fix"><summary>Запрос для первого кадра</summary>
+<div class="inline-prompt">
+<label for="comic-frame">Создание изображения по раскадровке</label>
+<textarea id="comic-frame" rows="7" spellcheck="false">Создай один кадр моего комикса по этому описанию.
+Место действия: [где]. Герои: [как выглядят и где стоят].
+Что видно в этот момент: [действие, эмоции и важные предметы].
+Покажи [общий, средний или крупный план].
+Оставь свободное место [где] для реплики. Текст добавлю отдельно.</textarea>
+<div class="copy-row"><button type="button" data-copy="comic-frame">Скопировать запрос</button><span role="status"></span></div>
+</div>
+</details>
+</section>
+<section class="lesson-step" id="check">
+<h2><span class="step-index">04</span> Проверь и сохрани</h2>
+<p>Попроси одноклассника пересказать историю по твоим кадрам. Если работаешь самостоятельно, убери описание и попробуй прочитать комикс только по рисункам. Исправь один непонятный переход.</p>
+<ul class="checklist">
+<li><label><input type="checkbox">В истории не меньше трёх связанных кадров.</label></li>
+<li><label><input type="checkbox">По рисункам понятны цель героя, его проблема и финал.</label></li>
+<li><label><input type="checkbox">В каждом кадре видно одно главное действие и понятно, кто говорит.</label></li>
+</ul>
+<p class="lesson-result"><strong>Результат урока</strong> Сохрани историю, раскадровку и описания кадров. Они понадобятся, когда будешь создавать изображения для комикса.</p>
+<div class="lesson-actions"><a href="creative-poster.html">Дальше: замысел и материалы для плаката или афиши</a></div>
+</section>
+</article>
+</main>
+</body>
+</html>

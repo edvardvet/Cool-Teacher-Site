@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка структуры сайта-портфолио и создание главной страницы</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<article class="lesson">
+<header class="lesson-header">
+<p class="lesson-path"><a href="development-ai.html">Все уроки по разработке</a></p>
+<h1><span class="lesson-label">Тема урока</span>Разработка структуры сайта-портфолио и создание главной страницы</h1>
+<p class="lesson-goal"><strong>Цель урока</strong> Выбрать, что показать в портфолио, продумать оформление и создать главную страницу с помощью ИИ.</p>
+<p class="lesson-goal"><strong>Понадобится</strong> Доступ к ИИ, папка для сайта, названия двух работ и короткий текст о себе. Если есть скриншоты или фотографии работ, подготовь их.</p>
+</header>
+<nav class="lesson-contents" aria-labelledby="lesson-contents"><h2 id="lesson-contents">Содержание · 40 минут</h2>
+<ol><li><a href="#examples">Посмотри примеры</a> — 7 мин</li><li><a href="#structure">Продумай страницу</a> — 13 мин</li><li><a href="#create">Создай главную с ИИ</a> — 13 мин</li><li><a href="#check">Проверь и улучши</a> — 7 мин</li></ol></nav>
+<section class="lesson-step" id="examples">
+<h2><span class="step-index">01</span> Посмотри примеры</h2>
+<p>Портфолио показывает, кто ты и что умеешь делать. Представь, что знакомый впервые открывает сайт. Что он должен понять сразу? Как найдёт твои работы?</p>
+<ol>
+<li>Открой <a href="https://www.siteinspire.com/websites/category/portfolio" target="_blank" rel="noopener noreferrer">Siteinspire</a> или <a href="https://onepagelove.com/genre/portfolio" target="_blank" rel="noopener noreferrer">One Page Love</a>. Выбери два портфолио.</li>
+<li>Найди в каждом одно решение, которое подойдёт для твоих работ. Посмотри, как автор представился, где показал работы и как оформил карточки.</li>
+<li>Запиши свои идеи словами. Например: «Сделаю светлый фон и крупные превью, чтобы мои рисунки можно было рассмотреть».</li>
+</ol>
+<p>Если уже придумал оформление, опиши его своими словами. Если хочешь сделать сайт похожим на один из примеров, сохрани ссылку или скриншот и запиши, какие детали тебе понравились.</p>
+</section>
+<section class="lesson-step" id="structure">
+<h2><span class="step-index">02</span> Продумай страницу</h2>
+<ol>
+<li><strong>Выбери работы.</strong> Возьми 2–3 своих проекта: рисунок, игру, презентацию или исследование. К каждому добавь название и одно предложение о том, что ты сделал.</li>
+<li><strong>Разложи блоки по порядку.</strong> Например: шапка с меню, короткое представление, карточки работ. Реши, к какому блоку ведёт каждый пункт меню.</li>
+<li><strong>Опиши оформление.</strong> Выбери фон, цвет текста и цвет кнопок. Укажи, как расположены карточки и какого размера изображения.</li>
+</ol>
+<div class="portfolio-outline" aria-label="Пример структуры главной страницы">
+<div><strong>Шапка</strong><span>Имя · Обо мне · Работы</span></div>
+<div><strong>Обо мне</strong><span>Два предложения об авторе и его интересах</span></div>
+<div><strong>Работы</strong><span>Карточки с названием, изображением и коротким описанием</span></div>
+</div>
+</section>
+<section class="lesson-step" id="create">
+<h2><span class="step-index">03</span> Создай главную с ИИ</h2>
+<p>Выбери один из двух запросов и замени текст в квадратных скобках. Передай запрос ИИ вместе со своими материалами. Затем открой <code>index.html</code> в браузере или воспользуйся предпросмотром проекта.</p>
+<div class="inline-prompt start-prompt-picker">
+<label for="start-prompt-choice">Как ты хочешь создать сайт?</label>
+<select id="start-prompt-choice">
+<option value="own">По своему замыслу</option>
+<option value="reference">По примеру другого сайта</option>
+</select>
+<div class="start-prompt-option" data-start-prompt="own">
+<label for="start-prompt">Запрос на создание главной страницы</label>
+<textarea id="start-prompt" rows="11" spellcheck="false">Создай главную страницу моего портфолио.
+
+Её будут смотреть [кто]. Я хочу показать [что].
+Блоки сверху вниз: [названия блоков и что в них разместить].
+Мой текст о себе: [два предложения]. Работы: [названия и описания].
+Оформление: [фон, цвет текста, цвет кнопок и расположение карточек].
+Меню: [название пункта и к какому блоку он прокручивает страницу].
+
+Используй HTML, CSS и JavaScript без фреймворков. Создай index.html, styles.css и app.js. Используй мои материалы. Если изображения пока нет, оставь для него место.</textarea>
+<div class="copy-row"><button type="button" data-copy="start-prompt">Скопировать запрос</button><span role="status"></span></div>
+</div>
+<div class="start-prompt-option" data-start-prompt="reference" hidden>
+<label for="start-reference-prompt">Запрос на создание главной по примеру</label>
+<p>Укажи конкретные детали. Например: «Имя слева, большая фотография справа, работы в два столбца».</p>
+<textarea id="start-reference-prompt" rows="12" spellcheck="false">Создай главную страницу моего портфолио по этому примеру.
+
+Пример: [ссылка на сайт или приложенный скриншот].
+Хочу похожие [расположение блоков, оформление карточек или другую конкретную деталь].
+В моём портфолио покажи [имя, короткий текст обо мне, названия и описания моих работ].
+Для моего сайта выбери [цвета и другие отличия, которые я хочу].
+Меню: [пункт и к какому блоку он прокручивает страницу].
+
+Используй пример как ориентир для выбранных деталей и создай своё оформление с моими текстами и изображениями. Если ссылка не открывается, опирайся на моё описание и скриншот, если я его приложил.
+Создай index.html, styles.css и app.js без фреймворков.</textarea>
+<div class="copy-row"><button type="button" data-copy="start-reference-prompt">Скопировать запрос</button><span role="status"></span></div>
+</div>
+</div>
+</section>
+<section class="lesson-step" id="check">
+<h2><span class="step-index">04</span> Проверь и улучши</h2>
+<ul class="checklist">
+<li><label><input type="checkbox">С первого экрана понятно, чей это сайт и что здесь можно увидеть.</label></li>
+<li><label><input type="checkbox">Работы легко найти, а описания читаются.</label></li>
+<li><label><input type="checkbox">Меню ведёт к нужным блокам.</label></li>
+</ul>
+<p>Выбери одну проблему. Например, если меню «Работы» не прокручивает страницу, попроси ИИ исправить именно этот переход. После изменения нажми на тот же пункт ещё раз.</p>
+<div class="inline-prompt">
+<label for="start-fix">Запрос на исправление</label>
+<textarea id="start-fix" rows="5" spellcheck="false">На главной странице я [что делаю]. Сейчас [что вижу].
+
+Исправь это так, чтобы [что должно происходить]. Остальные блоки и оформление сохрани.</textarea>
+<div class="copy-row"><button type="button" data-copy="start-fix">Скопировать запрос</button><span role="status"></span></div>
+</div>
+<p class="lesson-result"><strong>Результат урока</strong> У тебя есть главная страница с коротким рассказом о себе, карточками работ и работающим меню. Сохрани папку проекта, чтобы позже добавить отдельные страницы.</p>
+<div class="lesson-actions"><a href="lesson.html">Дальше: многостраничность и анимации</a></div>
+</section>
+</article>
+</main>
+</body>
+</html>

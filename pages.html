@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страницы и ссылки</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<section class="intro"><p class="lesson-path"><a href="lesson.html#links">К уроку «Многостраничность и анимации»</a></p><h1>Страницы и ссылки</h1>
+<p class="lead">Обе ссылки выглядят как кнопки. Посмотрим, куда ведёт каждая и что при этом меняется в адресе.</p>
+<div class="actions"><a class="button" href="#examples">Перейти к блоку</a><a class="button secondary" href="project.html">Открыть страницу работы</a></div></section>
+<div class="route" aria-label="Схема переходов"><span>Страница урока</span><span class="route-line" aria-hidden="true">↔</span><span>Страница работы</span></div>
+<section id="examples"><h2>Что изменилось в адресе?</h2><div class="compare">
+<article><h3>Прокрутка к блоку</h3><p>Это та же страница. В адресе появилось <code>#examples</code>, а браузер прокрутил до этого заголовка.</p><a href="pages.html">Вернуться к началу</a></article>
+<article><h3>Переход на страницу</h3><p>Открылся другой HTML-файл: <code>project.html</code>. У него свой заголовок и своя ссылка для возврата.</p><a href="project.html">Проверить переход</a></article>
+</div></section><div class="actions lesson-actions"><a class="button" href="lesson.html#page">Дальше: добавь страницу работы</a></div>
+</main>
+</body>
+</html>

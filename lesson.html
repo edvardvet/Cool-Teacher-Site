@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Многостраничность и анимации сайта-портфолио</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<article class="lesson">
+<header class="lesson-header">
+<p class="lesson-path"><a href="development-ai.html">Все уроки по разработке</a></p>
+<h1><span class="lesson-label">Тема урока</span>Многостраничность и анимации <span class="title-unit">сайта-портфолио</span></h1>
+<p class="lesson-goal"><strong>Цель урока</strong> Добавить в своё портфолио отдельную страницу работы, связать её с главной и настроить один эффект с помощью ИИ.</p>
+<p class="lesson-goal"><strong>Понадобится</strong> Папка с портфолио, доступ к ИИ, название и описание одной работы. Если есть изображение, подготовь и его.</p>
+<p>Если главная ещё не готова, открой <a href="portfolio-start.html">урок по созданию главной страницы</a>.</p>
+</header>
+<nav class="lesson-contents" aria-labelledby="lesson-contents"><h2 id="lesson-contents">Содержание · 40 минут</h2>
+<ol><li><a href="#links">Сравни два перехода</a> — 7 мин</li><li><a href="#page">Добавь страницу работы</a> — 15 мин</li><li><a href="#motion">Настрой анимацию</a> — 12 мин</li><li><a href="#check">Проверь и исправь сайт</a> — 6 мин</li></ol></nav>
+<section class="lesson-step" id="links"><h2><span class="step-index">01</span> Сравни два перехода</h2>
+<p>В обоих примерах посетитель начинает на <code>index.html</code>. Посмотри, что меняется в адресе после нажатия.</p>
+<div class="compare address-examples">
+<figure>
+<figcaption><h3>Переход к разделу</h3><p>Нажали «Работы» в меню.</p></figcaption>
+<dl class="address-pair"><div><dt>Было</dt><dd><code>index.html</code></dd></div><div><dt>Стало</dt><dd><code>index.html<mark>#works</mark></code></dd></div></dl>
+<p>Файл тот же. <code>#works</code> указывает на раздел «Работы» внутри страницы.</p>
+</figure>
+<figure>
+<figcaption><h3>Переход на другую страницу</h3><p>Нажали «Обо мне» в меню.</p></figcaption>
+<dl class="address-pair"><div><dt>Было</dt><dd><code>index.html</code></dd></div><div><dt>Стало</dt><dd><code><mark>about.html</mark></code></dd></div></dl>
+<p>Имя файла изменилось. Браузер открыл отдельную страницу «Обо мне».</p>
+</figure>
+</div>
+<p>Оглавление этого урока работает как первый пример. Нажми «Добавь страницу работы». В адресе появится <code>#page</code>, а файл останется прежним: <code>lesson.html</code>.</p></section>
+<section class="lesson-step" id="page"><h2><span class="step-index">02</span> Добавь страницу работы</h2>
+<ol><li><strong>Выбери работу.</strong> Подготовь название, описание и изображение, если оно есть.</li><li><strong>Продумай маршрут.</strong> Карточка на главной открывает страницу работы. Ссылка «Все работы» возвращает к списку.</li><li><strong>Отправь запрос.</strong> Подставь свои данные в заготовку ниже и передай текст ИИ вместе с проектом.</li><li><strong>Проверь в браузере.</strong> Открой карточку и вернись по ссылке «Все работы».</li></ol>
+<p>В этом проекте ИИ создаёт отдельный HTML-файл для каждой новой страницы. Общие <code>styles.css</code> и <code>app.js</code> помогают сохранить оформление и поведение сайта.</p>
+<div class="inline-prompt"><label for="page-prompt">Запрос на добавление страницы</label>
+<textarea id="page-prompt" rows="7" spellcheck="false">Добавь отдельную HTML-страницу для моей работы «[название]». Размести на ней [текст и изображение].
+
+Карточка этой работы на index.html должна открывать новую страницу. Ссылка «Все работы» должна возвращать к списку на главной.
+
+Сохрани стиль портфолио. Используй общий styles.css и относительные ссылки.</textarea>
+<div class="copy-row"><button type="button" data-copy="page-prompt">Скопировать запрос</button><span role="status"></span></div></div></section>
+<section class="lesson-step" id="motion"><h2><span class="step-index">03</span> Настрой анимацию</h2>
+<p>Выбери вариант в списке. Готовый эффект можно запустить и сравнить при 150 и 600 мс. Для своей идеи или эффекта с другого сайта заполни промпт ниже.</p>
+<div class="lab inline-lab" aria-label="Настройка анимации">
+<div class="controls"><label for="effect">Эффект</label><select id="effect"><option value="lift">Подъём карточки</option><option value="color">Смена цвета кнопки</option><option value="reveal">Появление блока</option><option value="expand">Раскрытие панели</option><option value="custom">Свой эффект</option><option value="reference">Эффект из примера</option></select>
+<label id="duration-label" for="duration">Длительность <output id="duration-value" for="duration">300 мс</output></label><input type="range" id="duration" min="100" max="900" step="50" value="300">
+<button type="button" id="preview-effect">Запустить эффект</button></div>
+<div class="stage" id="stage">
+<div id="lift-demo" class="demo-lift"><strong>Космическая викторина</strong></div>
+<button id="color-demo" type="button" hidden aria-pressed="false">Попробовать цвет</button>
+<div class="reveal-preview" id="reveal-preview" hidden>Блок появляется плавно</div>
+<div id="expand-demo" class="expand-demo" hidden><button id="expand-toggle" class="button secondary" type="button" aria-expanded="false" aria-controls="expand-body">Подробнее о работе</button><div id="expand-body" class="expand-body" aria-hidden="true" inert><div><p>В викторине десять вопросов о планетах.</p></div></div></div>
+<div class="custom-effect" id="custom-demo" hidden><h3>Свой эффект</h3><p>Придумай, что должно двигаться на твоём сайте. Например: «Нажимаю на фотографию, она плавно увеличивается. Нажимаю ещё раз, она становится прежнего размера».</p></div>
+<div class="custom-effect" id="reference-demo" hidden><h3>Эффект из примера</h3><p>Открой пример, найди одно понравившееся движение и запомни, что ты сделал, чтобы его увидеть. В промпте укажи, где повторить это движение на твоём сайте.</p><a href="https://www.dapan.es/en/?ref=onepagelove" target="_blank" rel="noopener noreferrer">Портфолио Дамиана Панеса (новая вкладка)</a></div>
+</div></div>
+<div class="effect-meter" aria-hidden="true"><span id="effect-meter-fill"></span></div>
+<div class="inline-prompt" id="preset-motion"><label for="motion-prompt">Запрос на добавление эффекта</label>
+<textarea id="motion-prompt" rows="8" spellcheck="false">Добавь эффект на [странице и элементе]. Он нужен, чтобы [зачем].
+
+[Описание эффекта]
+
+Сохрани работу ссылок. На телефоне основное действие должно работать без наведения.</textarea>
+<div class="copy-row"><button type="button" data-copy="motion-prompt">Скопировать запрос</button><span role="status"></span></div></div>
+<div class="inline-prompt" id="custom-motion" hidden><label for="custom-prompt">Промпт для своего эффекта</label>
+<p>Замени текст в квадратных скобках своими ответами.</p>
+<textarea id="custom-prompt" rows="8" spellcheck="false"></textarea>
+<div class="copy-row"><button type="button" data-copy="custom-prompt">Скопировать запрос</button><span role="status"></span></div></div>
+<div class="inline-prompt" id="reference-motion" hidden><label for="reference-prompt">Промпт для эффекта из примера</label>
+<p>Вставь ссылку и опиши движение своими словами. Если можешь, приложи к запросу короткую запись экрана.</p>
+<textarea id="reference-prompt" rows="10" spellcheck="false"></textarea>
+<div class="copy-row"><button type="button" data-copy="reference-prompt">Скопировать запрос</button><span role="status"></span></div></div></section>
+<section class="lesson-step" id="check"><h2><span class="step-index">04</span> Проверь и исправь сайт</h2>
+<ul class="checklist"><li><label><input type="checkbox">Карточка открывает нужную работу, а «Все работы» возвращает к списку.</label></li><li><label><input type="checkbox">Страница оформлена в общем стиле. Текст читается в узком окне.</label></li><li><label><input type="checkbox">Эффект срабатывает в нужный момент. Ссылки работают и без мыши.</label></li></ul>
+<p>Если что-то не работает, запиши, на какой странице это происходит, что ты сделал, что увидел и чего ожидал. Передай уточнение ИИ и повтори то же действие в браузере.</p>
+<details class="inline-fix"><summary>Запрос на исправление</summary>
+<div class="inline-prompt"><label for="fix-prompt">Подставь то, что увидел при проверке</label>
+<textarea id="fix-prompt" rows="5" spellcheck="false">На странице [название], когда я [действие], происходит [что вижу].
+
+Исправь это так, чтобы [что должно происходить]. Сохрани работу остальных ссылок.</textarea>
+<div class="copy-row"><button type="button" data-copy="fix-prompt">Скопировать запрос</button><span role="status"></span></div></div></details>
+<p class="lesson-result"><strong>Результат урока</strong> В портфолио есть отдельная страница работы, переход туда и обратно и один проверенный эффект. Если всё получилось, добавь по этой схеме страницу ещё одной работы.</p></section>
+</article>
+</main>
+</body>
+</html>

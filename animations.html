@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория анимаций</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<section class="intro"><p class="lesson-path"><a href="lesson.html#motion">К уроку «Многостраничность и анимации»</a></p><h1>Лаборатория анимаций</h1><p class="lead">Выбери эффект и длительность, затем нажми «Повторить эффект». Чтобы взять это описание для своего сайта, открой конструктор.</p></section>
+<section class="lab" aria-label="Настройка анимации">
+<div class="controls"><label for="effect">Эффект</label><select id="effect"><option value="lift">Подъём карточки</option><option value="color">Смена цвета кнопки</option><option value="reveal">Появление при прокрутке</option><option value="expand">Раскрытие панели</option><option value="custom">Свой эффект</option><option value="reference">Эффект из примера</option></select>
+<label id="duration-label" for="duration">Длительность <output id="duration-value" for="duration">300 мс</output></label><input type="range" id="duration" min="100" max="900" step="50" value="300">
+<button type="button" id="preview-effect">Повторить эффект</button><button class="button secondary" type="button" id="scroll-demo" hidden>К примеру при прокрутке</button></div>
+<div class="stage" id="stage">
+<a id="lift-demo" class="demo-lift" href="project.html"><strong>Космическая викторина</strong><span>Открыть страницу работы</span></a>
+<button id="color-demo" type="button" hidden aria-pressed="false">Попробовать цвет</button>
+<div class="reveal-preview" id="reveal-preview" hidden>Блок появляется плавно</div>
+<div id="expand-demo" class="expand-demo" hidden><button id="expand-toggle" class="button secondary" type="button" aria-expanded="false" aria-controls="expand-body">Подробнее о работе</button><div id="expand-body" class="expand-body" aria-hidden="true" inert><div><p>В викторине десять вопросов о планетах. В конце появляется итоговый счёт.</p></div></div></div>
+<div class="custom-effect" id="custom-demo" hidden><h3>Свой эффект</h3><p>Придумай, что должно двигаться на твоём сайте. Например: «Нажимаю на фотографию, она плавно увеличивается. Нажимаю ещё раз, она становится прежнего размера».</p></div>
+<div class="custom-effect" id="reference-demo" hidden><h3>Эффект из примера</h3><p>Открой пример, найди одно понравившееся движение и запомни, что ты сделал, чтобы его увидеть. В промпте укажи, где повторить это движение на твоём сайте.</p><a href="https://www.dapan.es/en/?ref=onepagelove" target="_blank" rel="noopener noreferrer">Портфолио Дамиана Панеса (новая вкладка)</a></div>
+</div></section>
+<div class="effect-meter" aria-hidden="true"><span id="effect-meter-fill"></span></div>
+<section><h2>Как описать эффект</h2><p id="effect-prompt" class="prompt" aria-live="polite"></p><a id="send-effect" class="button" href="prompts.html?task=animation">Открыть в конструкторе</a></section>
+<section id="reveal-section" hidden class="scroll-example"><h2>Появление при прокрутке</h2><div class="scroll-window" id="scroll-window" tabindex="0" aria-label="Прокручиваемый пример"><div class="scroll-spacer">Прокрутите здесь вниз</div><p id="scroll-target">Этот блок появляется, когда попадает в видимую область.</p></div></section>
+</main>
+</body>
+</html>

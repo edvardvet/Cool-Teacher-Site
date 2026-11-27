@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модуль 4. Плакат или афиша. Замысел и материалы · Информатика</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<article class="lesson">
+<header class="lesson-header">
+<p class="lesson-path"><a href="creative-ai.html">Все уроки курса «Нейросети для творчества»</a></p>
+<h1><span class="lesson-label">Тема урока</span>Модуль 4. Плакат или афиша. Замысел и материалы</h1>
+<p class="lesson-goal"><strong>Цель урока</strong> Подготовить короткий текст, главное изображение и QR-код для афиши школьного абонемента.</p>
+<p class="lesson-goal"><strong>Понадобится</strong> Данные абонемента из списка ниже, черновик и инструмент, в котором ты сможешь нарисовать или сгенерировать изображение.</p>
+</header>
+<nav class="lesson-contents" aria-labelledby="lesson-contents">
+<h2 id="lesson-contents">Содержание · 40 минут</h2>
+<ol>
+<li><a href="#idea">Выбери абонемент</a> — 8 мин</li>
+<li><a href="#text">Подготовь текст и QR-код</a> — 9 мин</li>
+<li><a href="#image">Подготовь главное изображение</a> — 15 мин</li>
+<li><a href="#check">Проверь и сохрани</a> — 8 мин</li>
+</ol>
+</nav>
+<section class="lesson-step" id="idea">
+<h2><span class="step-index">01</span> Выбери абонемент</h2>
+<p>Абонемент — это серия выездов, объединённых одной темой. Твоя афиша поможет школьникам и родителям понять, что это за программа, куда они поедут и как записаться.</p>
+<div class="inline-prompt affiche-picker">
+<label for="affiche-program-choice">Абонемент для афиши</label>
+<select id="affiche-program-choice">
+<optgroup label="1–2 классы"><option value="masters">Мастера и мастерские</option><option value="books">Где живет книга</option><option value="light">Свет рождает цвет</option><option value="animals">В мире животных</option></optgroup>
+<optgroup label="3–4 классы"><option value="camera">За кадром</option><option value="moscow">Удивительная Москва</option><option value="transport">Транспорт будущего</option><option value="treasure">Где прячут сокровища</option></optgroup>
+<optgroup label="5–6 классы · пока только темы"><option value="fashion">Где начинается мода</option><option value="tretyakov">Братья Третьяковы</option><option value="industry">Тайны производств</option><option value="cell">Как запрограммировать клетку</option></optgroup>
+</select>
+<section class="affiche-program" data-affiche-program="masters">
+<h3>Мастера и мастерские</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Музей «Эмалис»</dd></div>
+<div><dt>6 февраля</dt><dd>Учебный швейный ЦЕХ</dd></div>
+<div><dt>20 марта</dt><dd>Студия керамики «СверкучаяАрт»</dd></div>
+<div><dt>3 апреля</dt><dd>Студия «Кендлбар Ревакс Лаб»</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC5ElEQVR4nO1bbWq0QAxOorA/FfYAe5TZm5UeqTfYOcoeoKA/F1xSkhmt9YVxlpeKU/NQRJ2HEnxMJh8uMrwCTy/RAYyfBq2sL2H8NGhlfQnjp0Er60sYPw1aWV/C+Ed4PhhRQzy0z3AJ0I9r1w3tyQe9wD0w37Ggizf5BpVcPkVVOWPmfdufDToovx891HVPBCdK+7YKqkZP3tSeXFA2M+DwfH8ZRFoAfBvdeY7DP58V0M749eJaPJbB3VH9Fxj6be0h4//K82mY+Sax+Aqy6zbM4PgRYjYzD//7/3NB2cwA42c9H68pciun/YkB+no8A82kEX/ys0HG30F85umadf8VVdm3gOLYm9pDxv+V+rcd02TJn7U+0pitSgfvtvq3xPcTQnHruor5FjZhlXYQpau572qJfNub/WT8PH0hCuokl9JLCE0OvafplulbrL4CvgWvjfc0nVafju5s+hZc/zYdoLvXUvBWA7qP84DQfE7Z13NMwfZmPxk/Nz5z8GTdhCeH5amJZf5b7vvGKqikyd8r/C459bUZwrhhU3vyQS9wj8iv9SixGNAxALqPetBILaWRHDW/elp/o2R9QXtVHqsB/OUhWlbS5agYfftZq+/a/lt+fcRTLB7rXw77r+XPpepb65HlD6E/s0Rq/O5UYuhP9ifGfdpPxs+d7/O7hGZ3P4V2lg4ZtAgGaDRmz/m5IOPvIr8SqLRh/+1bYK2Jw1rTmf+W+T4D/0ToT8qGG7beqTVp9e+f+H6SQ0CW+a9vpzP7/qpsfWHqVeG1P8lpdGKIqfNDZoYb2pMNyqcekg/L+ZH2J3VqNIPVR3+Fz3yXQB2aHBDmR3O5927/GujofN+KqrLrum78SHbWmN69/Sugo84HWXIp6T93rRzOA/qL9jy0UoqTwv3ZT8ZPg2c/Phm/uooBuYmjfZ0uxZm/Pc80aGd8tN93F6UXGT8JSi//A+OnQSvrSxg/DVpZX8L4aZT+fL4A4MiXXA7uY8sAAAAASUVORK5CYII=" width="148" height="148" alt="QR-код регистрации на абонемент «Мастера и мастерские»">
+<div><a href="https://letovojunior.timepad.ru/event/4326743/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC5ElEQVR4nO1bbWq0QAxOorA/FfYAe5TZm5UeqTfYOcoeoKA/F1xSkhmt9YVxlpeKU/NQRJ2HEnxMJh8uMrwCTy/RAYyfBq2sL2H8NGhlfQnjp0Er60sYPw1aWV/C+Ed4PhhRQzy0z3AJ0I9r1w3tyQe9wD0w37Ggizf5BpVcPkVVOWPmfdufDToovx891HVPBCdK+7YKqkZP3tSeXFA2M+DwfH8ZRFoAfBvdeY7DP58V0M749eJaPJbB3VH9Fxj6be0h4//K82mY+Sax+Aqy6zbM4PgRYjYzD//7/3NB2cwA42c9H68pciun/YkB+no8A82kEX/ys0HG30F85umadf8VVdm3gOLYm9pDxv+V+rcd02TJn7U+0pitSgfvtvq3xPcTQnHruor5FjZhlXYQpau572qJfNub/WT8PH0hCuokl9JLCE0OvafplulbrL4CvgWvjfc0nVafju5s+hZc/zYdoLvXUvBWA7qP84DQfE7Z13NMwfZmPxk/Nz5z8GTdhCeH5amJZf5b7vvGKqikyd8r/C459bUZwrhhU3vyQS9wj8iv9SixGNAxALqPetBILaWRHDW/elp/o2R9QXtVHqsB/OUhWlbS5agYfftZq+/a/lt+fcRTLB7rXw77r+XPpepb65HlD6E/s0Rq/O5UYuhP9ifGfdpPxs+d7/O7hGZ3P4V2lg4ZtAgGaDRmz/m5IOPvIr8SqLRh/+1bYK2Jw1rTmf+W+T4D/0ToT8qGG7beqTVp9e+f+H6SQ0CW+a9vpzP7/qpsfWHqVeG1P8lpdGKIqfNDZoYb2pMNyqcekg/L+ZH2J3VqNIPVR3+Fz3yXQB2aHBDmR3O5927/GujofN+KqrLrum78SHbWmN69/Sugo84HWXIp6T93rRzOA/qL9jy0UoqTwv3ZT8ZPg2c/Phm/uooBuYmjfZ0uxZm/Pc80aGd8tN93F6UXGT8JSi//A+OnQSvrSxg/DVpZX8L4aZT+fL4A4MiXXA7uY8sAAAAASUVORK5CYII=" download="timepad-4326743.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="books" hidden>
+<h3>Где живет книга</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Центральная городская детская библиотека им. А. П. Гайдара</dd></div>
+<div><dt>6 февраля</dt><dd>Книжное издательство «Настя и Никита»</dd></div>
+<div><dt>20 марта</dt><dd>Издательский дом «Самокат»</dd></div>
+<div><dt>3 апреля</dt><dd>Типография «Московский печатный двор»</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACuklEQVR4nO1bW46rMAy1DVI/YQddCuzs6u4MltIFjASflUC+chweQ69CKs0gUnw+mIKPKitnnByHFBneQUtv0QGMHwbtxLcwfhi0E9/C+GHQTnwL44dBO/EtjH+F8UGPHAD6HLCWi0Pd61/E+sB84kFvcC/Mr1jQATgZuYERmbuMuYHMhfjc+UeDLsrvfYVyUwyAdcGMtfuk1Z0fnU8sKJp5TX6+uUeAbIC27IDlcng+ZPxfHR+W+uVGlK57xB///j3QLuM7jB9Xv4UssL3UbzHKMwSoRGV5tt4CsfEMg87Jb51FLsVpPW4MVZexd9Iwqn0+Np9oUDz1wvXL8z23JSBDPyJA8ZQLnzp/Mn4YvDQ/lfNTbv39z8WhsfEMg07GB6/brKB0vTo/V51EO98da4ts+qapL7NzzV5ap+oqsMD0TdVf5aup2e9vwIgaaEtZjo/MJxoUT70kH5Yy9a5ZiliUFms1zcrTJqXVb6L6Nrq1IU6rmBdhFpEFtv5+gr4bEz2ZLF/TVr/p84sBoL2LoXq4vniUVXdEqFg64ePziQDFkC7Mh6U/0tLVWXnV9Q5qrK1+E9YXRNWlC1r6X4Xemr9K/P1gq0c0soHbu5uQs2F5gcTnzJ+MHzc+GeMfnamf6F1V4d8U+p3o7/xIkPFPMz83bplV/zytyQ5+Ybb+N73/Z1htPjql59ZoaoLntw+mb7L6gsfS8E5OurL+96POT/Lf+xN1uxJ6vyft+l87H/sR5yex7m8MrZzkaMuM3cEOAHl2bD6xoGjmNfn5y5PiS7zyjdUxu0NYcqbjoHzI+L89Ppm4qidqp7Q6GP1T3x8EhcMvMH7c+BTTSwa/ayUiP2RW1ndKU6dk45m6f4Zp61k/6fkN1y5Zf5Sgvmi/705KLzJ+EBQOv8D4YdBOfAvjh0E78S2MH0bq4/MPbrjoK1O3CQoAAAAASUVORK5CYII=" width="148" height="148" alt="QR-код регистрации на абонемент «Где живет книга»">
+<div><a href="https://letovojunior.timepad.ru/event/4326886/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACuklEQVR4nO1bW46rMAy1DVI/YQddCuzs6u4MltIFjASflUC+chweQ69CKs0gUnw+mIKPKitnnByHFBneQUtv0QGMHwbtxLcwfhi0E9/C+GHQTnwL44dBO/EtjH+F8UGPHAD6HLCWi0Pd61/E+sB84kFvcC/Mr1jQATgZuYERmbuMuYHMhfjc+UeDLsrvfYVyUwyAdcGMtfuk1Z0fnU8sKJp5TX6+uUeAbIC27IDlcng+ZPxfHR+W+uVGlK57xB///j3QLuM7jB9Xv4UssL3UbzHKMwSoRGV5tt4CsfEMg87Jb51FLsVpPW4MVZexd9Iwqn0+Np9oUDz1wvXL8z23JSBDPyJA8ZQLnzp/Mn4YvDQ/lfNTbv39z8WhsfEMg07GB6/brKB0vTo/V51EO98da4ts+qapL7NzzV5ap+oqsMD0TdVf5aup2e9vwIgaaEtZjo/MJxoUT70kH5Yy9a5ZiliUFms1zcrTJqXVb6L6Nrq1IU6rmBdhFpEFtv5+gr4bEz2ZLF/TVr/p84sBoL2LoXq4vniUVXdEqFg64ePziQDFkC7Mh6U/0tLVWXnV9Q5qrK1+E9YXRNWlC1r6X4Xemr9K/P1gq0c0soHbu5uQs2F5gcTnzJ+MHzc+GeMfnamf6F1V4d8U+p3o7/xIkPFPMz83bplV/zytyQ5+Ybb+N73/Z1htPjql59ZoaoLntw+mb7L6gsfS8E5OurL+96POT/Lf+xN1uxJ6vyft+l87H/sR5yex7m8MrZzkaMuM3cEOAHl2bD6xoGjmNfn5y5PiS7zyjdUxu0NYcqbjoHzI+L89Ppm4qidqp7Q6GP1T3x8EhcMvMH7c+BTTSwa/ayUiP2RW1ndKU6dk45m6f4Zp61k/6fkN1y5Zf5Sgvmi/705KLzJ+EBQOv8D4YdBOfAvjh0E78S2MH0bq4/MPbrjoK1O3CQoAAAAASUVORK5CYII=" download="timepad-4326886.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="light" hidden>
+<h3>Свет рождает цвет</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Музей «АТОМ»</dd></div>
+<div><dt>6 февраля</dt><dd>Студия «Кендлбар Ревакс Лаб»</dd></div>
+<div><dt>20 марта</dt><dd>Парк «Зарядье»</dd></div>
+<div><dt>3 апреля</dt><dd>Московский планетарий</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC00lEQVR4nO1bUW6jQAy1DVI/QdoD9Chwgz3SqjeDo+QAkcJnJSJXtmdISqVholVTpvh9UMg8RRbO89geFxkewUgP0QGcnwZtrK/h/DRoY30N56dBG+trOD8N2lhfw/lHeD8YUEO4tFd7BJjiWv9Ee/JBD3APzO9YcAkf8gCVPF7Fq3LHzPu2Pxt0UP4UFdpdrgideHpsK/NqUPJT7ckFZTMNh+ePr7O4FgD/RTnf4/DvZwO0M369ehbFMnQnVP0Cw/Rce8j53/J+GmYeJBb3ILtuwwwdv1vMZub5f78/F5TNNDg/6/2MmiK3cju9MMBUxzvQTBrxMz8b5PwdxGdenln3X/Eqjy2gCPup9pDzv6X+bWOaLPmz1kcas9XTpm6vf0v8fUIobpsZeLBNWF07i6ere+1qiTzszX5yfhqsCA2NSrIqda2uVctnmm65f4vWL2gSLU2s6HMwTQc5u3+L9a/CVKtR2UJzE2O21EfG8fhcqH8vMTRbJbwIlpcmluu36P7GO1rV251CS4vfJKfuVcSacz3VnlxQNvOY/Fqv2A0Vo9W6kzyak69yVWFfvb9Rsn95bC/Sa/4zByVDJaG6Yhzbc63a5X3aT85PgzW1MmgS/an+Zdt/PX/+Ff3JqQYe/57x1qnEELNfGPdpPzk/73y/ttQZezlVsPpoqiW1EljMvufngpy/i/mrNrSZbX5Dxjk0KmOv81dxksP9VXB/QxFak1IVsbY7YmvS699fMT/JUvVauB5vdz5/VbZ/YelV6dRVGNho4kUmOcJOvFP7s0FHn580SMLcm3QRbdzOz39L9m8Ev0lV1MeEme184XYSvHf7t0BH53enWBV1MVybiH/Ing3QFuHg/Dr8XVrP0MzWdcbxlQFhaoGhOdc7tZ+cnwZrVRQQDglDQG5ugzt+/lvo7w39/7uL8hc5PwlKL3+B89OgjfU1nJ8Gbayv4fw0Sn8/H8ZzmLFWsPAsAAAAAElFTkSuQmCC" width="148" height="148" alt="QR-код регистрации на абонемент «Свет рождает цвет»">
+<div><a href="https://letovojunior.timepad.ru/event/4326889/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC00lEQVR4nO1bUW6jQAy1DVI/QdoD9Chwgz3SqjeDo+QAkcJnJSJXtmdISqVholVTpvh9UMg8RRbO89geFxkewUgP0QGcnwZtrK/h/DRoY30N56dBG+trOD8N2lhfw/lHeD8YUEO4tFd7BJjiWv9Ee/JBD3APzO9YcAkf8gCVPF7Fq3LHzPu2Pxt0UP4UFdpdrgideHpsK/NqUPJT7ckFZTMNh+ePr7O4FgD/RTnf4/DvZwO0M369ehbFMnQnVP0Cw/Rce8j53/J+GmYeJBb3ILtuwwwdv1vMZub5f78/F5TNNDg/6/2MmiK3cju9MMBUxzvQTBrxMz8b5PwdxGdenln3X/Eqjy2gCPup9pDzv6X+bWOaLPmz1kcas9XTpm6vf0v8fUIobpsZeLBNWF07i6ere+1qiTzszX5yfhqsCA2NSrIqda2uVctnmm65f4vWL2gSLU2s6HMwTQc5u3+L9a/CVKtR2UJzE2O21EfG8fhcqH8vMTRbJbwIlpcmluu36P7GO1rV251CS4vfJKfuVcSacz3VnlxQNvOY/Fqv2A0Vo9W6kzyak69yVWFfvb9Rsn95bC/Sa/4zByVDJaG6Yhzbc63a5X3aT85PgzW1MmgS/an+Zdt/PX/+Ff3JqQYe/57x1qnEELNfGPdpPzk/73y/ttQZezlVsPpoqiW1EljMvufngpy/i/mrNrSZbX5Dxjk0KmOv81dxksP9VXB/QxFak1IVsbY7YmvS699fMT/JUvVauB5vdz5/VbZ/YelV6dRVGNho4kUmOcJOvFP7s0FHn580SMLcm3QRbdzOz39L9m8Ev0lV1MeEme184XYSvHf7t0BH53enWBV1MVybiH/Ing3QFuHg/Dr8XVrP0MzWdcbxlQFhaoGhOdc7tZ+cnwZrVRQQDglDQG5ugzt+/lvo7w39/7uL8hc5PwlKL3+B89OgjfU1nJ8Gbayv4fw0Sn8/H8ZzmLFWsPAsAAAAAElFTkSuQmCC" download="timepad-4326889.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="animals" hidden>
+<h3>В мире животных</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Зоологический музей МГУ</dd></div>
+<div><dt>6 февраля</dt><dd>Ботанический сад МГУ</dd></div>
+<div><dt>20 марта</dt><dd>Московский зоопарк</dd></div>
+<div><dt>3 апреля</dt><dd>Городская ферма ВДНХ</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC1UlEQVR4nO1bXY6jMAy2DVIfww32KHCDPdPerBylBxipeRwJ5JWdtFBmFVJpJoKNv4cU8KfKwvVvUmR4ByO9RQcwfhq0I9/C+GnQjnwL46dBO/ItjJ8G7ci3MH4N7wcjWgDwLeAgi2Lw4RNxKKhPPugNbsX8ngV3ADUjX2FG5nvDfIVGRXxs/bNBlfJ99FC+uglwcMw46FXw7ra0PrmgbGad/HZzjwDNBGN3B5aluD5k/B99Pyz+y1ex9OARv/3790C7jFcYP89/nSRYL/7rZnmGAL1YWZ6tRyD2PtOgY/JHLZE7qbRuF4b+3nCspGEO5XNZfbJB+dSK/Zef9zx2gAx+RgD3KQsfWn8yfhq8ND+91lOaf/+xKK72PtOgg9rXTZqEY2iOC4D2xNodhxbZ7HvS+OwvknBjltX4zCFsu6lV9+Zj6k/Gz5pPdtIQuejJcb4BM8Ioo42xk3S84ueDjH+I+AxxFqlX63DNvBpSWnw+bf7llVV19Aw9y63A8u/Z7dsHN1VbqpEnWFVa6t3mvyefb4CYlv90YvOb1l2zZN1ZBNIJl9QnG5RPrZIP0S/dI81Kr7tqgllsbvn35PaFEIsfkXrpfwOeUquvTrs/OCOP2Eyh1x1/aUBupmUDyfrfs/NxcJ/hQE6sqlzcKYyT6NL6ZIHyaNXy2+UyDrFgahGc7u9/PKS+AwzbhUfTn4yfBr9iaY0eTfBz98Hy78n3j2CZXz074d763//q/CSHo5M65PASntWdWRJzSX2yQfnUqvk+np/EQfx3lJMcYydXenQjJOaS+uSCspl18tsvT9yH1MoXDhWzVlVypqOQPmT8H7avV1+Vdvi3WNqLK1v/e/bfp3vuL4Q/MUjpfLu8bCwV1ScXlM2s2n/HEH8biK6rra/7lEMcc/tojEvoQ8b/1veD9v/uJCgt/gLjp0E78i2MnwbtyLcwfhq0I9/C+GnQjhwq5/8F+Jelulx+SXMAAAAASUVORK5CYII=" width="148" height="148" alt="QR-код регистрации на абонемент «В мире животных»">
+<div><a href="https://letovojunior.timepad.ru/event/4326896/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC1UlEQVR4nO1bXY6jMAy2DVIfww32KHCDPdPerBylBxipeRwJ5JWdtFBmFVJpJoKNv4cU8KfKwvVvUmR4ByO9RQcwfhq0I9/C+GnQjnwL46dBO/ItjJ8G7ci3MH4N7wcjWgDwLeAgi2Lw4RNxKKhPPugNbsX8ngV3ADUjX2FG5nvDfIVGRXxs/bNBlfJ99FC+uglwcMw46FXw7ra0PrmgbGad/HZzjwDNBGN3B5aluD5k/B99Pyz+y1ex9OARv/3790C7jFcYP89/nSRYL/7rZnmGAL1YWZ6tRyD2PtOgY/JHLZE7qbRuF4b+3nCspGEO5XNZfbJB+dSK/Zef9zx2gAx+RgD3KQsfWn8yfhq8ND+91lOaf/+xKK72PtOgg9rXTZqEY2iOC4D2xNodhxbZ7HvS+OwvknBjltX4zCFsu6lV9+Zj6k/Gz5pPdtIQuejJcb4BM8Ioo42xk3S84ueDjH+I+AxxFqlX63DNvBpSWnw+bf7llVV19Aw9y63A8u/Z7dsHN1VbqpEnWFVa6t3mvyefb4CYlv90YvOb1l2zZN1ZBNIJl9QnG5RPrZIP0S/dI81Kr7tqgllsbvn35PaFEIsfkXrpfwOeUquvTrs/OCOP2Eyh1x1/aUBupmUDyfrfs/NxcJ/hQE6sqlzcKYyT6NL6ZIHyaNXy2+UyDrFgahGc7u9/PKS+AwzbhUfTn4yfBr9iaY0eTfBz98Hy78n3j2CZXz074d763//q/CSHo5M65PASntWdWRJzSX2yQfnUqvk+np/EQfx3lJMcYydXenQjJOaS+uSCspl18tsvT9yH1MoXDhWzVlVypqOQPmT8H7avV1+Vdvi3WNqLK1v/e/bfp3vuL4Q/MUjpfLu8bCwV1ScXlM2s2n/HEH8biK6rra/7lEMcc/tojEvoQ8b/1veD9v/uJCgt/gLjp0E78i2MnwbtyLcwfhq0I9/C+GnQjhwq5/8F+Jelulx+SXMAAAAASUVORK5CYII=" download="timepad-4326896.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="camera" hidden>
+<h3>За кадром</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Студия видеопроизводства «ЧтоЛучше Медиа»</dd></div>
+<div><dt>13 февраля</dt><dd>Практика с видеокамерой от команды «Летово Джуниор»</dd></div>
+<div><dt>20 марта</dt><dd>Занятие по монтажу от команды «Летово Джуниор»</dd></div>
+<div><dt>3 апреля</dt><dd>Медиа Академия Кинопарка «МОСКИНО»</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC10lEQVR4nO1bUYrjMAyVlMB8JrAHmKOkN1v2ZvFReoCF5LOQoEWy3Wmzi+2yNOts9D7aOHoMwuqzJdmDDK/A0Ut0AOOnQRn7FsZPgzL2LYyfBmXsWxg/DcrYtzD+GeYHA1oIH/3qhwBztF129Kcc9AL3xPyBBVN4ySM0MlwlqvLEzHX7Xww6KX+OCh2mFWGQSLu+8VENSt7Vn1JQMdPj9Hz3uUhoAfB7lPMjTj8/GVBl/HYzFsUyDFdU/QLDvK8/ZPy3zE/HzKOsxReQXbdjhoFvfs1m5uVv/34pqJjpYfyi+XGaIvfyOH8wwNzGJ9BMGvGZXwwyfgXrM9/HrPuvRJVdDyjC3tUfMv5b6t8+psmSP2t9pGu2Rtqr2+rfI/4+wVe3ssPy6DdhDe0ikW4etasl8lib/2T80viCBnTwT2prpMmh7zTdsvgeNb7gtepVG2M+aidLF2k1WHyPzF+RR58wN4yXuQW8SFQF2rjUcFfsfyHoZHyIWg0JVRjeBcv3Jpbp99D9jZvoNxwiKfiH5NQi4hD9Xf0pBRUzz8lv/ddwldKI11bjiDoEWOVT86vV+hsH5zehayW1bhhCw+D6EFrbf4+cP8NXhvxU/7Lffy1/Pnp/cv5gdKLUYerxq1OJvj8p1n38IeO/bX4GUbKe6vtyeG7jqtzdbP89sn4RoAEW/TLMot+5B4ZuEoNEtptMv0fms+9PMjOinh/phntFDK3JqXL/y0Fn1a+iWRhgDceFTk+M5m8LOGyWSv0n4790fxKxl/6kvuzuSmbpfjzyi0HGr+N8Ae4HgvHU6AFWH/0vv2ceO7l1FRNm1jPhh3DX7n8OlGWchj9M8ZJs6Gn9Y3/+COOX3Y/ttI2hmVY8JHSfDBgqpZ+RZ/OZBlXGb/2Xtq6kCA6QrFnhPpenK3i1+U/GTwLt/7uToLT5Nxg/DcrYtzB+GpSxb2H8NChj38L4aVDGDifn/wK3lnEtxnYXZgAAAABJRU5ErkJggg==" width="148" height="148" alt="QR-код регистрации на абонемент «За кадром»">
+<div><a href="https://letovojunior.timepad.ru/event/4328836/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC10lEQVR4nO1bUYrjMAyVlMB8JrAHmKOkN1v2ZvFReoCF5LOQoEWy3Wmzi+2yNOts9D7aOHoMwuqzJdmDDK/A0Ut0AOOnQRn7FsZPgzL2LYyfBmXsWxg/DcrYtzD+GeYHA1oIH/3qhwBztF129Kcc9AL3xPyBBVN4ySM0MlwlqvLEzHX7Xww6KX+OCh2mFWGQSLu+8VENSt7Vn1JQMdPj9Hz3uUhoAfB7lPMjTj8/GVBl/HYzFsUyDFdU/QLDvK8/ZPy3zE/HzKOsxReQXbdjhoFvfs1m5uVv/34pqJjpYfyi+XGaIvfyOH8wwNzGJ9BMGvGZXwwyfgXrM9/HrPuvRJVdDyjC3tUfMv5b6t8+psmSP2t9pGu2Rtqr2+rfI/4+wVe3ssPy6DdhDe0ikW4etasl8lib/2T80viCBnTwT2prpMmh7zTdsvgeNb7gtepVG2M+aidLF2k1WHyPzF+RR58wN4yXuQW8SFQF2rjUcFfsfyHoZHyIWg0JVRjeBcv3Jpbp99D9jZvoNxwiKfiH5NQi4hD9Xf0pBRUzz8lv/ddwldKI11bjiDoEWOVT86vV+hsH5zehayW1bhhCw+D6EFrbf4+cP8NXhvxU/7Lffy1/Pnp/cv5gdKLUYerxq1OJvj8p1n38IeO/bX4GUbKe6vtyeG7jqtzdbP89sn4RoAEW/TLMot+5B4ZuEoNEtptMv0fms+9PMjOinh/phntFDK3JqXL/y0Fn1a+iWRhgDceFTk+M5m8LOGyWSv0n4790fxKxl/6kvuzuSmbpfjzyi0HGr+N8Ae4HgvHU6AFWH/0vv2ceO7l1FRNm1jPhh3DX7n8OlGWchj9M8ZJs6Gn9Y3/+COOX3Y/ttI2hmVY8JHSfDBgqpZ+RZ/OZBlXGb/2Xtq6kCA6QrFnhPpenK3i1+U/GTwLt/7uToLT5Nxg/DcrYtzB+GpSxb2H8NChj38L4aVDGDifn/wK3lnEtxnYXZgAAAABJRU5ErkJggg==" download="timepad-4328836.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="moscow" hidden>
+<h3>Удивительная Москва</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Большой театр</dd></div>
+<div><dt>13 февраля</dt><dd>Метро: квест «Московское подземелье»</dd></div>
+<div><dt>20 марта</dt><dd>Шоколадная фабрика «Красный Октябрь»</dd></div>
+<div><dt>3 апреля</dt><dd>Высотка на Котельнической набережной</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACzElEQVR4nO1bbW6kMAy1DVJ/gjQHmKNkbrBH6pn2BnCUHmAl+DkSyCvbQBlWChmtivjw+0EDeaqsvNqxnRQZ3kFNb9EBnB8Hrcwv4fw4aGV+CefHQSvzSzg/DlqZX8L5V1gfHJDD8Ch7ewVox7nHhvakg97gXpgfWNAMH7mCTF57UVVGzLxv+5NBF+W3o4eGpkcIonRdZqbq4Mmb2pMKSmYaLs+v751IC4CfozvPcfn1WQHtjJ8v3sVjGcIXqv8CQ7utPeT8H1mfgpkricUPkF23YIbAT4vZzNz97+9PBSUzDc5PWp9aU+RShu0HA7T5OALNpBFf+ckg5+8gPvP0zrr/iqpcl4Di2JvaQ87/kfq3HNNkyZ+1PtKYrUqbd3v9e8S/T7DqtpqK4EHaTpTO5r5rs3uzn5yfoq9BBA2SS2n9C9bk0G+abrm+B/bfzLxWm1jjNwCuNEirO7u+h82vUBMqy5oh6zD8vnUIxZ8p++rHFGxv9pPz4+C5r3bmsDpa9KTdfw+sL8y1zExfC82yHVv09vh88PoXrdZtb4DhS7/38lRpe+9vHLt/VUp8tkMk1VJLo4yhLgdprYTaq/3JoGvGZ5Bd13bi74S50fpISJ4/nyI+QyZZs0bloVOJQ8z+YNyn/eT81PN9roqnHO3LhqutqzYfo7JMvPJTQc7fRf1bsPivHh3JKVJbAkPRyDdRtmjcf0/Qn+Rx6506WTC1Jr0+OsX9Sa7s6De3nBps5Pevjq0vTP0N/JSGxnfWDJY6P+XMcEN7kkHp1Evz2+mEdyx98WGui2jX7fz89xT362qcJ8xc/7KmpedXZ+IH6U8GDdd6E9rvXx3dfwttYwBgYOlvSLlU36VmskppOCncn/3k/Chy+2FRGTJ9SBF8G27E1vfu5Qqer2cctDM++v93H0ovcn4UFJ/+B86Pg1bml3B+HLQyv4Tz4zj6+vwFzmmIkbVHV2kAAAAASUVORK5CYII=" width="148" height="148" alt="QR-код регистрации на абонемент «Удивительная Москва»">
+<div><a href="https://letovojunior.timepad.ru/event/4327451/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACzElEQVR4nO1bbW6kMAy1DVJ/gjQHmKNkbrBH6pn2BnCUHmAl+DkSyCvbQBlWChmtivjw+0EDeaqsvNqxnRQZ3kFNb9EBnB8Hrcwv4fw4aGV+CefHQSvzSzg/DlqZX8L5V1gfHJDD8Ch7ewVox7nHhvakg97gXpgfWNAMH7mCTF57UVVGzLxv+5NBF+W3o4eGpkcIonRdZqbq4Mmb2pMKSmYaLs+v751IC4CfozvPcfn1WQHtjJ8v3sVjGcIXqv8CQ7utPeT8H1mfgpkricUPkF23YIbAT4vZzNz97+9PBSUzDc5PWp9aU+RShu0HA7T5OALNpBFf+ckg5+8gPvP0zrr/iqpcl4Di2JvaQ87/kfq3HNNkyZ+1PtKYrUqbd3v9e8S/T7DqtpqK4EHaTpTO5r5rs3uzn5yfoq9BBA2SS2n9C9bk0G+abrm+B/bfzLxWm1jjNwCuNEirO7u+h82vUBMqy5oh6zD8vnUIxZ8p++rHFGxv9pPz4+C5r3bmsDpa9KTdfw+sL8y1zExfC82yHVv09vh88PoXrdZtb4DhS7/38lRpe+9vHLt/VUp8tkMk1VJLo4yhLgdprYTaq/3JoGvGZ5Bd13bi74S50fpISJ4/nyI+QyZZs0bloVOJQ8z+YNyn/eT81PN9roqnHO3LhqutqzYfo7JMvPJTQc7fRf1bsPivHh3JKVJbAkPRyDdRtmjcf0/Qn+Rx6506WTC1Jr0+OsX9Sa7s6De3nBps5Pevjq0vTP0N/JSGxnfWDJY6P+XMcEN7kkHp1Evz2+mEdyx98WGui2jX7fz89xT362qcJ8xc/7KmpedXZ+IH6U8GDdd6E9rvXx3dfwttYwBgYOlvSLlU36VmskppOCncn/3k/Chy+2FRGTJ9SBF8G27E1vfu5Qqer2cctDM++v93H0ovcn4UFJ/+B86Pg1bml3B+HLQyv4Tz4zj6+vwFzmmIkbVHV2kAAAAASUVORK5CYII=" download="timepad-4327451.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="transport" hidden>
+<h3>Транспорт будущего</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Учебный центр S7</dd></div>
+<div><dt>13 февраля</dt><dd>Музей транспорта и павильон «Умный город»</dd></div>
+<div><dt>20 марта</dt><dd>Инженерный центр автозавода «Москвич»</dd></div>
+<div><dt>3 апреля</dt><dd>Технопарк «Сколково»</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC3klEQVR4nO1aS47bMAx9ogV06QBzgB5FuUHP1CP1BvZRcoAB7OUAHrAgJXkSTyE7i3HlMd8iUcS3IMSQ4keO8Qx6eooOGL8MWpEvYfwyaEW+hPHLoBX5EsYvg1bkSxj/DOfjEjzcdcwfiusYv5277qjPdtAT3BPzAwsGgH9f3h3QTuCuZUm+GhVx3fpvBp2M79P3eAHCH8ABzYT+8uo53FyUxb199CHjf4l9H+DQNoz+F4tpH2HnXwbVbt/QSXweHRCGd88Y99WHjP8l9m3lgh0BlkjNGF+mGLMF9y0QO/8yqE5+rynyBXBXNKy5cl69x/R5X302g7ZTT+y/PP9OAbmdgP4Cx4/eW5/+ZPyt9S+gpS/k/o1oWIwsUhV88LeDjF/H+TScql5djV7zK4dwcw6Bc3lk9jrY/xmxe9FJQA5Dw9zN7Y4u2pwZYZh5telPxi+DI4bkv7FhJebWPWZxXTF3srmdZxlUq/9ydN3stWLpdrZqblKafY9pX2gEViMnh00XLkcnHuaYXZv+ZPyt/Q0H+GhWjukW3r1LMXuGnWcZVCl/9OLJb1InicllKnjVJPomq5hY76nPVtBm5rnjM6dZ4P2FO4hch4Sabll8PiyfZerLXfsWmxwSmmUIzHIxiyDu7afPdtAT3JPnV/8qh6HQwtj89+j1b+Dcv0rmbmSlkdrse2z7drH0FcS7NnU6kGD2PbZ9Z9w1sTj6dH56ZfXvEe3r9TNPjJqJtVLC+KJ7DnHS3756rlN/Mv5T7yfR/4yjXyzc+ZG/GWT8OvobLr1wDrcfYtXc6ehlMBxuNv/9Jv9n58R/NX8Omk7rSw7Z+z/6rIFWGefm+087o58c2oFd7xpZ6Zud1JiuT38yfhms12y6f3PCPFe9iPmz9SeP+n9DSqNw39DIK8xDYOs/f5v3k5jiz4+nk3lcuIc+ZPwiqCz+BOOXQSvyJYxfBq3IlzB+GbQiX8L4ZdR2Pn8BF5LZNiEd/NEAAAAASUVORK5CYII=" width="148" height="148" alt="QR-код регистрации на абонемент «Транспорт будущего»">
+<div><a href="https://letovojunior.timepad.ru/event/4329192/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC3klEQVR4nO1aS47bMAx9ogV06QBzgB5FuUHP1CP1BvZRcoAB7OUAHrAgJXkSTyE7i3HlMd8iUcS3IMSQ4keO8Qx6eooOGL8MWpEvYfwyaEW+hPHLoBX5EsYvg1bkSxj/DOfjEjzcdcwfiusYv5277qjPdtAT3BPzAwsGgH9f3h3QTuCuZUm+GhVx3fpvBp2M79P3eAHCH8ABzYT+8uo53FyUxb199CHjf4l9H+DQNoz+F4tpH2HnXwbVbt/QSXweHRCGd88Y99WHjP8l9m3lgh0BlkjNGF+mGLMF9y0QO/8yqE5+rynyBXBXNKy5cl69x/R5X302g7ZTT+y/PP9OAbmdgP4Cx4/eW5/+ZPyt9S+gpS/k/o1oWIwsUhV88LeDjF/H+TScql5djV7zK4dwcw6Bc3lk9jrY/xmxe9FJQA5Dw9zN7Y4u2pwZYZh5telPxi+DI4bkv7FhJebWPWZxXTF3srmdZxlUq/9ydN3stWLpdrZqblKafY9pX2gEViMnh00XLkcnHuaYXZv+ZPyt/Q0H+GhWjukW3r1LMXuGnWcZVCl/9OLJb1InicllKnjVJPomq5hY76nPVtBm5rnjM6dZ4P2FO4hch4Sabll8PiyfZerLXfsWmxwSmmUIzHIxiyDu7afPdtAT3JPnV/8qh6HQwtj89+j1b+Dcv0rmbmSlkdrse2z7drH0FcS7NnU6kGD2PbZ9Z9w1sTj6dH56ZfXvEe3r9TNPjJqJtVLC+KJ7DnHS3756rlN/Mv5T7yfR/4yjXyzc+ZG/GWT8OvobLr1wDrcfYtXc6ehlMBxuNv/9Jv9n58R/NX8Omk7rSw7Z+z/6rIFWGefm+087o58c2oFd7xpZ6Zud1JiuT38yfhms12y6f3PCPFe9iPmz9SeP+n9DSqNw39DIK8xDYOs/f5v3k5jiz4+nk3lcuIc+ZPwiqCz+BOOXQSvyJYxfBq3IlzB+GbQiX8L4ZdR2Pn8BF5LZNiEd/NEAAAAASUVORK5CYII=" download="timepad-4329192.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="treasure" hidden>
+<h3>Где прячут сокровища</h3>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Выставка «Алмазный фонд», Оружейная палата Московского Кремля</dd></div>
+<div><dt>6 февраля</dt><dd>Музей «Самоцветы»</dd></div>
+<div><dt>20 марта</dt><dd>Музей «Эмалис»</dd></div>
+<div><dt>3 апреля</dt><dd>Студия GlassBaker</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACv0lEQVR4nO1aS46jQAx9NuxBmgP0USo3mCON+khzAzhKDhAJliMReWQX0AkjFUSaIKrxWxAKv4VVjl3+FAleQcsv0QHnp8Er8iWcnwavyJdwfhq8Il/C+WnwinwJ559hf2hECbr008Nw6eMv0WVHfbaDX+CemB9E0QHyWd8JqAZIU4kmX4WJ5Nj6bwafjF+Ov30NhN8AAcWAtr6VEq4UZfHbPvqw899i3ycQqkLQ/hQ17TN8/9Pgo9s3NBqfewJCdy8F/b76sPPfYt9KD9geEI3Ugv7HEGO24rEF4vufBh+T31qKXAN0QSGWK09v95g+76vPZvB26on9V+b1GJCrAWhrkDx77/H0Z+dvrX8BK32h529EIWpklZrgi78d7PwD7I/EWteqXrWqWlrzK0K4EiHIVB65vbKMzzTXuraKlm7rYiBNvCjmXLvow87/r/uD2J1qnhtWtpTOWldD7G7FFlfj+58GH9K+CJ0tNDTbQ/MrVLNVpyal2zdX+8rkxKPDjgeuRCdW67v/Zt+/6kttTd70rDVPvpcUPXk/fdj574rPEl3X3sxhu/kh5tgen/P7f2K0m76Grng6cDv9OBdObt/M579A9YfkMzadbQgs6th3kkbL4V312QzeTj13fC4eZvmWaU3fRsd2/83YvjJnzZYwP5RLIebPbt+87dtYV8M+zEUSYhJtcPvmbd8ZsbUxey3iwazw+jfj/jMiikFstNB+DPaNECf91a30/vO3uD9psIT5wZ0fIvVB9d8MPim/n244tx9jpWRTX7vYgXD1+W/m9p1Av65TrRs0nbZKScN1Jvqvgc9+f7Kti3g/llqy+a/d2Sn9/nP+8yOZS9+HpXh/8hvYd8Q8+o2tDcxDYO8/f5v7kxhXX1cnp3HhHvqw85PgtPgfOD8NXpEv4fw0eEW+hPPT4BX5Es5P42j78xetCtNM5dWaOAAAAABJRU5ErkJggg==" width="148" height="148" alt="QR-код регистрации на абонемент «Где прячут сокровища»">
+<div><a href="https://letovojunior.timepad.ru/event/4327833/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACv0lEQVR4nO1aS46jQAx9NuxBmgP0USo3mCON+khzAzhKDhAJliMReWQX0AkjFUSaIKrxWxAKv4VVjl3+FAleQcsv0QHnp8Er8iWcnwavyJdwfhq8Il/C+WnwinwJ559hf2hECbr008Nw6eMv0WVHfbaDX+CemB9E0QHyWd8JqAZIU4kmX4WJ5Nj6bwafjF+Ov30NhN8AAcWAtr6VEq4UZfHbPvqw899i3ycQqkLQ/hQ17TN8/9Pgo9s3NBqfewJCdy8F/b76sPPfYt9KD9geEI3Ugv7HEGO24rEF4vufBh+T31qKXAN0QSGWK09v95g+76vPZvB26on9V+b1GJCrAWhrkDx77/H0Z+dvrX8BK32h529EIWpklZrgi78d7PwD7I/EWteqXrWqWlrzK0K4EiHIVB65vbKMzzTXuraKlm7rYiBNvCjmXLvow87/r/uD2J1qnhtWtpTOWldD7G7FFlfj+58GH9K+CJ0tNDTbQ/MrVLNVpyal2zdX+8rkxKPDjgeuRCdW67v/Zt+/6kttTd70rDVPvpcUPXk/fdj574rPEl3X3sxhu/kh5tgen/P7f2K0m76Grng6cDv9OBdObt/M579A9YfkMzadbQgs6th3kkbL4V312QzeTj13fC4eZvmWaU3fRsd2/83YvjJnzZYwP5RLIebPbt+87dtYV8M+zEUSYhJtcPvmbd8ZsbUxey3iwazw+jfj/jMiikFstNB+DPaNECf91a30/vO3uD9psIT5wZ0fIvVB9d8MPim/n244tx9jpWRTX7vYgXD1+W/m9p1Av65TrRs0nbZKScN1Jvqvgc9+f7Kti3g/llqy+a/d2Sn9/nP+8yOZS9+HpXh/8hvYd8Q8+o2tDcxDYO8/f5v7kxhXX1cnp3HhHvqw85PgtPgfOD8NXpEv4fw0eEW+hPPT4BX5Es5P42j78xetCtNM5dWaOAAAAABJRU5ErkJggg==" download="timepad-4327833.png">Скачать QR-код</a></div>
+</div>
+</section>
+<section class="affiche-program" data-affiche-program="fashion" hidden>
+<h3>Где начинается мода</h3>
+<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+</section>
+<section class="affiche-program" data-affiche-program="tretyakov" hidden>
+<h3>Братья Третьяковы</h3>
+<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+</section>
+<section class="affiche-program" data-affiche-program="industry" hidden>
+<h3>Тайны производств</h3>
+<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+</section>
+<section class="affiche-program" data-affiche-program="cell" hidden>
+<h3>Как запрограммировать клетку</h3>
+<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+</section>
+</div>
+</section>
+<section class="lesson-step" id="text">
+<h2><span class="step-index">02</span> Подготовь текст и QR-код</h2>
+<ol>
+<li><strong>Заголовок.</strong> Перепиши название абонемента. Под ним укажи, для каких классов программа.</li>
+<li><strong>Даты и места.</strong> На каждый выезд оставь одну строку. Напиши дату и куда едем. Время на афише не указывай.</li>
+<li><strong>Запись.</strong> Скачай QR-код из карточки выбранного абонемента. Для афиши рядом с кодом подготовь подпись «Записаться в Timepad».</li>
+</ol>
+<p>Если выбрал тему для 5–6 классов, сохрани черновик и оставь места для дат, выездов и QR-кода. Заполни их, когда получишь данные.</p>
+<div class="inline-prompt">
+<label for="poster-text">Запрос для короткого текста</label>
+<textarea id="poster-text" rows="8" spellcheck="false">Подготовь короткий текст афиши для родителей и школьников.
+Абонемент: [точное название]. Классы: [классы].
+Выезды: [вставь даты и места из карточки].
+
+Сохрани название, даты и места. Запиши по одному выезду в строке, без времени. В конце добавь подпись «Записаться в Timepad». Если сведений не хватает, оставь место для них.</textarea>
+<div class="copy-row"><button type="button" data-copy="poster-text">Скопировать запрос</button><span role="status"></span></div>
+</div>
+</section>
+<section class="lesson-step" id="image">
+<h2><span class="step-index">03</span> Подготовь главное изображение</h2>
+<p>Выбери один образ, по которому зритель догадается о теме. Для «Где живет книга» можно показать раскрытую книгу, для «За кадром» — камеру, а для «Транспорта будущего» — необычный поезд.</p>
+<ol>
+<li>Реши, что зритель должен заметить первым. Выбери фон и стиль: фотография, рисунок или коллаж.</li>
+<li>Сделай рисунок сам или создай изображение с помощью ИИ. Оставь свободное место под название, список выездов и QR-код. Текст и QR-код добавишь отдельно.</li>
+<li>Посмотри на результат. Если главный предмет теряется, попроси ИИ увеличить его или упростить фон.</li>
+</ol>
+<div class="inline-prompt">
+<label for="poster-image">Запрос для главного изображения</label>
+<textarea id="poster-image" rows="7" spellcheck="false">Создай вертикальную иллюстрацию для афиши абонемента «[название]».
+Главный объект: [что зритель заметит первым].
+Стиль и настроение: [твои решения]. Фон: [какой].
+Оставь свободное место [где] для заголовка, списка выездов и QR-кода. Сделай только изображение. Текст и QR-код я добавлю отдельно.</textarea>
+<div class="copy-row"><button type="button" data-copy="poster-image">Скопировать запрос</button><span role="status"></span></div>
+</div>
+</section>
+<section class="lesson-step" id="check">
+<h2><span class="step-index">04</span> Проверь и сохрани</h2>
+<ul class="checklist">
+<li><label><input type="checkbox">В тексте есть название абонемента, классы, даты и места. Время убрано.</label></li>
+<li><label><input type="checkbox">Я навёл камеру телефона на QR-код и сверил адрес с кнопкой Timepad в карточке.</label></li>
+<li><label><input type="checkbox">Иллюстрация подходит программе, а на афише хватит места для текста и кода.</label></li>
+</ul>
+<p>Если готовишь черновик для 5–6 классов, отметь, каких данных ещё не хватает.</p>
+<p class="lesson-result"><strong>Результат урока</strong> Сохрани текст, главное изображение и QR-код в одной папке. На следующем занятии из них можно будет собрать афишу.</p>
+<div class="lesson-actions"><a href="creative-poster-design.html">Дальше: оформление плаката или афиши</a></div>
+</section>
+</article>
+</main>
+</body>
+</html>

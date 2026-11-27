@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт учителя информатики</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html" aria-current="page">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
+<main class="shell" id="main">
+<section class="site-hero">
+<div class="hero-copy"><h1>Сайт учителя<br><span>информатики</span></h1>
+<a class="button" href="#subjects">К разделам</a></div>
+<canvas id="signal-field" class="signal-field" aria-hidden="true"></canvas>
+<button id="pause-signals" class="button secondary" type="button" aria-pressed="false" hidden>Пауза</button>
+</section>
+<section aria-labelledby="subjects">
+<h2 class="catalog-label" id="subjects">Разделы</h2>
+<a class="feature-card feature-card--subject" href="neural.html" aria-labelledby="featured-subject">
+  <div class="feature-copy"><h3 id="featured-subject">Нейросети</h3><span class="feature-action">Открыть раздел <span aria-hidden="true">↗</span></span></div>
+  <div class="feature-art neural-art" aria-hidden="true"><canvas id="subject-field"></canvas></div>
+</a>
+</section>
+</main>
+</body>
+</html>
