@@ -122,16 +122,21 @@ function routeSketch(index) {
 function stepPanel(item,index) {
   const [heading,text,check,prompt] = item;
   const guide=edition==="workshop" && lessonGuides[entry]?.[index];
+  const reading=edition==="workshop" && lessonReading[entry];
+  const last=index===catalog[entry].steps.length-1;
   const inactive = fullLesson || index === step ? "" : ' inert aria-hidden="true"';
   return `<section class="step-panel" data-panel="${index}"${inactive}>
     <div class="step-task"><h2 tabindex="-1">${heading}</h2>
+    ${reading && index===0?`<section class="full-only lesson-reading"><h3>${reading[0]}</h3><p>${reading[1]}</p></section>`:""}
     <p class="instruction">${text}</p>
     ${prompt?`<div class="lesson-prompt"><label for="lesson-prompt-${index}">Запрос к ИИ</label>
       <textarea id="lesson-prompt-${index}" rows="5" spellcheck="false">${prompt}</textarea>
       <div class="prompt-controls"><button type="button" data-copy-prompt>Скопировать запрос</button><span role="status"></span></div></div>`:""}
-    ${guide?`<details class="guide-actions"${fullLesson?" open":""}><summary>Подробно по действиям</summary><ol>${guide.actions.map(action=>`<li>${action}</li>`).join("")}</ol></details>
-      <details class="guide-why"${fullLesson?" open":""}><summary>${guide.question}</summary><p>${guide.answer}</p>${guide.example?`<p>${guide.example}</p>`:""}</details>`:""}
-    <div class="check"><strong>Как проверить себя</strong><p>${check}</p></div></div>
+    ${guide?`<details class="full-only guide-actions" open><summary>Подробно по действиям</summary><ol>${guide.actions.map(action=>`<li>${action}</li>`).join("")}</ol></details>
+      <details class="full-only guide-why" open><summary>${guide.question}</summary><p>${guide.answer}</p>${guide.example?`<p>${guide.example}</p>`:""}</details>`:""}
+    <div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>
+    ${reading && last?`<section class="full-only lesson-reading"><h3>Попробуй сам</h3><p>${reading[2]}</p></section>`:""}
+    </div>
     ${entry==="portfolio" ? portfolioExample(index) : ""}
     ${guide && entry==="instructions"?`<figure class="full-only route-sketch">${routeSketch(index)}</figure>`:""}
   </section>`;
@@ -204,7 +209,6 @@ function showStep(previous,modeChanged=false) {
   updateStepLinks();
   if (modeChanged) {
     main.querySelector(".exercise").classList.toggle("full-view",fullLesson);
-    main.querySelectorAll(".guide-actions,.guide-why").forEach(detail=>{detail.open=fullLesson;});
     if(step===previous) return;
   }
   incoming.querySelector("h2").focus({preventScroll:true});
