@@ -151,13 +151,15 @@ function lesson(id,title,nav) {
       ${m.intro?`<p class="lesson-intro">${m.intro}</p>`:""}
       ${previous?`<p class="lesson-previous"><a href="${lessonLink(previous,fullLesson)}">Предыдущий урок «${catalog[previous].title}»</a></p>`:""}
     </header>
-    ${guided?`<label class="lesson-format">Как пройти урок <select id="lesson-format"><option value="steps">По шагам</option><option value="full"${fullLesson?" selected":""}>Весь урок</option></select></label>`:""}
+    ${guided?`<nav class="lesson-format" aria-label="Формат урока">
+      <a data-view="steps" href="${stepRoute(id,step+1)}">По шагам</a>
+      <a data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>
+    </nav>`:""}
     ${edition==="workshop" && !m.intro ? materialScene(id) : ""}
     ${guided?`<nav class="full-only reading-toc" aria-label="Содержание урока"><h2>Содержание</h2><ol>${m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,true)}">${name}</a></li>`).join("")}</ol></nav>`:""}
     <div class="exercise-body">
       <aside class="progress"><p class="step-count">Шаг ${step+1} из ${m.steps.length}</p>
         <nav aria-label="Шаги задания">${stops}</nav>
-        ${guided?`<a class="progress-full" href="${stepRoute(id,step+1,true)}">Читать полный урок</a>`:""}
         ${illustration}
       </aside>
       <div class="single">
@@ -202,9 +204,8 @@ function showStep(previous,modeChanged=false) {
   updateStepLinks();
   if (modeChanged) {
     main.querySelector(".exercise").classList.toggle("full-view",fullLesson);
-    main.querySelector("#lesson-format").value=fullLesson?"full":"steps";
     main.querySelectorAll(".guide-actions,.guide-why").forEach(detail=>{detail.open=fullLesson;});
-    if(fullLesson){main.querySelector(".reading-toc").scrollIntoView({block:"nearest"});return;}
+    if(step===previous) return;
   }
   incoming.querySelector("h2").focus({preventScroll:true});
   if (fullLesson || (incoming.closest(".portfolio-lesson, .course-lesson") && incoming.getBoundingClientRect().top < 0)) {
@@ -213,8 +214,12 @@ function showStep(previous,modeChanged=false) {
 }
 
 function updateStepLinks() {
-  const fullLink=main.querySelector(".progress-full");
-  if(fullLink) fullLink.href=stepRoute(entry,step+1,true);
+  main.querySelectorAll(".lesson-format a").forEach(link=>{
+    const showsFull=link.dataset.view==="full";
+    link.href=stepRoute(entry,step+1,showsFull);
+    if(showsFull===fullLesson) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  });
   const back = main.querySelector(".step-actions .back");
   const next = main.querySelector(".step-actions .action");
   const lesson = catalog[entry];
@@ -236,6 +241,20 @@ function reading(id) {
   if(m.scene && !steps) return `<article class="frame article">${nav}<header class="article-title">${title}<p class="deck">${m.dek}</p></header><div class="project-spread article-scene"><div class="prose">${m.sections.map(([h,t])=>`<section><h2>${h}</h2><p>${t}</p></section>`).join("")}</div>${workshopScene(m.scene)}</div></article>`;
   if(!steps) return '<article class="frame article">'+nav+'<header class="article-title">'+title+'<p class="deck">'+m.dek+'</p></header><div class="essay"><figure>'+pic(id)+credit(id)+'</figure><div class="prose">'+m.sections.map(([h,t])=>'<section><h2>'+h+'</h2><p>'+t+'</p></section>').join("")+'<a class="action" href="'+route("browse","articles")+'">К статьям</a></div></div></article>';
   return lesson(id,title,nav);
+}
+function showModuleSection() {
+  if(page!=="module") return false;
+  const key=location.hash.split("/")[3];
+  const heading=key && document.getElementById("curriculum-"+key);
+  main.querySelectorAll(".curriculum-index a").forEach(link=>{
+    if(heading && link.hash===location.hash) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
+  if(!heading) return false;
+  if(!matchMedia("(min-width: 840px)").matches) main.querySelector(".curriculum-index")?.removeAttribute("open");
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"start"});
+  return true;
 }
 function render() {
   const previous = {edition,page,entry,step,activeModule,fullLesson};
@@ -259,6 +278,7 @@ function render() {
     a.href="#"+a.dataset.edition+(page==="home"?"":"/"+page+"/"+entry+(page==="read"&&catalog[entry].steps?"/"+(step+1):""));
     if(a.dataset.edition===edition) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
   });
+  if (page==="module" && previous.edition===edition && previous.page===page && previous.entry===entry) return;
   if (page==="read" && catalog[entry].steps && previous.edition===edition && previous.page===page && previous.entry===entry && previous.activeModule===activeModule) {
     if (previous.step !== step || previous.fullLesson!==fullLesson) showStep(previous.step,previous.fullLesson!==fullLesson);
     keyboardStep = false;
@@ -303,10 +323,13 @@ main.addEventListener("click",event=>{
     main.querySelector('[data-turn="'+button.dataset.turn+'"]').focus({preventScroll:true});
   }
 });
-main.addEventListener("change",event=>{
-  if(event.target.id==="lesson-format") location.hash=stepRoute(entry,step+1,event.target.value==="full");
-});
 main.addEventListener("click",event=>{
+  const topic=event.target.closest(".curriculum-index a");
+  if(topic && topic.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+    event.preventDefault();
+    showModuleSection();
+    return;
+  }
   const link=event.target.closest(".reading-toc a");
   if(link && link.hash===location.hash){
     event.preventDefault();
@@ -319,9 +342,11 @@ document.getElementById("up").onclick=e=>{e.preventDefault();document.querySelec
 window.addEventListener("hashchange",event=>{
   const oldRoute=new URL(event.oldURL).hash.slice(1).split("/");
   render();
+  if(showModuleSection()) return;
   if(oldRoute[0]===edition){
     const sameLesson=["read","full"].includes(oldRoute[1])&&page==="read"&&oldRoute[2]===entry&&catalog[entry].steps;
     if(!sameLesson && !(fullLesson && step>0)) { main.focus({preventScroll:true}); scrollTo(0,0); }
   }
 });
 render();
+showModuleSection();

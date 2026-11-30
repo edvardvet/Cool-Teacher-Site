@@ -106,7 +106,6 @@ figcaption{margin-top:8px;font-size:.82rem;color:inherit;line-height:1.35}
 .step-panel[inert]{visibility:hidden;pointer-events:none}
 .step-panel h2{font:normal clamp(1.85rem,3vw,3rem)/1.1 var(--display);letter-spacing:-.035em;margin:0;text-align:left;text-wrap:balance}
 .step-panel h2:focus-visible{outline:2px solid currentColor;outline-offset:0}
-.step-time{margin:.25rem 0 .7rem;color:var(--accent);font-size:.85rem;font-variant-numeric:tabular-nums}
 .instruction,.check p,.prose p{max-width:65ch;text-wrap:pretty}
 .instruction{font-size:clamp(1.05rem,1rem + .28vw,1.24rem);margin-top:.85rem}
 .check{border-top:1px solid var(--rule);margin:1.1rem 0 .2rem;padding-top:.65rem}

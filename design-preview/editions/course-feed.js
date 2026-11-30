@@ -1,6 +1,6 @@
 const courseCopy = {
   ai:"Разрабатывай игры и сайты с ИИ. Пробуй нейросети в работе с текстом, музыкой и видео.",
-  electronics:"Пройди путь от чертежа корпуса до проверки устройства на Arduino.",
+  electronics:"Собери игру на Arduino от виртуальной схемы до испытаний устройства.",
   graphics:"Работай с узлами, кривыми и точными размерами в Inkscape.",
   modeling:"Собирай объёмные детали, проверяй размеры и посадку крышки.",
   robotics:"Составляй алгоритмы движения и проверяй маршрут на препятствиях."
@@ -15,30 +15,24 @@ const learningModules = {
   solids:{course:"modeling",name:"Модели из простых тел",film:"drafting"},
   commands:{course:"robotics",name:"Движение и команды",film:"robotics"}
 };
-const lessonFilms = {
-  "game-case":"drafting","signal-test":"electronics",portfolio:"layout","portfolio-page":"code",
-  soundtrack:"spectrum","short-story":"text","storyboard":"film","short-film":"film",
-  "color-game":"code","score-app":"score","vector-repeat":"graphics",pattern:"pattern","model-box":"drafting"
-};
 function moduleProjects(id) {
   const m=learningModules[id];
-  return Object.values(projects).filter(p=>p.shelves[m.course]===m.name);
+  return Object.entries(projects).filter(([,p])=>p.shelves[m.course]===m.name);
+}
+function itemsInModule(project,id) {
+  return project.moduleItems?.[id] || project.items;
 }
 function moduleForMaterial(id,preferred) {
-  const candidates=Object.keys(learningModules).filter(key=>moduleProjects(key).some(p=>p.items.includes(id)));
+  const candidates=Object.keys(learningModules).filter(key=>moduleProjects(key).some(([,p])=>itemsInModule(p,key).includes(id) || p.related?.includes(id)));
   return candidates.includes(preferred)?preferred:candidates[0];
 }
 function countNoun(n,one,few,many) {
   return n+" "+(n%100>=11 && n%100<=14?many:n%10===1?one:n%10>=2 && n%10<=4?few:many);
 }
-function filmCard({title,description,meta,action,href,fullHref,film,offset=0}) {
-  const tag=fullHref?"article":"a";
-  const actions=fullHref
-    ? `<div class="card-reading-links"><a class="card-steps" href="${href}">Пройти по шагам</a><a class="card-full" href="${fullHref}">Читать полный урок</a></div>`
-    : `<span class="film-action">${action}</span>`;
-  return `<${tag} class="film-card film-${film}"${fullHref?"":` href="${href}"`}><div class="film-copy">
-    ${meta ? `<span class="film-meta">${meta}</span>` : ""}<h2>${title}</h2><p>${description}</p>${actions}
-    </div><div class="film-stage" aria-hidden="true"><canvas data-film="${film}" data-offset="${offset}"></canvas></div></${tag}>`;
+function filmCard({title,description,meta,action,href,film,offset=0}) {
+  return `<a class="film-card film-${film}" href="${href}"><div class="film-copy">
+    ${meta ? `<span class="film-meta">${meta}</span>` : ""}<h2>${title}</h2><p>${description}</p><span class="film-action">${action}</span>
+    </div><div class="film-stage" aria-hidden="true"><canvas data-film="${film}" data-offset="${offset}"></canvas></div></a>`;
 }
 function feedHeader(title,crumbs="") {
   return `${crumbs?'<nav class="learn-crumbs" aria-label="Путь">'+crumbs+'</nav>':""}<div class="feed-title"><h1>${title}</h1><button type="button" data-film-toggle>Пауза анимации</button></div>`;
@@ -50,10 +44,7 @@ function courseHome() {
     title:d.name,description:courseCopy[id],meta:countNoun(d.branches.length,"модуль","модуля","модулей"),
     action:"Открыть курс",href:route("course",id),film:id,offset:i*.8
   })).join("");
-  const today=[["game-case","devices"],["portfolio","sites"]].map(([id,mod])=>
-    `<a href="${route("read",id,"1",mod)}"><b>${catalog[id].grade} класс</b> · ${catalog[id].title}</a>`).join("");
   return `<section class="frame course-feed">${feedHeader("Курсы")}
-    <nav class="class-shortcuts" aria-label="Уроки для классов">${today}</nav>
     <div class="film-list">${cards}</div>
     <nav class="more-formats"><a href="${route("browse","articles")}">Читать статьи</a><a href="${route("browse","practices")}">Выбрать практику</a></nav></section>`;
 }
@@ -61,23 +52,38 @@ function coursePage(id) {
   const modules=Object.entries(learningModules).filter(([,m])=>m.course===id);
   const cards=modules.map(([key,m],i)=>{
     const contents=moduleProjects(key);
-    return filmCard({title:m.name,description:contents.map(p=>p.name).join(" · "),action:"Открыть модуль",href:route("module",key),film:m.film,offset:i});
+    const description=key==="creative"?"От рассказа и комикса до песни, клипа и собственного проекта.":contents.map(([,p])=>p.intro).join(" ");
+    return filmCard({title:m.name,description,action:"Открыть модуль",href:route("module",key),film:m.film,offset:i});
   }).join("");
   return `<section class="frame course-feed">${feedHeader(directions[id].name,coursesAnchor())}<div class="film-list">${cards}</div></section>`;
 }
 function modulePage(id) {
   const m=learningModules[id], groups=moduleProjects(id);
+  const hasTopics=groups.length>1;
+  const topics=hasTopics?`<details class="curriculum-index"${matchMedia("(min-width: 840px)").matches?" open":""}><summary>Темы курса</summary>
+    <nav aria-label="Темы курса"><ul>${groups.map(([key,p])=>`<li><a href="${route("module",id,key)}">${p.name}</a></li>`).join("")}</ul></nav></details>`:"";
   let number=0;
-  const content=groups.map(p=>{
-    const items=p.items.map(item=>{
-      const v=catalog[item];number++;
-      const fullHref=lessonGuides[item]?route("full",item,"1",id):null;
-      return filmCard({title:v.title,description:v.dek,meta:fullHref?v.time:`${v.type} · ${v.time}`,fullHref,action:v.type==="Урок"?"Начать урок":"Начать практику",
-        href:route("read",item,"1",id),film:lessonFilms[item]||m.film,offset:number});
+  const content=groups.map(([key,p])=>{
+    const ids=itemsInModule(p,id);
+    const start=number+1;
+    const related=p.related?`<details class="module-reading"><summary>Материалы в помощь</summary>${list(p.related)}</details>`:"";
+    const items=ids.map(item=>{
+      const material=catalog[item];
+      return `<li><a class="curriculum-link" href="${route("read",item,"1",id)}" aria-labelledby="curriculum-item-${item}" aria-describedby="curriculum-goal-${item}">
+        <span class="curriculum-position" aria-hidden="true">${++number}</span>
+        <span><strong id="curriculum-item-${item}">${material.title}</strong><span id="curriculum-goal-${item}" class="curriculum-goal">${material.goal || material.dek}</span></span>
+      </a></li>`;
     }).join("");
-    return `<section class="module-project"><h2>${p.name}</h2><div class="film-list">${items}</div>${p.related?`<details class="module-reading"><summary>Материалы в помощь</summary>${list(p.related)}</details>`:""}</section>`;
+    return `<section class="module-project" aria-labelledby="curriculum-${key}">
+      <h2 id="curriculum-${key}" tabindex="-1">${p.name}</h2>
+      ${!hasTopics?`<p class="curriculum-intro">${p.intro}</p>`:""}
+      ${p.moduleItems?`<a class="curriculum-project-link" href="${projectLink(key)}">Все этапы проекта</a>`:""}
+      <ol class="curriculum-lessons" role="list" start="${start}">${items}</ol>${related}</section>`;
   }).join("");
-  return `<div class="frame course-feed">${feedHeader(m.name,coursesAnchor()+" / "+courseAnchor(m.course))}${content}</div>`;
+  return `<div class="frame course-feed curriculum${hasTopics?" has-topics":""}">
+    <nav class="learn-crumbs" aria-label="Путь к курсу">${coursesAnchor()} / ${courseAnchor(m.course)}</nav>
+    <h1>${m.name}</h1><div class="curriculum-layout">${topics}<div class="curriculum-groups">${content}</div></div>
+  </div>`;
 }
 function learningContext(id,mod) {
   if(!mod)return materialContext(id);
