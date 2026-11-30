@@ -15,6 +15,43 @@ body[data-edition="workshop"] {
   clip-path: polygon(32% 0,50% 25%,70% 0,84% 13%,75% 39%,100% 36%,100% 60%,74% 63%,88% 88%,68% 100%,50% 78%,29% 100%,14% 86%,25% 62%,0 59%,0 36%,26% 39%,16% 13%);
 }
 .workshop-home { padding-top: clamp(.6rem,1.4vw,1.4rem); }
+.welcome {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem,4vw,3.75rem);
+  margin-block: clamp(.5rem,2vw,1.5rem) clamp(1.5rem,4vw,3rem);
+  padding: clamp(2rem,7vw,6rem) clamp(1rem,4vw,3.5rem);
+  border-radius: 1rem;
+  background: #ffe1cf;
+}
+.welcome h1 {
+  font-size: clamp(2.25rem,1.2rem + 3.2vw,4.6rem);
+  font-weight: 735;
+  line-height: 1.07;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+.welcome-copy {
+  max-width: 54ch;
+  font-size: clamp(1rem,.92rem + .4vw,1.2rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.welcome-copy p + p { margin-block-start: .85em; }
+.welcome-action {
+  display: inline-block;
+  margin-block-start: 1.35rem;
+  padding: .85em 1.5em;
+  border-radius: .55rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+.welcome-action:hover { background: #102d8d; }
+@media (min-width: 62rem) {
+  .welcome { grid-template-columns: 1.2fr 1fr; }
+}
 .workshop-home h1 { font-size: clamp(2.3rem,4.3vw,4.1rem); letter-spacing: -.05em; margin: 0 0 .36em; }
 .class-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
 .class-lesson {

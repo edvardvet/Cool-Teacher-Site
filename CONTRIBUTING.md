@@ -4,7 +4,7 @@
 
 | Файл | За что отвечает |
 | --- | --- |
-| `index.html` | Главная страница «Мастерской» |
+| `index.html` | Приветственная страница и вход в каталог курсов «Мастерской» (`#workshop`) |
 | `design-preview/editions/lessons-reaction.js`, `lessons-avatar.js`, `lessons-creative.js` | Последовательности уроков, объяснения, задания, запросы и проверки |
 | `design-preview/editions/workshop-catalog.js`, `course-feed.js` | Маршруты, распределение уроков по модулям и каталог |
 | `neural.html` | Выбор курса в разделе «Нейросети» |

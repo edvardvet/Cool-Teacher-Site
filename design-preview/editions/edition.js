@@ -3,6 +3,7 @@ const formats = {all:"Все материалы",articles:"Статьи",practic
 const types = {articles:"Статья",practices:"Практика",lessons:"Урок"};
 const keys = Object.keys(catalog);
 const main = document.getElementById("main");
+const welcome = main.querySelector(".welcome");
 let edition, page, entry, step, cover=0;
 let activeModule;
 let fullLesson=false;
@@ -269,6 +270,7 @@ function render() {
   if(fullLesson)page="read";
   if(edition==="workshop" && view==="course" && own(directions,key))page="course";
   if(edition==="workshop" && view==="module" && own(learningModules,key))page="module";
+  if(welcome && !mode)page="welcome";
   activeModule=edition==="workshop" && page==="read"?moduleForMaterial(key,origin):null;
   entry=page==="browse"?(own(formats,key)?key:"all"):key;
   step=page==="read"&&catalog[entry].steps ? Math.min(catalog[entry].steps.length-1,Math.max(0,(parseInt(n,10)||1)-1)) : 0;
@@ -289,13 +291,15 @@ function render() {
     return;
   }
   const big=edition==="journal"&&page==="home";
-  document.getElementById("header").innerHTML='<div class="frame mast '+(big?"big":"")+'"><'+(big?'h1':'div')+' class="brand"><a href="'+route()+'">Крутой учитель</a></'+(big?'h1':'div')+'>'+(edition==="library"?'<a class="catalog-link" href="'+route()+'">Каталог</a>':'<nav aria-label="Разделы издания">'+formatNav()+'</nav>')+'</div>';
+  const homeHref=welcome && edition==="workshop" ? "#" : route();
+  const navigation=page==="welcome" ? '<nav aria-label="Разделы сайта"></nav>' : '<nav aria-label="Разделы издания">'+formatNav()+'</nav>';
+  document.getElementById("header").innerHTML='<div class="frame mast '+(big?"big":"")+'"><'+(big?'h1':'div')+' class="brand"><a href="'+homeHref+'">Крутой учитель</a></'+(big?'h1':'div')+'>'+(edition==="library"?'<a class="catalog-link" href="'+route()+'">Каталог</a>':navigation)+'</div>';
   if(edition==="workshop") {
     const topNav=document.querySelector(".mast nav");
     topNav.insertAdjacentHTML("afterbegin",`<a href="${route()}" ${page==="home"?'aria-current="page"':""}>Курсы</a>`);
   }
   const homeViews = {journal, library, culture, workshop:courseHome};
-  const views={read:()=>reading(entry),browse:()=>browsed(n),project:()=>projectPage(entry),course:()=>coursePage(entry),module:()=>modulePage(entry),home:homeViews[edition]};
+  const views={read:()=>reading(entry),browse:()=>browsed(n),project:()=>projectPage(entry),course:()=>coursePage(entry),module:()=>modulePage(entry),home:homeViews[edition],welcome:()=>welcome.outerHTML};
   main.innerHTML=views[page]();
   setupScenes(main);
   courseFilms.mount(main);
@@ -303,8 +307,8 @@ function render() {
   if (page==="read" && catalog[entry].steps) updateStepLinks();
   if(fullLesson && step>0) main.querySelector(`[data-panel="${step}"]`).scrollIntoView();
   keyboardStep = false;
-  document.getElementById("foot-home").href=route();
-  const titles={course:directions[entry]?.name,module:learningModules[entry]?.name,read:catalog[entry]?.title,project:projects[entry]?.name,browse:formats[entry],home:edition==="workshop"?"Курсы":editions[edition]};
+  document.getElementById("foot-home").href=homeHref;
+  const titles={course:directions[entry]?.name,module:learningModules[entry]?.name,read:catalog[entry]?.title,project:projects[entry]?.name,browse:formats[entry],home:edition==="workshop"?"Курсы":editions[edition],welcome:"Информатика и проекты"};
   document.title=titles[page]+" · Крутой учитель";
 }
 main.addEventListener("click",event=>{
@@ -345,9 +349,10 @@ document.querySelector(".skip").onclick=e=>{e.preventDefault();main.focus();};
 document.getElementById("up").onclick=e=>{e.preventDefault();document.querySelector(".mast .brand a").focus({preventScroll:true});scrollTo(0,0);};
 window.addEventListener("hashchange",event=>{
   const oldRoute=new URL(event.oldURL).hash.slice(1).split("/");
+  const previousEdition=edition;
   render();
   if(showModuleSection()) return;
-  if(oldRoute[0]===edition){
+  if(previousEdition===edition){
     const sameLesson=["read","full"].includes(oldRoute[1])&&page==="read"&&oldRoute[2]===entry&&catalog[entry].steps;
     if(!sameLesson && !(fullLesson && step>0)) { main.focus({preventScroll:true}); scrollTo(0,0); }
   }
