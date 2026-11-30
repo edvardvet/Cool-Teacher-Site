@@ -49,6 +49,9 @@ body[data-edition="workshop"] {
   text-decoration: none;
 }
 .welcome-action:hover { background: #102d8d; }
+@media (max-width: 24rem) {
+  .welcome h1 { font-size: clamp(1.875rem,.125rem + 8.75vw,2.25rem); }
+}
 @media (min-width: 62rem) {
   .welcome { grid-template-columns: 1.2fr 1fr; }
 }
