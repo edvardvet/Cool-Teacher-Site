@@ -48,40 +48,19 @@ const courseFilms = (() => {
       for(const [x,y] of nodes)dot(g,x,y,1.1+glow*.8,glow>.55?"#ffd2a6":"#afd8ff");
     }
   }
-  function oscilloscope(g,t) {
-    const left=65,top=32,w=312,h=130,right=left+w;
-    const low=top+h-18, high=top+22, period=78;
-    const voltage=tick=>((tick%period)+period)%period<period*.40 ? high : low;
-    g.save();
-    g.fillStyle="#929487";g.fillRect(53,20,394,161);
-    g.fillStyle="#3f4540";g.fillRect(55,22,390,157);
-    g.fillStyle="#111c18";g.fillRect(left-3,top-3,w+6,h+6);
-    g.fillStyle="#17271f";g.fillRect(left,top,w,h);
-    for(let i=0;i<=8;i++)stroke(g,[[left+i*w/8,top],[left+i*w/8,top+h]],"#36513d",.65);
-    for(let j=0;j<=5;j++)stroke(g,[[left,top+j*h/5],[right,top+j*h/5]],"#36513d",.65);
-    const sweep=(t/2.8+.30)%1,beam=left+sweep*w;
-    // A triggered sweep refreshes the same pulse. The trace persists between passes.
-    const line=[[left,high]];
-    for(let x=0;x<w;x+=period) {
-      line.push([left+x+period*.40,high],[left+x+period*.40,low],[left+x+period,low]);
-      if(x+period<w)line.push([left+x+period,high]);
-    }
-    stroke(g,line,"#658d65",1.35);
-    g.save();g.beginPath();g.rect(left,top,beam-left,h);g.clip();
-    const phosphor=g.createLinearGradient(left,0,Math.max(left+.01,beam),0);
-    phosphor.addColorStop(0,"#9db779");phosphor.addColorStop(.86,"#cce69c");phosphor.addColorStop(1,"#edffc8");
-    g.shadowColor="#9ecf78";g.shadowBlur=4;stroke(g,line,phosphor,1.85);g.restore();
-    dot(g,beam,voltage(beam-left),2.3,"#f2ffbf");
-    g.font="9px Consolas,monospace";g.fillStyle="#cedac6";g.fillText("5 V",left+4,high-5);g.fillText("0 V",left+4,low-5);
-    g.fillStyle="#d4d4be";g.fillText("1 ms/div",left+3,175);
-    g.fillText("CH 1",394,47);
-    for(const y of [69,111]){
-      const dial=g.createLinearGradient(397,y-12,416,y+13);
-      dial.addColorStop(0,"#b7bbad");dial.addColorStop(.48,"#73786e");dial.addColorStop(1,"#41443e");
-      dot(g,407,y+1,13,"#252924");dot(g,407,y,10.5,dial);
-      stroke(g,[[407,y],[411,y-8]],"#e5e2d4",1.6);
-    }
-    dot(g,407,147,7,"#c4b897");dot(g,407,147,4,"#222621");g.restore();
+  function circuit(g,t,width,height) {
+    if(!width || !height) return;
+    // Match the centered cover crop so the reflection follows the front row of pins.
+    const scale=Math.max(width/1254,height/355);
+    const phase=t%6/6;
+    const x=width/2+(524+334*phase-627)*scale;
+    const y=height/2+(324-134*phase-177.5)*scale;
+    const radius=58*scale, glow=Math.sin(phase*Math.PI)**2;
+    const reflection=g.createRadialGradient(x,y,0,x,y,radius);
+    reflection.addColorStop(0,`rgba(255,244,170,${.32*glow})`);
+    reflection.addColorStop(1,"rgba(255,244,170,0)");
+    g.fillStyle=reflection;
+    g.fillRect(x-radius,y-radius,radius*2,radius*2);
   }
   function vector(g,t) {
     for(let i=42;i>=0;i--){
@@ -95,63 +74,93 @@ const courseFilms = (() => {
       stroke(g,pts,i%7===0?"#f4d4af":`hsla(${19+i*.6},85%,${72-i*.7}%,.85)`,i%7===0?1.4:.82);
     }
   }
-  function turbine(g,t) {
-    // Ruled blade surfaces, depth sorted around an orthographic spindle.
-    const faces=[],angle=t*.24+.54;
-    const project=(r,a,h)=>[250+Math.cos(a)*r*1.2,108+Math.sin(a)*r*.49-h];
-    for(let blade=0;blade<32;blade++){
-      const a=angle+blade*tau/32;
-      for(let j=0;j<12;j++) {
-        const u=j/12,v=(j+1)/12;
-        const vertex=(f,edge)=>project(34+f*94,a+f*.59+edge*(.09+.012*f),13*Math.sin(f*2.9)+9*edge);
-        const shine=Math.pow(Math.max(0,Math.cos(a+u*2-.7)),4);
-        const shade=66+101*shine+22*Math.sin(u*Math.PI);
-        faces.push({z:Math.sin(a+u*.59)*(34+u*94),pts:[vertex(u,0),vertex(v,0),vertex(v,1),vertex(u,1)],shade});
+  const modelingFaces=(() => {
+    const sides=40;
+    // A continuous cross section joins the beveled shell to both ends of the bore.
+    const profile=[
+      [59,-43,9],[63,-39,12],[63,-19,12],[63,0,12],[63,19,12],[63,39,12],[59,43,9],
+      [51,43,10],[39,43,8],[31,43],[28,39],[28,18],[28,0],[28,-18],[28,-39],[31,-43],[43,-43,6]
+    ];
+    const rings=profile.map(([size,y,corner])=>Array.from({length:sides},(_,i)=>{
+      const angle=i*tau/sides, x=Math.cos(angle), z=Math.sin(angle);
+      if(!corner) return [size*x,y,size*z];
+      let radius=size/Math.max(Math.abs(x),Math.abs(z));
+      const center=size-corner;
+      if(radius*Math.min(Math.abs(x),Math.abs(z))>center){
+        const along=center*(Math.abs(x)+Math.abs(z));
+        radius=along+Math.sqrt(Math.max(0,along**2-2*center**2+corner**2));
       }
+      return [radius*x,y,radius*z];
+    }));
+    return rings.flatMap((ring,index)=>{
+      const next=rings[(index+1)%rings.length];
+      return ring.map((point,i)=>{
+        const j=(i+1)%sides, points=[point,next[i],next[j],ring[j]];
+        const [ax,ay,az]=next[i].map((value,k)=>value-point[k]);
+        const [bx,by,bz]=ring[j].map((value,k)=>value-point[k]);
+        const normal=[ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx];
+        const length=Math.hypot(...normal);
+        const center=point.map((_,axis)=>points.reduce((sum,p)=>sum+p[axis],0)/points.length);
+        return {points,normal:normal.map(value=>value/length),center,front:index>=6&&index<=8};
+      });
+    });
+  })();
+
+  function modeling(g,t) {
+    const angle=.43+.19*Math.sin(t*.78);
+    const c=Math.cos(angle), s=Math.sin(angle);
+    const project=([x,y,z])=>[250+(x*c-y*s)*1.15,95+(x*s+y*c)*.32-z*.94];
+    const floor=(x,y)=>[250+x+y*.65,174+y*.22];
+    const grid=g.createLinearGradient(0,150,0,198);
+    grid.addColorStop(0,"rgba(171,133,255,0)");grid.addColorStop(.48,"rgba(171,133,255,.25)");grid.addColorStop(1,"rgba(171,133,255,0)");
+    for(let i=-180;i<=180;i+=20) stroke(g,[floor(i,-110),floor(i,110)],grid,.75);
+    for(let i=-110;i<=110;i+=20) stroke(g,[floor(-180,i),floor(180,i)],grid,.75);
+    g.save();g.translate(259,177);g.scale(1,.17);
+    const shadow=g.createRadialGradient(0,0,5,0,0,104);
+    shadow.addColorStop(0,"rgba(8,3,31,.85)");shadow.addColorStop(1,"rgba(8,3,31,0)");
+    g.fillStyle=shadow;g.fillRect(-104,-104,208,208);g.restore();
+
+    const enamel=g.createLinearGradient(174,30,319,165);
+    enamel.addColorStop(0,"#ae56ff");enamel.addColorStop(.45,"#781bec");enamel.addColorStop(1,"#452196");
+    const mesh=g.createLinearGradient(236,0,297,0);
+    mesh.addColorStop(0,"rgba(234,216,255,0)");mesh.addColorStop(1,"rgba(234,216,255,.82)");
+    const faces=[];
+    for(const {points,normal:[nx,ny,nz],center:[x,y,z],front} of modelingFaces){
+      const viewY=nx*s+ny*c;
+      if(viewY*.94+nz*.32<=0) continue;
+      const viewX=nx*c-ny*s;
+      const light=Math.max(0,-viewX*.42+viewY*.47+nz*.77);
+      const shine=Math.max(0,-viewX*.18+viewY*.84+nz*.51)**12;
+      const fill=front?enamel:`hsl(${262+12*light} 83% ${23+31*light+24*shine}%)`;
+      faces.push({depth:(x*s+y*c)*.94+z*.32,points:points.map(project),fill});
     }
-    faces.sort((a,b)=>a.z-b.z);
-    for(const f of faces) {
-      polygon(g,f.pts,`rgb(${f.shade*.91},${f.shade+9},${f.shade+23})`);
-      stroke(g,[f.pts[3],f.pts[2]],"rgba(206,225,240,.46)",.8);
+    faces.sort((a,b)=>a.depth-b.depth);
+    g.lineJoin="round";
+    for(const face of faces){
+      polygon(g,face.points,face.fill);
+      g.lineWidth=.85;g.strokeStyle=face.fill;g.stroke();
+      g.lineWidth=.7;g.strokeStyle=mesh;g.stroke();
     }
-    for(let i=0;i<16;i++){g.beginPath();g.ellipse(250,108-i,40-i*.13,19-i*.07,0,0,tau);g.fillStyle=i===15?"#a9b4c3":`rgb(${61+i*3},${66+i*3},${73+i*3})`;g.fill();}
-    g.beginPath();g.ellipse(250,93,16,7,0,0,tau);g.fillStyle="#27323c";g.fill();
-  }
-  // The part rests in a fixture until the jaws meet it. Alternating the stations
-  // makes the return trip a real transfer as well, with no reset between cycles.
-  function transferPose(t) {
-    const duration=5.6, leg=Math.floor(t/duration), phase=t/duration-leg;
-    const ramp=(start,end)=>{
-      const u=Math.min(1,Math.max(0,(phase-start)/(end-start)));
-      return u*u*(3-2*u);
-    };
-    const left=2.82,right=.32, reverse=leg%2===1;
-    const turn=ramp(.38,.69), across=reverse?1-turn:turn;
-    const yaw=left+(right-left)*across;
-    const reach=131-32*Math.sin(Math.PI*turn);
-    const clearance=42*(1-ramp(.035,.18)+ramp(.235,.36)-ramp(.695,.82)+ramp(.89,.985));
-    const jaws=7*(1-ramp(.18,.235)+ramp(.82,.89));
-    const x=reach*Math.cos(yaw), y=reach*Math.sin(yaw), z=16+clearance;
-    const held=phase>=.235 && phase<.82;
-    const station=phase<.235 ? (reverse?right:left) : (reverse?left:right);
-    const part=held?[x,y,z]:[131*Math.cos(station),131*Math.sin(station),16];
-    return {yaw,reach,x,y,z,jaws,part,roll:-.36+.72*across};
+    g.lineJoin="miter";
   }
 
   function robot(g,t) {
-    const pose=transferPose(t), {yaw,reach,x,y,z,jaws,part,roll}=pose;
-    const project=([a,b,h])=>[250+a*1.16,144+b*.40-h*.92];
+    const swing=(1-Math.cos(t*tau/6))/2;
+    const yaw=.18+.39*swing, reach=131-16*swing, z=28+13*swing;
+    const x=reach*Math.cos(yaw), y=reach*Math.sin(yaw);
+    const jaws=6*(1-swing), roll=yaw-.22;
+    const project=([a,b,h])=>[150+a*1.6,164+b*.48-h*1.1];
     const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
     const diff=(a,b)=>a.map((v,i)=>v-b[i]);
     const unit=v=>{const len=Math.hypot(...v);return v.map(n=>n/len);};
     const offset=(v,dir,d)=>v.map((n,i)=>n+dir[i]*d);
     const faces=[];
-    const metal=[174,186,185], graphite=[72,84,89], ivory=[210,208,191], orange=[231,104,42];
+    const metal=[176,180,185], graphite=[50,46,54], orange=[255,79,24], collar=[179,42,19];
     function face(points,color) {
       const normal=unit(cross(diff(points[1],points[0]),diff(points[2],points[0])));
       if(normal[1]*.92+normal[2]*.40<.001)return;
-      const light=.46+.54*Math.max(0,-normal[0]*.34+normal[1]*.36+normal[2]*.86);
-      const spec=38*Math.pow(Math.max(0,-normal[0]*.22+normal[1]*.65+normal[2]*.72),12);
+      const light=.39+.61*Math.max(0,-normal[0]*.34+normal[1]*.36+normal[2]*.86);
+      const spec=66*Math.pow(Math.max(0,-normal[0]*.22+normal[1]*.65+normal[2]*.72),16);
       const fill="rgb("+color.map(v=>Math.min(255,Math.round(v*light+spec))).join(",")+")";
       const depth=points.reduce((s,p)=>s+p[1]*.92+p[2]*.40,0)/points.length;
       faces.push({depth,points:points.map(project),fill});
@@ -178,8 +187,8 @@ const courseFilms = (() => {
     const radial=(r,h)=>[r*Math.cos(yaw),r*Math.sin(yaw),h];
     const shoulder=radial(0,40),wrist=radial(reach,z+28);
     // Solve the shoulder/elbow in their rotating vertical plane. Both links
-    // retain their lengths while the tool stays upright through the transfer.
-    const dz=wrist[2]-shoulder[2], dist=Math.hypot(reach,dz), upper=76, fore=79;
+    // retain their lengths while the tool stays upright.
+    const dz=wrist[2]-shoulder[2], dist=Math.hypot(reach,dz), upper=79, fore=82;
     const along=(upper*upper-fore*fore+dist*dist)/(2*dist);
     const rise=Math.sqrt(Math.max(0,upper*upper-along*along));
     const elbow=radial((along*reach-rise*dz)/dist,40+(along*dz+rise*reach)/dist);
@@ -187,46 +196,44 @@ const courseFilms = (() => {
       cylinder(offset(p,axis,-width/2),offset(p,axis,width/2),r,r,graphite);
       for(const side of [-1,1]){
         const a=offset(p,axis,side*width/2),b=offset(a,axis,side*2);
-        cylinder(a,b,r*.81,r*.78,metal);cylinder(b,offset(b,axis,side),r*.32,r*.32,graphite,10);
+        const cap=offset(b,axis,side);
+        cylinder(a,b,r*.88,r*.84,collar);
+        cylinder(b,cap,r*.72,r*.70,graphite);
+        for(let i=0;i<5;i++){
+          const angle=i*tau/5, d=r*.56*Math.cos(angle);
+          const bolt=[cap[0]+d*Math.cos(yaw),cap[1]+d*Math.sin(yaw),cap[2]+r*.56*Math.sin(angle)];
+          cylinder(bolt,offset(bolt,axis,side*.6),.85,.85,metal,6);
+        }
       }
     }
-    for(const angle of [2.82,.32]){
-      const px=131*Math.cos(angle),py=131*Math.sin(angle);
-      block([px,py,3],46,43,6,0,[90,106,106]);
-      block([px,py,6.5],34,30,1,0,[47,60,61]);
-      for(const dx of [-18,18])for(const dy of [-16,16])
-        cylinder([px+dx,py+dy,6],[px+dx,py+dy,7],1.4,1.4,ivory,8);
+    function link(start,end,wide,narrow) {
+      const direction=diff(end,start);
+      const bevelStart=offset(start,direction,.15), bevelEnd=offset(start,direction,.84);
+      cylinder(start,bevelStart,wide-2,wide,orange,16);
+      cylinder(bevelStart,bevelEnd,wide,narrow,orange,16);
+      cylinder(bevelEnd,end,narrow,narrow-2,orange,16);
     }
     g.save();
-    g.save();g.translate(251,147);g.scale(1,.22);
-    const shadow=g.createRadialGradient(0,0,6,0,0,138);
-    shadow.addColorStop(0,"rgba(4,14,17,.65)");shadow.addColorStop(1,"rgba(4,14,17,0)");
-    g.fillStyle=shadow;g.fillRect(-138,-138,276,276);g.restore();
-    cylinder([0,0,0],[0,0,6],32,32,graphite,28);
-    cylinder([0,0,6],[0,0,17],29,25,metal,28);
-    cylinder([0,0,17],[0,0,22],24,24,graphite,28);
-    block(radial(0,30),37,31,19,yaw,ivory);
-    cylinder(shoulder,elbow,13,10,ivory);
-    cylinder(elbow,wrist,10,7,metal);
-    cylinder(offset(shoulder,axis,13),offset(elbow,axis,11),3.2,2.6,graphite,10);
-    cylinder(offset(elbow,axis,9),offset(wrist,axis,8),2.7,2,graphite,10);
-    bearing(shoulder,15,32);bearing(elbow,12,24);bearing(wrist,8,17);
+    g.save();g.translate(201,170);g.scale(1,.19);
+    const shadow=g.createRadialGradient(0,0,5,0,0,120);
+    shadow.addColorStop(0,"rgba(15,4,9,.78)");shadow.addColorStop(1,"rgba(15,4,9,0)");
+    g.fillStyle=shadow;g.fillRect(-120,-120,240,240);g.restore();
+    cylinder([0,0,0],[0,0,6],35,35,graphite,28);
+    cylinder([0,0,6],[0,0,16],30,28,graphite,28);
+    cylinder([0,0,16],[0,0,22],27,26,orange,28);
+    block(radial(0,30),38,31,19,yaw,orange);
+    link(shoulder,elbow,15,11.5);
+    link(elbow,wrist,13,8.5);
+    cylinder(offset(shoulder,axis,14),offset(elbow,axis,11),1.9,1.5,collar,10);
+    cylinder(offset(elbow,axis,11),offset(wrist,axis,8),1.5,1.2,collar,10);
+    bearing(shoulder,16,34);bearing(elbow,13,26);bearing(wrist,9,18);
     cylinder([x,y,z+13],wrist,7,7,graphite);block([x,y,z+12],38,12,8,roll,metal);
     const gripAxis=[Math.cos(roll),Math.sin(roll),0];
     for(const side of [-1,1]){
-      const finger=offset([x,y,z+3],gripAxis,side*(15+jaws));
-      block(finger,4,10,15,roll,graphite);
-      block(offset(finger,gripAxis,-side*2),1.2,8,9,roll,[215,185,131]);
-    }
-    // Machined orange blank with a real bore; the axial stripe shows wrist rotation.
-    const [px,py,pz]=part;
-    const ring=(r,h)=>Array.from({length:16},(_,i)=>[px+r*Math.cos(roll+i*tau/16),py+r*Math.sin(roll+i*tau/16),pz+h]);
-    const bottom=ring(13,-9),rim=ring(13,6),top=ring(11.7,8),hole=ring(5,8),inside=ring(5,-9);
-    for(let i=0;i<16;i++){
-      const j=(i+1)%16;
-      face([bottom[i],bottom[j],rim[j],rim[i]],i===3?[255,183,100]:orange);
-      face([rim[i],rim[j],top[j],top[i]],orange);face([top[i],top[j],hole[j],hole[i]],orange);
-      face([hole[i],hole[j],inside[j],inside[i]],[134,68,41]);
+      const finger=offset([x,y,z+3],gripAxis,side*(11+jaws));
+      block(finger,4.5,10,15,roll,metal);
+      const tip=offset([finger[0],finger[1],z-5],gripAxis,-side*2.5);
+      block(tip,6,8,5,roll,graphite);
     }
     faces.sort((a,b)=>a.depth-b.depth);
     // Cover antialiasing seams between adjacent metal facets.
@@ -308,7 +315,7 @@ const courseFilms = (() => {
       g.strokeStyle=(x+y)%3?"#d0a181":"#fae5c5";g.stroke();g.restore();
     }
   }
-  const painters={ai:network,electronics:oscilloscope,graphics:vector,modeling:turbine,robotics:robot,code,spectrum,drafting,layout,text:typography,film:filmstrip,score,pattern};
+  const painters={ai:network,graphics:vector,modeling,robotics:robot,code,spectrum,drafting,layout,text:typography,film:filmstrip,score,pattern};
   let stop=()=>{},paused=false;
   return {
     mount(root) {
@@ -321,12 +328,17 @@ const courseFilms = (() => {
         const size=sizes.get(canvas);if(!size) return;
         const [width,height,ratio]=size, g=canvas.getContext("2d");if(!g)return;
         g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,width,height);
+        const {film,offset}=canvas.dataset, time=elapsed+Number(offset);
+        if(film==="electronics"){
+          circuit(g,time,width,height);
+          return;
+        }
         const scale=Math.min(width/435,height/183);
         g.translate(width/2-250*scale,height/2-100*scale);g.scale(scale,scale);
-        (painters[canvas.dataset.film]||painters.code)(g,elapsed+Number(canvas.dataset.offset));
+        (painters[film]||painters.code)(g,time);
       }
       function tick(now) {
-        frame=0;if(now-last>=42){elapsed+=Math.min(now-last,100)/1000;last=now;visible.forEach(paint);}
+        frame=0;if(now-last>=30){elapsed+=Math.min(now-last,100)/1000;last=now;visible.forEach(paint);}
         frame=requestAnimationFrame(tick);
       }
       function sync() {

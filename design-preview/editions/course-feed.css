@@ -11,10 +11,13 @@
   overflow:hidden; text-decoration:none; border-radius:.55rem; isolation:isolate;
 }
 .film-card:hover { text-decoration:none; }
-.film-electronics,.film-text { --tint:#464036; --ground:#242723; --tissue:#d4c4ae; }
+.film-electronics { --ground:#06291f; --tissue:#ceef96; }
+.film-text { --tint:#464036; --ground:#242723; --tissue:#d4c4ae; }
 .film-graphics,.film-pattern,.film-spectrum { --tint:#624336; --ground:#302a28; --tissue:#e6ba9b; }
-.film-modeling,.film-drafting { --tint:#354653; --ground:#1c272d; --tissue:#b4c7d3; }
-.film-robotics,.film-film { --tint:#40514f; --ground:#192a2b; --tissue:#b2cdc4; }
+.film-modeling { --tint:#411282; --ground:#190d40; --tissue:#ded0ff; }
+.film-drafting { --tint:#354653; --ground:#1c272d; --tissue:#b4c7d3; }
+.film-robotics { --tint:#801f2a; --ground:#301118; --tissue:#ffc3b1; }
+.film-film { --tint:#40514f; --ground:#192a2b; --tissue:#b2cdc4; }
 .film-code,.film-score,.film-layout { --tint:#374260; --ground:#202738; --tissue:#bbc7e2; }
 .film-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(1.35rem,2.5vw,2.8rem); }
 .film-meta { font-size:.84rem; color:var(--tissue); font-variant-numeric:tabular-nums; }
@@ -27,6 +30,9 @@
   background-image:radial-gradient(ellipse at 58% 68%,var(--tint),transparent 75%);
 }
 .film-stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.film-electronics .film-stage {
+  background:center / cover no-repeat linear-gradient(to right,var(--ground),transparent 25%), center / cover no-repeat url("course-chip.webp");
+}
 .more-formats { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem 1.5rem; margin-top:1.5rem; }
 .more-formats a,.learn-crumbs a { color:var(--accent); }
 .learn-crumbs { font-size:.9rem; margin-bottom:.7rem; line-height:1.6; }
@@ -74,6 +80,9 @@
   .feed-title { gap:.5rem; flex-wrap:wrap; }
   .film-card { grid-template-columns:minmax(0,1fr); }
   .film-stage { grid-row:1; min-height:0; height:clamp(8rem,34vw,12rem); }
+  .film-electronics .film-stage {
+    background-image:linear-gradient(to top,var(--ground),transparent 23%),url("course-chip.webp");
+  }
   .film-copy { padding:1.05rem 1.2rem 1.25rem; }
   .film-action { margin-top:.7rem; }.film-copy>p { max-width:none; }
   .film-card h2 { margin-top:.15em; }
