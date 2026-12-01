@@ -90,5 +90,10 @@ catalog["tinkercad-animals"] = {
     ]
   ]
 };
-catalog["tinkercad-animals"].stepImages = Array.from({length:16}, (_, i) =>
-  new URL(`../assets/tinkercad-animals/step-${String(i+1).padStart(2,"0")}.webp?v=hd-2`, document.currentScript.src).href);
+catalog["tinkercad-animals"].stepImages = [
+  [500,430], [1200,520], [1200,520], [400,330], [620,410], [1200,666], [1200,520], [570,590],
+  [700,490], [700,490], [520,350], [910,580], [210,220], [185,260], [430,290], [890,620]
+].map(([width,height], i)=>({
+  src: new URL(`../assets/tinkercad-animals/step-${String(i+1).padStart(2,"0")}.webp?v=hd-2`, document.currentScript.src).href,
+  width, height
+}));

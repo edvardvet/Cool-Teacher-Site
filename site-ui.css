@@ -29,17 +29,14 @@ body > main { flex: 1 0 auto; }
 .site-footer .footer-brand { font-size: 1.25rem; font-weight: 750; text-decoration: none; }
 
 .lesson-end {
-  margin-block: 1.5rem 0;
-  padding: clamp(1rem, 3vw, 1.6rem);
-  border: 1px solid #c9c8bd;
-  border-radius: .75rem;
-  background: #fff;
-  color: #201f1b;
+  margin-block: 1.25rem 0;
+  padding-block-start: .9rem;
+  border-top: 1px solid var(--rule, var(--line));
 }
 
 .lesson-end h2 { margin: 0 0 .45rem; font-size: 1.3rem; line-height: 1.2; }
 .lesson-end p { max-width: 65ch; margin: 0; line-height: 1.5; text-wrap: pretty; }
-.lesson-end > a { display: inline-block; margin-block-start: .8rem; color: #173c90; font-weight: 700; }
+.lesson-end > a { display: inline-block; margin-block-start: .65rem; color: inherit; font-weight: 700; }
 .lesson-end[hidden], .exercise:not(.full-view) .lesson-end > a, .step-actions a[hidden] { display: none; }
 
 .lesson-figure {

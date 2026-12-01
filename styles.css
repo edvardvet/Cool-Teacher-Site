@@ -232,6 +232,7 @@ li + li { margin-top: .4rem; }
   .feature-copy h3 { max-width: 26ch; font-size: clamp(1.28rem, 6vw, 2.8rem); }
 }
 @media (max-width: 700px) { .catalog-lessons { grid-template-columns: 1fr; } }
+body:has(main > .lesson) { --paper: #fff; --pale: #fff; --line: #d7d7d7; --dark-blue: #292929; }
 .lesson { display: grid; column-gap: clamp(1.8rem, 5vw, 4.3rem); grid-template-columns: minmax(0, 1fr) minmax(15rem, .38fr); align-items: start; }
 .lesson-header { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: .75rem; animation: enter 520ms ease-out both; }
 .lesson-step { grid-column: 1; min-width: 0; }
@@ -241,11 +242,11 @@ li + li { margin-top: .4rem; }
 .title-unit { display: inline-block; max-width: 100%; }
 .lesson-label { display: block; color: var(--dark-blue); font: 700 .9rem/1.4 system-ui, sans-serif; letter-spacing: normal; margin-bottom: .2rem; }
 .lesson-goal { margin-bottom: .4rem; }
-.lesson-contents { display: block; grid-column: 2; grid-row: 2 / span 4; position: sticky; top: 5.25rem; margin-top: 2.4rem; padding: 1.05rem; border: 1px solid var(--line); background: var(--pale); }
+.lesson-contents { display: block; grid-column: 2; grid-row: 2 / span 4; position: sticky; top: 5.25rem; margin-top: 2.4rem; padding-block-start: 1rem; border-top: 1px solid var(--line); }
 .lesson-contents h2 { font-size: 1.22rem; }
 .lesson-contents ol { padding-left: 1.1rem; margin: 0; font-size: .88rem; }
 .lesson-contents a { display: inline; padding: 0; text-decoration: underline; }
-.lesson-contents a[aria-current="location"] { color: var(--ink); background: #f9deca; }
+.lesson-contents a[aria-current="location"] { font-weight: 750; text-decoration-thickness: .13em; }
 .lesson-step { margin-top: 2.4rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5.5rem; }
 .lesson-step h2 { display: flex; align-items: baseline; gap: .55rem; text-wrap: balance; overflow-wrap: anywhere; }
 .step-index { color: var(--blue); font: 700 .75em/1.25 Consolas, monospace; }
@@ -271,6 +272,7 @@ li + li { margin-top: .4rem; }
 .address-pair dd { margin: 0; }
 .address-pair mark { background: #ffe2ce; color: var(--dark-blue); border-bottom: 1px solid var(--blue); }
 .inline-prompt { margin-top: 1rem; padding: 1rem; background: var(--pale); border: 1px solid var(--line); border-radius: .75rem; }
+.lesson .inline-prompt { padding: 0; border: 0; }
 .inline-prompt label { display: block; font-weight: 750; margin-bottom: .5rem; }
 .inline-prompt > p { margin-bottom: .65rem; }
 .start-prompt-picker select { max-width: 24rem; }
