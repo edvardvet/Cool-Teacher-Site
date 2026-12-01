@@ -1,0 +1,55 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > main { flex: 1 0 auto; }
+
+.site-footer {
+  background: #201f1b;
+  color: #fff;
+  margin-block-start: 1.25rem;
+  padding-block: clamp(1.35rem, 3.5vw, 2.6rem);
+}
+
+.site-footer > div,
+.site-footer nav {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.site-footer > div { justify-content: space-between; gap: .75rem 2rem; }
+.site-footer nav { gap: .35rem 1.4rem; font-size: 1rem; }
+.site-footer a { color: inherit; text-decoration-thickness: .075em; }
+.site-footer nav a { padding: .3em 0; text-decoration: underline; }
+.site-footer nav a:hover { text-decoration-thickness: .14em; }
+.site-footer a:focus-visible { outline: 3px solid #ffd69a; outline-offset: 4px; }
+.site-footer .footer-brand { font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+
+.lesson-end {
+  margin-block: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid #c9c8bd;
+  border-radius: .75rem;
+  background: #fff;
+  color: #201f1b;
+}
+
+.lesson-end h2 { margin: 0 0 .45rem; font-size: 1.3rem; line-height: 1.2; }
+.lesson-end p { max-width: 65ch; margin: 0; line-height: 1.5; text-wrap: pretty; }
+.lesson-end > a { display: inline-block; margin-block-start: .8rem; color: #173c90; font-weight: 700; }
+.lesson-end[hidden], .exercise:not(.full-view) .lesson-end > a, .step-actions a[hidden] { display: none; }
+
+.lesson-figure {
+  display: grid;
+  gap: .6rem;
+  max-width: 48rem;
+  margin: 1rem 0 1.15rem;
+}
+
+.lesson-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule, var(--line)); border-radius: .55rem; }
+.lesson-figure figcaption { max-width: 65ch; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.lesson-figure-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
+.lesson-figure.single-example { max-width: 27rem; }

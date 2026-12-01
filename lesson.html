@@ -6,8 +6,9 @@
 <title>Многостраничность и анимации сайта-портфолио</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="site-ui.css?v=1">
 </head>
-<body>
+<body id="site-top">
 <a class="skip" href="#main">К содержанию</a>
 <header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
 <main class="shell" id="main">
@@ -37,6 +38,10 @@
 </div>
 <p>Оглавление этого урока работает как первый пример. Нажми «Добавь страницу работы». В адресе появится <code>#page</code>, а файл останется прежним: <code>lesson.html</code>.</p></section>
 <section class="lesson-step" id="page"><h2><span class="step-index">02</span> Добавь страницу работы</h2>
+<figure class="lesson-figure single-example">
+<img src="design-preview/assets/lesson-examples/portfolio-work.webp" width="720" height="510" alt="Страница работы Вари «Бумажный город» со ссылкой «Все работы»" loading="lazy">
+<figcaption>Варя открыла «Бумажный город» из списка проектов. Ссылка «Все работы» возвращает посетителя к карточкам.</figcaption>
+</figure>
 <ol><li><strong>Выбери работу.</strong> Подготовь название, описание и изображение, если оно есть.</li><li><strong>Продумай маршрут.</strong> Карточка на главной открывает страницу работы. Ссылка «Все работы» возвращает к списку.</li><li><strong>Отправь запрос.</strong> Подставь свои данные в заготовку ниже и передай текст ИИ вместе с проектом.</li><li><strong>Проверь в браузере.</strong> Открой карточку и вернись по ссылке «Все работы».</li></ol>
 <p>В этом проекте ИИ создаёт отдельный HTML-файл для каждой новой страницы. Общие <code>styles.css</code> и <code>app.js</code> помогают сохранить оформление и поведение сайта.</p>
 <div class="inline-prompt"><label for="page-prompt">Запрос на добавление страницы</label>
@@ -85,8 +90,23 @@
 
 Исправь это так, чтобы [что должно происходить]. Сохрани работу остальных ссылок.</textarea>
 <div class="copy-row"><button type="button" data-copy="fix-prompt">Скопировать запрос</button><span role="status"></span></div></div></details>
-<p class="lesson-result"><strong>Результат урока</strong> В портфолио есть отдельная страница работы, переход туда и обратно и один проверенный эффект. Если всё получилось, добавь по этой схеме страницу ещё одной работы.</p></section>
+</section>
+<section class="lesson-end" aria-labelledby="lesson-end-title">
+<h2 id="lesson-end-title">Что показать учителю</h2>
+<p>Открой страницу работы из списка, покажи эффект и вернись к списку. По той же схеме можешь добавить страницу ещё одной работы.</p>
+<a href="development-ai.html">К урокам по разработке</a>
+</section>
 </article>
 </main>
+<footer class="site-footer">
+  <div class="shell">
+    <a class="footer-brand" href="index.html">Крутой учитель</a>
+    <nav aria-label="Ссылки в подвале">
+      <a href="index.html#workshop">Курсы</a>
+      <a href="index.html#workshop/browse/all">Все материалы</a>
+      <a href="#site-top">Наверх</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

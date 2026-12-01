@@ -126,17 +126,24 @@ function stepPanel(item,index) {
   const reading=edition==="workshop" && lessonReading[entry];
   const last=index===catalog[entry].steps.length-1;
   const inactive = fullLesson || index === step ? "" : ' inert aria-hidden="true"';
+  const image = catalog[entry].stepImages?.[index];
+  const safariPreview = entry==="tinkercad-animals" && index===0
+    ? `<figure class="lesson-figure single-example lesson-preview"><img src="${catalog[entry].stepImages.at(-1)}" width="890" height="620" alt="Готовый слонёнок на рабочей плоскости Tinkercad"><figcaption>Сравни с готовой моделью, когда соберёшь слонёнка. Уши, хобот и ноги соединены с фигурой, а рот и уши сохранили свой цвет.</figcaption></figure>`
+    : "";
   return `<section class="step-panel" data-panel="${index}"${inactive}>
     <div class="step-task"><h2 tabindex="-1">${catalog[entry].visualSteps?`${index+1}. `:""}${heading}</h2>
+    ${index===0 && edition==="workshop" && catalog[entry].intro?`<p class="lesson-intro">${catalog[entry].intro}</p>`:""}
     ${reading && index===0?`<section class="full-only lesson-reading"><h3>${reading[0]}</h3><p>${reading[1]}</p></section>`:""}
-    ${catalog[entry].stepImages?.[index]?`<figure class="step-picture"><img src="${catalog[entry].stepImages[index]}" width="1200" height="520" alt="${heading}" decoding="async"></figure>`:""}
     <p class="instruction">${text}</p>
+    ${safariPreview}
+    ${image?`<figure class="step-picture"><img src="${image}" width="1200" height="520" alt="${heading}" decoding="async"></figure>`:""}
+    ${lessonIllustration(entry,index)}
     ${prompt?`<div class="lesson-prompt"><label for="lesson-prompt-${index}">Запрос к ИИ</label>
       <textarea id="lesson-prompt-${index}" rows="5" spellcheck="false">${prompt}</textarea>
       <div class="prompt-controls"><button type="button" data-copy-prompt>Скопировать запрос</button><span role="status"></span></div></div>`:""}
     ${guide?`<details class="full-only guide-actions" open><summary>Подробно по действиям</summary><ol>${guide.actions.map(action=>`<li>${action}</li>`).join("")}</ol></details>
       <details class="full-only guide-why" open><summary>${guide.question}</summary><p>${guide.answer}</p>${guide.example?`<p>${guide.example}</p>`:""}</details>`:""}
-    ${check?`<div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>`:""}
+    ${check && !(last && lessonSubmission(catalog[entry])===check)?`<div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>`:""}
     ${reading && last?`<section class="full-only lesson-reading"><h3>Попробуй сам</h3><p>${reading[2]}</p></section>`:""}
     </div>
     ${entry==="portfolio" ? portfolioExample(index) : ""}
@@ -144,24 +151,30 @@ function stepPanel(item,index) {
   </section>`;
 }
 
+function lessonSubmission(material) {
+  if(material.type!=="Урок") return "";
+  const check=material.steps.at(-1)[2];
+  return material.submission || (/^(Покажи|Сохрани|Представь)\s/.test(check) ? check : "Покажи результат и объясни, как ты его проверил.");
+}
+
 function lesson(id,title,nav) {
   const m = catalog[id];
   const guided=edition==="workshop" && hasFullLesson(id);
   const previous=m.previousLesson;
-  const next=m.nextLesson;
+  const submission=lessonSubmission(m);
+  const stepActions='<nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a><a class="action"></a></nav>';
   const stops = m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}"${i===step?' aria-current="step"':''}>${i+1}</a>`).join("");
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
     m.image ? '<figure>'+pic(id)+credit(id)+'</figure>' : '';
   return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${edition==="workshop" && id==="portfolio" ? " portfolio-lesson" : ""}${fullLesson?" full-view":""}">${nav}
     <header class="exercise-title">${title}
       ${m.goal ? '<p class="lesson-goal"><strong>Цель урока</strong> '+m.goal+'</p>' : ''}
-      ${m.intro?`<p class="lesson-intro">${m.intro}</p>`:""}
-      ${previous?`<p class="lesson-previous"><a href="${lessonLink(previous,fullLesson)}">Предыдущий урок «${catalog[previous].title}»</a></p>`:""}
+      ${m.intro && edition!=="workshop"?`<p class="lesson-intro">${m.intro}</p>`:""}
     </header>
-    ${guided?`<nav class="lesson-format" aria-label="Формат урока">
+    ${guided || previous?`<div class="lesson-tools">${guided?`<nav class="lesson-format" aria-label="Формат урока">
       <a data-view="steps" href="${stepRoute(id,step+1)}">По шагам</a>
       <a data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>
-    </nav>`:""}
+    </nav>`:""}${previous?`<p class="lesson-previous"><a href="${lessonLink(previous,fullLesson)}">Предыдущий урок «${catalog[previous].title}»</a></p>`:""}</div>`:""}
     ${edition==="workshop" && !m.intro && !m.visualSteps ? materialScene(id) : ""}
     ${guided?`<nav class="full-only reading-toc" aria-label="Содержание урока"><h2>Содержание</h2><ol>${m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,true)}">${name}</a></li>`).join("")}</ol></nav>`:""}
     <div class="exercise-body">
@@ -171,10 +184,12 @@ function lesson(id,title,nav) {
       </aside>
       <div class="single">
         <div class="step-stage">${m.steps.map(stepPanel).join("")}</div>
-        <nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a><a class="action"></a></nav>
-        ${guided?`<a class="full-only reading-done" href="${next?lessonLink(next,true):activeModule?route("module",activeModule):route("browse","all")}">${next?`Дальше. ${catalog[next].title}`:activeModule?"К модулю":"К материалам"}</a>`:""}
+        ${edition!=="workshop"?stepActions:""}
+        ${submission?`<section class="lesson-end" aria-labelledby="lesson-end-title" hidden>
+          <h2 id="lesson-end-title">Что показать учителю</h2><p>${submission}</p><a></a>
+        </section>`:""}
       </div>
-    </div>${edition==="workshop" && id==="instructions" ? robotDemo() : ""}</article>`;
+    </div>${edition==="workshop"?stepActions:""}${edition==="workshop" && id==="instructions" ? robotDemo() : ""}</article>`;
 }
 
 // Only the changing panels move. The grid reserves the height of the longest step.
@@ -214,7 +229,9 @@ function showStep(previous,modeChanged=false) {
     if(step===previous) return;
   }
   incoming.querySelector("h2").focus({preventScroll:true});
-  if (fullLesson || (incoming.closest(".portfolio-lesson, .course-lesson") && incoming.getBoundingClientRect().top < 0)) {
+  const stepTop = incoming.getBoundingClientRect().top;
+  const actionsTop = main.querySelector(".step-actions").getBoundingClientRect().top;
+  if (fullLesson || (edition==="workshop" && (stepTop < 0 || stepTop >= actionsTop))) {
     incoming.scrollIntoView({block:"start"});
   }
 }
@@ -230,11 +247,22 @@ function updateStepLinks() {
   const next = main.querySelector(".step-actions .action");
   const lesson = catalog[entry];
   const last = step+1 === lesson.steps.length;
-  const following = last && lesson.nextLesson;
+  const following = lesson.nextLesson;
+  const end = main.querySelector(".lesson-end");
+  const returnHref = activeModule ? route("module",activeModule) : edition==="workshop" ? route("browse","all") : route();
+  const endLabel = following ? `Следующий урок «${catalog[following].title}»` : activeModule ? "К модулю" : "К материалам";
   back.hidden = step === 0;
   back.href = stepRoute(entry,Math.max(1,step));
-  next.href = following ? lessonLink(following) : last ? (activeModule?route("module",activeModule):edition==="workshop"?route("browse","all"):route()) : stepRoute(entry,step+2);
-  next.textContent = following ? `Дальше. ${catalog[following].title}` : last ? (activeModule?"К модулю":"К материалам") : "Следующий шаг";
+  next.href = last ? (following ? lessonLink(following) : returnHref) : stepRoute(entry,step+2);
+  next.textContent = last ? (following ? "Следующий урок" : endLabel) : "Следующий шаг";
+  if(last && following) next.setAttribute("aria-label",endLabel);
+  else next.removeAttribute("aria-label");
+  if(end) {
+    end.hidden = !(last || fullLesson);
+    const link = end.querySelector("a");
+    link.href = following ? lessonLink(following,fullLesson && hasFullLesson(following)) : returnHref;
+    link.textContent = endLabel;
+  }
   const previous = main.querySelector(".lesson-previous a");
   if(previous) previous.href=lessonLink(lesson.previousLesson,fullLesson);
 }
@@ -278,7 +306,7 @@ function render() {
   document.body.dataset.edition=edition;
   const switcher = document.querySelector(".switcher");
   if (switcher && edition!==previous.edition) {
-    if (edition==="workshop") document.body.append(switcher);
+    if (edition==="workshop") document.querySelector(".site-footer").before(switcher);
     else document.getElementById("header").before(switcher);
   }
   document.querySelectorAll(".switcher a[data-edition]").forEach(a=>{
@@ -308,7 +336,6 @@ function render() {
   if (page==="read" && catalog[entry].steps) updateStepLinks();
   if(fullLesson && step>0) main.querySelector(`[data-panel="${step}"]`).scrollIntoView();
   keyboardStep = false;
-  document.getElementById("foot-home").href=homeHref;
   const titles={course:directions[entry]?.name,module:learningModules[entry]?.name,read:catalog[entry]?.title,project:projects[entry]?.name,browse:formats[entry],home:edition==="workshop"?"Курсы":editions[edition],welcome:"Информатика и проекты"};
   document.title=titles[page]+" · Крутой учитель";
 }

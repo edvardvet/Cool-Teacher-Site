@@ -138,8 +138,38 @@ body[data-edition="workshop"] {
 .work-pick img { width: 100%; aspect-ratio: 1.2; height: auto; object-fit: cover; border-radius: .3rem; }
 .work-pick p { color: #514f48; font-size: .85rem; }
 .work-pick h3 { font-size: clamp(1rem,1.6vw,1.4rem); line-height: 1.13; letter-spacing: -.03em; margin: .3rem 0 0; }
-[data-edition="workshop"] :is(.article-title,.exercise-title) { background: #ffe1cf; padding: clamp(1rem,2vw,2rem); border: 0; border-radius: 1rem; margin-top: .65rem; }
-[data-edition="workshop"] :is(.article-title,.exercise-title,.directory) h1 { font-weight: 735; }
+[data-edition="workshop"] :is(.article-title,.exercise-title) { background: #fff; border: 1px solid var(--rule); border-radius: .6rem; }
+[data-edition="workshop"] .article-title { padding: clamp(1rem,2vw,2rem); }
+[data-edition="workshop"] .exercise-title { padding: .7rem clamp(.8rem,2vw,1.25rem); }
+[data-edition="workshop"] :is(.article-title,.directory) h1 { font-weight: 735; }
+[data-edition="workshop"] .exercise-title h1 {
+  max-width: 37ch;
+  margin: .2rem 0 .45rem;
+  font-size: clamp(1.45rem,1.1rem + 1.7vw,2.65rem);
+  font-weight: 735;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+[data-edition="workshop"] .lesson-goal { line-height: 1.4; }
+.lesson-tools { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem 1rem; margin: .65rem 0 .3rem; }
+.lesson-tools .lesson-format, .lesson-tools .lesson-previous { margin: 0; }
+.lesson-previous a { color: var(--accent); }
+[data-edition="workshop"] .exercise:not(.full-view) > .step-actions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  padding: .45rem .7rem max(.45rem, env(safe-area-inset-bottom));
+  border: 1px solid var(--rule);
+  border-radius: .6rem .6rem 0 0;
+  background: #fff;
+}
+[data-edition="workshop"] .exercise > .step-actions .back { padding: .5rem .3rem; color: var(--accent); }
+[data-edition="workshop"] .exercise > .step-actions .action { margin-inline-start: auto; min-width: 0; background: var(--accent); }
+:root:has([data-edition="workshop"] .exercise:not(.full-view)) { scroll-padding-bottom: 4.5rem; }
 [data-edition="workshop"] .step-panel h2 { font-weight: 680; }
 [data-edition="workshop"] .progress nav a { border-radius: 50%; }
 [data-edition="workshop"] .progress nav a[aria-current] { background: var(--orange); color: var(--ink); border-color: var(--orange); }
@@ -160,12 +190,6 @@ body[data-edition="workshop"] {
 @media(min-width:761px) and (max-width:1000px) { .class-art { top: 18%; width: 23%; } }
 
 .portfolio-lesson { padding-top: .25rem; }
-[data-edition="workshop"] .portfolio-lesson .exercise-title {
-  margin-top: .4rem; background: #234ad5; color: #fff; padding: clamp(1rem,2vw,1.7rem);
-}
-.portfolio-lesson .exercise-title .meta { color: #fff; font-weight: 500; }
-.portfolio-lesson .exercise-title h1 { max-width: none; font-size: clamp(2rem,3.65vw,3.5rem); margin: .3rem 0; }
-.portfolio-lesson .lesson-goal { max-width: none; }
 .portfolio-lesson .exercise-body { display: block; padding: .75rem 0; }
 .portfolio-lesson .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .2rem 0 .75rem; border-bottom: 1px solid var(--rule); }
 .portfolio-lesson .progress nav { margin: 0; }
@@ -173,7 +197,6 @@ body[data-edition="workshop"] {
 .portfolio-lesson .step-panel { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(1.5rem,4vw,4rem); padding: 1rem .2rem .3rem; }
 .portfolio-lesson .step-panel h2 { font-size: clamp(1.65rem,2.8vw,2.6rem); }
 .portfolio-lesson .instruction { margin: .6rem 0; }
-.portfolio-lesson .step-actions { border-top: 1px solid var(--rule); margin-top: .75rem; padding: .65rem 0; }
 .portfolio-example { color: #26241e; background: #f1eee5; border-radius: .85rem; padding: .85rem 1.05rem; min-width: 0; align-self: start; line-height: 1.36; font-family: "Segoe UI",Arial,sans-serif; color-scheme: light; }
 .sample-label { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; justify-content: space-between; margin-bottom: .6rem; }
 .sample-label span, .sample-note, .portfolio-example label, .prompt-controls { font-size: .9rem; }
@@ -202,8 +225,7 @@ body[data-edition="workshop"] {
 .prompt-controls { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .lesson-prompt { max-width: 65ch; margin-top: 1rem; }
 .lesson-prompt label { font-weight: 650; }
-.lesson-intro,.lesson-previous { margin-top: .65rem; }
-.lesson-intro { text-wrap: pretty; }
+.lesson-intro { max-width: 65ch; margin-top: .55rem; text-wrap: pretty; }
 .course-lesson { overflow-wrap: anywhere; }
 .course-lesson .step-actions { display: flex; justify-content: space-between; flex-wrap: wrap; }
 .course-lesson .step-actions .action { margin-left: auto; min-width: min(10.5rem,100%); max-width: 100%; }
@@ -223,7 +245,7 @@ body[data-edition="workshop"] {
 .reading-toc h2 { font:650 1.25rem var(--display); margin:0; }
 .reading-toc ol { columns:2; column-gap:2.4rem; margin:.5rem 0 0; padding-left:1.45rem; }
 .reading-toc li { break-inside:avoid; padding:.16rem .4rem .16rem 0; }
-.reading-toc a,.reading-done { color:var(--accent); }
+.reading-toc a { color:var(--accent); }
 .exercise.full-view .exercise-body,.exercise.full-view .step-stage { display:block; padding:0; overflow:visible; }
 .exercise.full-view .single { max-width:none; }
 .exercise.full-view .step-panel { padding:1.4rem .2rem; border-bottom:1px solid var(--rule); scroll-margin-top:.75rem; }
@@ -232,17 +254,15 @@ body[data-edition="workshop"] {
 .lesson-reading h3 { font-size: 1.125rem; line-height: 1.3; margin-block-end: .35rem; text-wrap: pretty; }
 .lesson-reading p { text-wrap: pretty; }
 .portfolio-lesson.full-view .step-panel { row-gap:.4rem; }
-.reading-done { display:inline-block; margin:1rem 0; font-weight:650; }
 .picture-lesson .step-picture { margin: 1.1rem 0; background: white; border-radius: .6rem; overflow: hidden; }
 .picture-lesson .step-picture img { display: block; width: 100%; height: clamp(14rem, 32vw, 25rem); object-fit: contain; }
 .picture-lesson .instruction { color: var(--ink); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; }
 .picture-lesson .step-task { max-width: 100%; }
 .picture-lesson.full-view .step-panel { max-width: 56rem; margin-inline: auto; padding-block: 2rem; }
-.picture-lesson .exercise-title .meta { color: var(--ink); }
+.step-panel[inert] .lesson-figure { display: none; }
 @media(max-width:700px){.reading-toc ol { columns:1; }.exercise.full-view .step-panel { padding-block:1rem; }}
 @media(max-width:720px) {
   .lesson-format { display: grid; width: min(100%,22rem); }
-  .course-lesson .exercise-title h1 { font-size: clamp(1.75rem,7vw,2.5rem); hyphens: auto; }
   .portfolio-lesson .step-panel { grid-template-columns: minmax(0,1fr); gap: .75rem; }
   .portfolio-lesson .progress { display: flex; gap: .5rem; }
   .portfolio-lesson .step-panel[inert] { position: absolute; width: 100%; }

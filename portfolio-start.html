@@ -6,8 +6,9 @@
 <title>Разработка структуры сайта-портфолио и создание главной страницы</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="site-ui.css?v=1">
 </head>
-<body>
+<body id="site-top">
 <a class="skip" href="#main">К содержанию</a>
 <header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
 <main class="shell" id="main">
@@ -23,6 +24,13 @@
 <section class="lesson-step" id="examples">
 <h2><span class="step-index">01</span> Посмотри примеры</h2>
 <p>Портфолио показывает, кто ты и что умеешь делать. Представь, что знакомый впервые открывает сайт. Что он должен понять сразу? Как найдёт твои работы?</p>
+<figure class="lesson-figure">
+<div class="lesson-figure-pair">
+<img src="design-preview/assets/lesson-examples/portfolio-home.webp" width="720" height="510" alt="Первый экран портфолио Вари с кнопкой «Мои работы»" loading="lazy">
+<img src="design-preview/assets/lesson-examples/portfolio-projects.webp" width="720" height="510" alt="Раздел «Проекты» с двумя карточками работ Вари" loading="lazy">
+</div>
+<figcaption>Варя представилась на первом экране. Кнопка «Мои работы» ведёт к карточкам, где видно, что она сделала.</figcaption>
+</figure>
 <ol>
 <li>Открой <a href="https://www.siteinspire.com/websites/category/portfolio" target="_blank" rel="noopener noreferrer">Siteinspire</a> или <a href="https://onepagelove.com/genre/portfolio" target="_blank" rel="noopener noreferrer">One Page Love</a>. Выбери два портфолио.</li>
 <li>Найди в каждом одно решение, которое подойдёт для твоих работ. Посмотри, как автор представился, где показал работы и как оформил карточки.</li>
@@ -97,10 +105,23 @@
 Исправь это так, чтобы [что должно происходить]. Остальные блоки и оформление сохрани.</textarea>
 <div class="copy-row"><button type="button" data-copy="start-fix">Скопировать запрос</button><span role="status"></span></div>
 </div>
-<p class="lesson-result"><strong>Результат урока</strong> У тебя есть главная страница с коротким рассказом о себе, карточками работ и работающим меню. Сохрани папку проекта, чтобы позже добавить отдельные страницы.</p>
-<div class="lesson-actions"><a href="lesson.html">Дальше: многостраничность и анимации</a></div>
+</section>
+<section class="lesson-end" aria-labelledby="lesson-end-title">
+<h2 id="lesson-end-title">Что показать учителю</h2>
+<p>Открой главную страницу и покажи, как через меню найти твои работы. Сохрани папку проекта для следующего урока.</p>
+<a href="lesson.html">Следующий урок «Многостраничность и анимации»</a>
 </section>
 </article>
 </main>
+<footer class="site-footer">
+  <div class="shell">
+    <a class="footer-brand" href="index.html">Крутой учитель</a>
+    <nav aria-label="Ссылки в подвале">
+      <a href="index.html#workshop">Курсы</a>
+      <a href="index.html#workshop/browse/all">Все материалы</a>
+      <a href="#site-top">Наверх</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

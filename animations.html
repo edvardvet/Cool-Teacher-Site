@@ -6,8 +6,9 @@
 <title>Лаборатория анимаций</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="site-ui.css?v=1">
 </head>
-<body>
+<body id="site-top">
 <a class="skip" href="#main">К содержанию</a>
 <header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
 <main class="shell" id="main">
@@ -28,5 +29,15 @@
 <section><h2>Как описать эффект</h2><p id="effect-prompt" class="prompt" aria-live="polite"></p><a id="send-effect" class="button" href="prompts.html?task=animation">Открыть в конструкторе</a></section>
 <section id="reveal-section" hidden class="scroll-example"><h2>Появление при прокрутке</h2><div class="scroll-window" id="scroll-window" tabindex="0" aria-label="Прокручиваемый пример"><div class="scroll-spacer">Прокрутите здесь вниз</div><p id="scroll-target">Этот блок появляется, когда попадает в видимую область.</p></div></section>
 </main>
+<footer class="site-footer">
+  <div class="shell">
+    <a class="footer-brand" href="index.html">Крутой учитель</a>
+    <nav aria-label="Ссылки в подвале">
+      <a href="index.html#workshop">Курсы</a>
+      <a href="index.html#workshop/browse/all">Все материалы</a>
+      <a href="#site-top">Наверх</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

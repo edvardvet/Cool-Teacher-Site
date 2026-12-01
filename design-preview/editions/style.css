@@ -36,8 +36,6 @@ main:focus-visible,.single:focus-visible{outline:2px solid var(--accent);outline
 .line{display:grid;grid-template-columns:minmax(75px,.17fr) 1fr minmax(80px,.2fr);column-gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);text-decoration:none}
 .line strong{font:normal clamp(1.15rem,2.3vw,1.9rem)/1.18 var(--display);letter-spacing:-.025em}
 .line:hover strong{text-decoration:underline}.duration{font-weight:400}
-.foot{display:flex;justify-content:space-between;align-items:center;padding:18px 0 26px;border-top:1px solid var(--rule);font-size:.85rem}
-.signature{font:700 1.05rem var(--display);text-decoration:none}
 .today a{display:flex;align-items:baseline;gap:.6rem 1.25rem;padding:.75rem 0;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
 .today a:hover strong{text-decoration:underline}.today a>span{font-size:.86rem;font-weight:650}.today strong{font:600 1.18rem/1.25 var(--display)}.start-lesson{margin-left:auto}.start-lesson b{margin-left:.35rem}
 [data-edition=library] .today a{border-color:var(--rule)}[data-edition=culture] .today a{border:0}

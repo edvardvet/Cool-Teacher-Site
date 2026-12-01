@@ -6,8 +6,9 @@
 <title>Промпты к уроку</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="site-ui.css?v=1">
 </head>
-<body>
+<body id="site-top">
 <a class="skip" href="#main">К содержанию</a>
 <header class="masthead"><div class="shell topbar"><a class="brand" href="index.html">Информатика<span class="dot">.</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="neural.html">Нейросети</a></nav></div></header>
 <main class="shell" id="main">
@@ -20,5 +21,15 @@
 <div class="actions lesson-actions"><a class="button secondary" href="lesson.html#check">К проверке сайта</a></div>
 <dialog id="presentation" aria-labelledby="presentation-title"><div class="presentation-inner"><div class="presentation-head"><h2 id="presentation-title"></h2><button type="button" id="close-presentation" class="button secondary">Закрыть</button></div><p class="presentation-text" id="presentation-text"></p><div class="presentation-head"><button type="button" id="prev-example" class="button secondary">Назад</button><span id="example-count"></span><button type="button" id="next-example">Дальше</button></div></div></dialog>
 </main>
+<footer class="site-footer">
+  <div class="shell">
+    <a class="footer-brand" href="index.html">Крутой учитель</a>
+    <nav aria-label="Ссылки в подвале">
+      <a href="index.html#workshop">Курсы</a>
+      <a href="index.html#workshop/browse/all">Все материалы</a>
+      <a href="#site-top">Наверх</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
