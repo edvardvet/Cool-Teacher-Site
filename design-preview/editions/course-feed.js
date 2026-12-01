@@ -12,6 +12,7 @@ const learningModules = {
   devices:{course:"electronics",name:"Arduino и устройства",film:"electronics"},
   plans:{course:"graphics",name:"Чертежи в Inkscape",film:"drafting"},
   vectors:{course:"graphics",name:"Векторная графика",film:"graphics"},
+  safari:{course:"modeling",name:"Моделирование сафари-парка",film:"drafting"},
   solids:{course:"modeling",name:"Модели из простых тел",film:"drafting"},
   commands:{course:"robotics",name:"Движение и команды",film:"robotics"}
 };

@@ -2,7 +2,7 @@ const directions = {
   ai: {name:"Нейросети", branches:["Игры и приложения","Сайты","Нейросети для творчества"]},
   electronics: {name:"Электроника", branches:["Arduino и устройства"]},
   graphics: {name:"Графические редакторы", branches:["Чертежи в Inkscape","Векторная графика"]},
-  modeling: {name:"3D-моделирование", branches:["Модели из простых тел"]},
+  modeling: {name:"3D-моделирование", branches:["Моделирование сафари-парка","Модели из простых тел"]},
   robotics: {name:"Робототехника", branches:["Движение и команды"]}
 };
 
@@ -22,7 +22,7 @@ const projects = {
   "creative-project":{name:"Свободный творческий проект", shelves:{ai:"Нейросети для творчества"}, intro:"Выбери формат, собери работу и представь её на фестивале.",items:creativeLessons.slice(26)},
   reaction:{name:"Игра на скорость реакции", shelves:{electronics:"Arduino и устройства",graphics:"Чертежи в Inkscape"}, intro:"Собери игру на Arduino, спроектируй корпус в Inkscape и испытай готовое устройство.",items:reactionLessons,related:["signal-test"],moduleItems:{devices:[...reactionLessons.slice(0,19),...reactionLessons.slice(28)],plans:reactionLessons.slice(19,28)}},
   repeat:{name:"Повторяющийся орнамент",shelves:{graphics:"Векторная графика"},intro:"Найди повтор в орнаменте и перенеси свой мотив в Inkscape.",items:["pattern","vector-repeat"],related:["curve-guide","rain"]},
-  animals:{name:"Моделирование животных в Tinkercad",shelves:{modeling:"Модели из простых тел"},intro:"Собери слонёнка по картинкам: от головы и ушей до хвоста и четырёх ног.",items:["tinkercad-animals"]},
+  animals:{name:"Моделирование животных в Tinkercad",shelves:{modeling:"Моделирование сафари-парка"},intro:"Собери слонёнка для сафари-парка по 16 шагам с картинками.",items:["tinkercad-animals"]},
   box:{name:"Коробка с крышкой",shelves:{modeling:"Модели из простых тел"},intro:"Из прямоугольных тел собери коробку. Проверь, где у крышки должен остаться зазор.",items:["model-box"],related:["fit-guide","stairs"]},
   path:{name:"Маршрут для робота",shelves:{robotics:"Движение и команды"},intro:"Переводи путь по клеткам в команды и проверяй его на препятствии.",items:["instructions"]}
 };
