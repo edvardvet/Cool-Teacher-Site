@@ -90,4 +90,4 @@ catalog["tinkercad-animals"] = {
   ]
 };
 catalog["tinkercad-animals"].stepImages = Array.from({length:16}, (_, i) =>
-  new URL(`../assets/tinkercad-animals/step-${String(i+1).padStart(2,"0")}.webp`, document.currentScript.src).href);
+  new URL(`../assets/tinkercad-animals/step-${String(i+1).padStart(2,"0")}.webp?v=hd-2`, document.currentScript.src).href);
