@@ -1,4 +1,4 @@
-// Procedural title sequences. All coordinates below use the same 500 × 200 camera.
+// Procedural scenes use a 500 × 200 camera. Photo overlays use the cover's coordinates.
 const courseFilms = (() => {
   const tau = Math.PI * 2;
   function stroke(g,points,color,width=1) {
@@ -13,73 +13,99 @@ const courseFilms = (() => {
   function dot(g,x,y,r,color) {
     g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=color;g.fill();
   }
-  function network(g,t) {
-    const counts=[4,6,7,6,4];
-    const travel=(t*.46+.65)%(counts.length-1);
-    const planes=counts.map((count,layer)=>{
-      const x=35+107*layer, tilt=.54+.09*Math.sin(t*.19+layer*.27);
-      const unit=11.3, points=[];
-      for(let row=0;row<count;row++)for(let col=0;col<count;col++){
-        const u=(col-(count-1)/2)*unit,v=(row-(count-1)/2)*unit;
-        points.push([x+u*tilt,101+v*1.55-u*.48]);
-      }
-      return points;
-    });
-    for(let layer=0;layer<planes.length;layer++){
-      const nodes=planes[layer],n=counts[layer];
-      if(layer+1<planes.length) {
-        const next=planes[layer+1],pulse=travel-layer;
-        nodes.forEach(([ax,ay],i)=>{
-          for(let branch=0;branch<2;branch++){
-            const j=(Math.floor(i*next.length/nodes.length)+branch*(counts[layer+1]+1))%next.length;
-            const [bx,by]=next[j],mid=(ax+bx)*.5;
-            g.beginPath();g.moveTo(ax,ay);g.bezierCurveTo(mid,ay,mid,by,bx,by);
-            g.lineWidth=.62;g.strokeStyle=branch?"rgba(134,158,240,.2)":"rgba(120,193,255,.47)";g.stroke();
-            if(pulse>=0 && pulse<=1 && branch===0 && i%2===0){
-              const s=1-pulse,k=pulse;
-              dot(g,s*s*s*ax+3*s*k*mid+k*k*k*bx,(s*s*s+3*s*s*k)*ay+(3*s*k*k+k*k*k)*by,1.5,"#ffd6a4");
-            }
-          }
-        });
-      }
-      const perimeter=[nodes[0],nodes[n-1],nodes[n*n-1],nodes[n*(n-1)],nodes[0]];
-      polygon(g,perimeter,"rgba(56,99,170,.16)");stroke(g,perimeter,"rgba(150,193,252,.53)",.8);
-      const glow=Math.max(0,1-Math.abs(travel-layer)*2);
-      for(const [x,y] of nodes)dot(g,x,y,1.1+glow*.8,glow>.55?"#ffd2a6":"#afd8ff");
-    }
-  }
-  function circuit(g,t,width,height) {
-    if(!width || !height) return;
-    // Match the centered cover crop so the reflection follows the front row of pins.
-    const scale=Math.max(width/1254,height/355);
-    const phase=t%6/6;
-    const x=width/2+(524+334*phase-627)*scale;
-    const y=height/2+(324-134*phase-177.5)*scale;
-    const radius=58*scale, glow=Math.sin(phase*Math.PI)**2;
-    const reflection=g.createRadialGradient(x,y,0,x,y,radius);
-    reflection.addColorStop(0,`rgba(255,244,170,${.32*glow})`);
-    reflection.addColorStop(1,"rgba(255,244,170,0)");
-    g.fillStyle=reflection;
+  function light(g,x,y,radius,color,opacity) {
+    const glow=g.createRadialGradient(x,y,0,x,y,radius);
+    glow.addColorStop(0,`rgba(${color},${opacity})`);
+    glow.addColorStop(1,`rgba(${color},0)`);
+    g.fillStyle=glow;
     g.fillRect(x-radius,y-radius,radius*2,radius*2);
   }
-  function vector(g,t) {
-    for(let i=42;i>=0;i--){
-      const phase=t*.23+i*.032, r=1-i*.012;
-      const pts=[];
-      for(let k=0;k<=160;k++){
-        const a=k/160*tau;
-        const wave=1+.23*Math.sin(3*a+phase)+.09*Math.cos(5*a-phase);
-        pts.push([244+141*r*wave*Math.cos(a)+i*.52,99+70*r*wave*Math.sin(a)-i*.28]);
-      }
-      stroke(g,pts,i%7===0?"#f4d4af":`hsla(${19+i*.6},85%,${72-i*.7}%,.85)`,i%7===0?1.4:.82);
-    }
+  function trace(points) {
+    let length=0;
+    const segments=points.slice(1).map(([x,y],i)=>{
+      const [left,top]=points[i], dx=x-left, dy=y-top;
+      const start=length, distance=Math.hypot(dx,dy);
+      length+=distance;
+      return {left,top,dx,dy,start,distance};
+    });
+    return phase=>{
+      const position=Math.max(0,Math.min(length,phase*length));
+      const segment=segments.find(({start,distance})=>position<=start+distance) || segments.at(-1);
+      const progress=(position-segment.start)/segment.distance;
+      return [segment.left+segment.dx*progress,segment.top+segment.dy*progress];
+    };
   }
+  function pulse(g,path,phase,color,size) {
+    if(phase<=0 || phase>=1) return;
+    const fade=Math.min(1,phase*9,(1-phase)*9);
+    const [x,y]=path(phase);
+    const tail=Array.from({length:6},(_,i)=>path(phase-(5-i)*.008));
+    const gradient=g.createLinearGradient(...tail[0],x,y);
+    gradient.addColorStop(0,`rgba(${color},0)`);
+    gradient.addColorStop(1,`rgba(${color},${.86*fade})`);
+    stroke(g,tail,gradient,size*.7);
+    light(g,x,y,size*3,color,.57*fade);
+    dot(g,x,y,size*.35,`rgba(255,251,227,${fade})`);
+  }
+  const networkTraces=[
+    [[309,127],[724,127],[1134,222]],
+    [[309,220],[724,128],[1134,127]],
+    [[309,309],[724,222],[1134,308]],
+    [[309,403],[724,310],[1134,399]]
+  ].map(trace);
+  function network(g,t) {
+    networkTraces.forEach((path,i)=>pulse(g,path,((t+i*.86)%4.4)/2.25,i%2?"255,208,132":"147,225,255",8));
+  }
+  const circuitTraces=[
+    [[856,215],[865,233],[887,254],[980,263],[1132,354]],
+    [[827,224],[840,248],[866,273],[963,283],[1050,353]],
+    [[797,233],[807,259],[878,308],[952,354]],
+    [[453,225],[447,254],[433,265],[245,311],[233,321],[226,354]]
+  ].map(trace);
+  function circuit(g,t) {
+    const phase=t%6/6;
+    light(g,524+334*phase,324-134*phase,55,"255,244,170",.26*Math.sin(phase*Math.PI)**2);
+    circuitTraces.forEach((path,i)=>pulse(g,path,((t+i*.69)%3.2)/1.58,"234,255,162",8.5));
+  }
+  function vector(g,t) {
+    const shimmer=235+90*Math.sin(t*.53), gold=g.createLinearGradient(81,150,420,48);
+    gold.addColorStop(0,"#936120");
+    gold.addColorStop(.31,"#d4a044");
+    gold.addColorStop(.58+.16*Math.sin(t*.53),"#fff0ad");
+    gold.addColorStop(1,"#a8762c");
+    g.save();
+    for(let i=40;i>=0;i--){
+      const phase=t*.24+i*.036, r=1-i*.013;
+      const points=Array.from({length:141},(_,k)=>{
+        const a=k/140*tau;
+        const wave=1+.23*Math.sin(3*a+phase)+.09*Math.cos(5*a-phase);
+        return [244+141*r*wave*Math.cos(a)+i*.5,99+70*r*wave*Math.sin(a)-i*.27];
+      });
+      g.globalAlpha=i===0?1:.37+(40-i)*.009;
+      stroke(g,points,gold,i===0?1.8:i%8===0?1.2:.82);
+      if(i!==0) continue;
+      for(const index of [17,62,107]){
+        const [x,y]=points[index], before=points[index-1], after=points[index+1];
+        const length=Math.hypot(after[0]-before[0],after[1]-before[1]);
+        const dx=(after[0]-before[0])*15/length, dy=(after[1]-before[1])*15/length;
+        stroke(g,[[x-dx,y-dy],[x+dx,y+dy]],"#a77d43",.8);
+        dot(g,x-dx,y-dy,1.4,"#d2a864");dot(g,x+dx,y+dy,1.4,"#d2a864");
+        g.fillStyle=Math.abs(x-shimmer)<58?"#fff0ad":"#d6a757";
+        g.fillRect(x-2,y-2,4,4);
+      }
+    }
+    g.restore();
+  }
+  const difference=(a,b)=>a.map((value,i)=>value-b[i]);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit=v=>{const length=Math.hypot(...v);return v.map(value=>value/length);};
+
   const modelingFaces=(() => {
     const sides=40;
     // A continuous cross section joins the beveled shell to both ends of the bore.
     const profile=[
-      [59,-43,9],[63,-39,12],[63,-19,12],[63,0,12],[63,19,12],[63,39,12],[59,43,9],
-      [51,43,10],[39,43,8],[31,43],[28,39],[28,18],[28,0],[28,-18],[28,-39],[31,-43],[43,-43,6]
+      [59,-36,9],[62,-35,11],[63,-32,12],[63,-16,12],[63,0,12],[63,16,12],[63,32,12],[62,35,11],[59,36,9],
+      [50,36,10],[39,36],[34,33],[33,29],[33,15],[33,0],[33,-15],[33,-29],[34,-33],[39,-36],[47,-36,6]
     ];
     const rings=profile.map(([size,y,corner])=>Array.from({length:sides},(_,i)=>{
       const angle=i*tau/sides, x=Math.cos(angle), z=Math.sin(angle);
@@ -92,24 +118,39 @@ const courseFilms = (() => {
       }
       return [radius*x,y,radius*z];
     }));
-    return rings.flatMap((ring,index)=>{
+    const patches=rings.map((ring,index)=>{
       const next=rings[(index+1)%rings.length];
       return ring.map((point,i)=>{
         const j=(i+1)%sides, points=[point,next[i],next[j],ring[j]];
-        const [ax,ay,az]=next[i].map((value,k)=>value-point[k]);
-        const [bx,by,bz]=ring[j].map((value,k)=>value-point[k]);
-        const normal=[ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx];
-        const length=Math.hypot(...normal);
-        const center=point.map((_,axis)=>points.reduce((sum,p)=>sum+p[axis],0)/points.length);
-        return {points,normal:normal.map(value=>value/length),center,front:index>=6&&index<=8};
+        const normal=unit(cross(difference(next[i],point),difference(ring[j],point)));
+        return {points,normal};
       });
     });
+    function roundedNormal(row,column,normal) {
+      const smooth=[0,0,0];
+      for(const rowOffset of [-1,0]) for(const columnOffset of [-1,0]){
+        const neighbor=patches[(row+rowOffset+rings.length)%rings.length][(column+columnOffset+sides)%sides].normal;
+        const agreement=normal.reduce((sum,value,i)=>sum+value*neighbor[i],0);
+        if(agreement>.62) neighbor.forEach((value,i)=>{smooth[i]+=value;});
+      }
+      return unit(smooth);
+    }
+    return patches.flatMap((patch,row)=>patch.map(({points,normal},column)=>({
+      points,
+      normals:[[row,column],[row+1,column],[row+1,column+1],[row,column+1]].map(([r,c])=>roundedNormal(r,c,normal)),
+      color:[123,31,240],
+      gloss:row>=11&&row<=17?.30:.74
+    })));
   })();
 
-  function modeling(g,t) {
-    const angle=.43+.19*Math.sin(t*.78);
+  function modeling(scene,t) {
+    const angle=.30+.20*Math.sin(t*.78);
     const c=Math.cos(angle), s=Math.sin(angle);
-    const project=([x,y,z])=>[250+(x*c-y*s)*1.15,95+(x*s+y*c)*.32-z*.94];
+    const project=([x,y,z])=>[250+(x*c-y*s)*1.23,95+(x*s+y*c)*.32-z*.96,(x*s+y*c)*.95+z*.32];
+    const view=([x,y,z])=>[x*c-y*s,.95*z-.32*(x*s+y*c),.95*(x*s+y*c)+.32*z];
+    return scene.render(modelingFaces,project,view,true);
+  }
+  function modelFloor(g) {
     const floor=(x,y)=>[250+x+y*.65,174+y*.22];
     const grid=g.createLinearGradient(0,150,0,198);
     grid.addColorStop(0,"rgba(171,133,255,0)");grid.addColorStop(.48,"rgba(171,133,255,.25)");grid.addColorStop(1,"rgba(171,133,255,0)");
@@ -120,85 +161,66 @@ const courseFilms = (() => {
     shadow.addColorStop(0,"rgba(8,3,31,.85)");shadow.addColorStop(1,"rgba(8,3,31,0)");
     g.fillStyle=shadow;g.fillRect(-104,-104,208,208);g.restore();
 
-    const enamel=g.createLinearGradient(174,30,319,165);
-    enamel.addColorStop(0,"#ae56ff");enamel.addColorStop(.45,"#781bec");enamel.addColorStop(1,"#452196");
-    const mesh=g.createLinearGradient(236,0,297,0);
-    mesh.addColorStop(0,"rgba(234,216,255,0)");mesh.addColorStop(1,"rgba(234,216,255,.82)");
-    const faces=[];
-    for(const {points,normal:[nx,ny,nz],center:[x,y,z],front} of modelingFaces){
-      const viewY=nx*s+ny*c;
-      if(viewY*.94+nz*.32<=0) continue;
-      const viewX=nx*c-ny*s;
-      const light=Math.max(0,-viewX*.42+viewY*.47+nz*.77);
-      const shine=Math.max(0,-viewX*.18+viewY*.84+nz*.51)**12;
-      const fill=front?enamel:`hsl(${262+12*light} 83% ${23+31*light+24*shine}%)`;
-      faces.push({depth:(x*s+y*c)*.94+z*.32,points:points.map(project),fill});
-    }
-    faces.sort((a,b)=>a.depth-b.depth);
-    g.lineJoin="round";
-    for(const face of faces){
-      polygon(g,face.points,face.fill);
-      g.lineWidth=.85;g.strokeStyle=face.fill;g.stroke();
-      g.lineWidth=.7;g.strokeStyle=mesh;g.stroke();
-    }
-    g.lineJoin="miter";
   }
 
-  function robot(g,t) {
-    const swing=(1-Math.cos(t*tau/6))/2;
-    const yaw=.18+.39*swing, reach=131-16*swing, z=28+13*swing;
+  function robot(scene,t) {
+    const phase=t*tau/6.5, swing=(1-Math.cos(phase))/2;
+    const yaw=.10+.48*swing, reach=134-20*swing, z=26+16*swing;
     const x=reach*Math.cos(yaw), y=reach*Math.sin(yaw);
-    const jaws=6*(1-swing), roll=yaw-.22;
-    const project=([a,b,h])=>[150+a*1.6,164+b*.48-h*1.1];
-    const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-    const diff=(a,b)=>a.map((v,i)=>v-b[i]);
-    const unit=v=>{const len=Math.hypot(...v);return v.map(n=>n/len);};
+    const jaws=3.1+3.1*Math.cos(phase-.54), roll=yaw-.28;
+    const project=([a,b,h])=>[148+a*1.76,165+b*.50-h*1.16,b*.92+h*.40];
+    const view=([a,b,h])=>[a,.92*h-.40*b,.92*b+.40*h];
     const offset=(v,dir,d)=>v.map((n,i)=>n+dir[i]*d);
     const faces=[];
-    const metal=[176,180,185], graphite=[50,46,54], orange=[255,79,24], collar=[179,42,19];
-    function face(points,color) {
-      const normal=unit(cross(diff(points[1],points[0]),diff(points[2],points[0])));
-      if(normal[1]*.92+normal[2]*.40<.001)return;
-      const light=.39+.61*Math.max(0,-normal[0]*.34+normal[1]*.36+normal[2]*.86);
-      const spec=66*Math.pow(Math.max(0,-normal[0]*.22+normal[1]*.65+normal[2]*.72),16);
-      const fill="rgb("+color.map(v=>Math.min(255,Math.round(v*light+spec))).join(",")+")";
-      const depth=points.reduce((s,p)=>s+p[1]*.92+p[2]*.40,0)/points.length;
-      faces.push({depth,points:points.map(project),fill});
+    const metal=[166,167,174], graphite=[39,36,41], orange=[255,127,33];
+    function face(points,color,gloss,normals) {
+      if(!normals){
+        const normal=unit(cross(difference(points[1],points[0]),difference(points[2],points[0])));
+        normals=points.map(()=>normal);
+      }
+      faces.push({points,normals,color,gloss});
     }
-    function cylinder(a,b,r1,r2,color,sides=18) {
-      const axis=unit(diff(b,a)),u=unit(cross(Math.abs(axis[2])>.9?[0,1,0]:[0,0,1],axis)),v=cross(axis,u);
-      const ring=(p,r)=>Array.from({length:sides},(_,i)=>{
+    function cylinder(a,b,r1,r2,color,sides=24,gloss=.62) {
+      const length=Math.hypot(...difference(b,a));
+      const axis=unit(difference(b,a)),u=unit(cross(Math.abs(axis[2])>.9?[0,1,0]:[0,0,1],axis)),v=cross(axis,u);
+      const radial=Array.from({length:sides},(_,i)=>{
         const angle=tau*i/sides;
-        return p.map((n,k)=>n+r*(u[k]*Math.cos(angle)+v[k]*Math.sin(angle)));
+        return u.map((value,k)=>value*Math.cos(angle)+v[k]*Math.sin(angle));
       });
+      const ring=(p,r)=>radial.map(direction=>offset(p,direction,r));
       const lower=ring(a,r1),upper=ring(b,r2);
-      for(let i=0;i<sides;i++){const j=(i+1)%sides;face([lower[i],lower[j],upper[j],upper[i]],color);}
-      face(upper,color);face(lower.reverse(),color);
+      const normals=radial.map(direction=>unit(offset(direction,axis,(r1-r2)/length)));
+      for(let i=0;i<sides;i++){
+        const j=(i+1)%sides;
+        face([lower[i],lower[j],upper[j],upper[i]],color,gloss,[normals[i],normals[j],normals[j],normals[i]]);
+      }
+      face(upper,color,gloss,upper.map(()=>axis));
+      face(lower.reverse(),color,gloss,lower.map(()=>axis.map(value=>-value)));
     }
     function block(center,w,d,h,angle,color) {
       const [cx,cy,cz]=center,c=Math.cos(angle),s=Math.sin(angle);
       const ring=level=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(([a,b])=>[cx+(a*c-b*s)/2,cy+(a*s+b*c)/2,cz+level*h/2]);
       const bot=ring(-1),top=ring(1);
-      face(top,color);
-      for(let i=0;i<4;i++){const j=(i+1)%4;face([bot[i],bot[j],top[j],top[i]],color);}
-      face(bot.reverse(),color);
+      face(top,color,.6);
+      for(let i=0;i<4;i++){const j=(i+1)%4;face([bot[i],bot[j],top[j],top[i]],color,.6);}
+      face(bot.reverse(),color,.6);
     }
     const axis=[-Math.sin(yaw),Math.cos(yaw),0];
     const radial=(r,h)=>[r*Math.cos(yaw),r*Math.sin(yaw),h];
     const shoulder=radial(0,40),wrist=radial(reach,z+28);
     // Solve the shoulder/elbow in their rotating vertical plane. Both links
     // retain their lengths while the tool stays upright.
-    const dz=wrist[2]-shoulder[2], dist=Math.hypot(reach,dz), upper=79, fore=82;
+    const dz=wrist[2]-shoulder[2], dist=Math.hypot(reach,dz), upper=79, fore=86;
     const along=(upper*upper-fore*fore+dist*dist)/(2*dist);
     const rise=Math.sqrt(Math.max(0,upper*upper-along*along));
     const elbow=radial((along*reach-rise*dz)/dist,40+(along*dz+rise*reach)/dist);
     function bearing(p,r,width) {
       cylinder(offset(p,axis,-width/2),offset(p,axis,width/2),r,r,graphite);
       for(const side of [-1,1]){
-        const a=offset(p,axis,side*width/2),b=offset(a,axis,side*2);
-        const cap=offset(b,axis,side);
-        cylinder(a,b,r*.88,r*.84,collar);
-        cylinder(b,cap,r*.72,r*.70,graphite);
+        const a=offset(p,axis,side*width/2),b=offset(a,axis,side*2.7);
+        const cap=offset(b,axis,side*1.25);
+        cylinder(a,b,r*.95,r*.85,orange);
+        cylinder(b,cap,r*.75,r*.71,graphite,30,.31);
         for(let i=0;i<5;i++){
           const angle=i*tau/5, d=r*.56*Math.cos(angle);
           const bolt=[cap[0]+d*Math.cos(yaw),cap[1]+d*Math.sin(yaw),cap[2]+r*.56*Math.sin(angle)];
@@ -207,38 +229,53 @@ const courseFilms = (() => {
       }
     }
     function link(start,end,wide,narrow) {
-      const direction=diff(end,start);
+      const direction=difference(end,start);
       const bevelStart=offset(start,direction,.15), bevelEnd=offset(start,direction,.84);
-      cylinder(start,bevelStart,wide-2,wide,orange,16);
-      cylinder(bevelStart,bevelEnd,wide,narrow,orange,16);
-      cylinder(bevelEnd,end,narrow,narrow-2,orange,16);
+      cylinder(start,bevelStart,wide-3,wide,orange,32,.78);
+      cylinder(bevelStart,bevelEnd,wide,narrow,orange,32,.78);
+      cylinder(bevelEnd,end,narrow,narrow-2,orange,32,.78);
     }
-    g.save();
-    g.save();g.translate(201,170);g.scale(1,.19);
-    const shadow=g.createRadialGradient(0,0,5,0,0,120);
-    shadow.addColorStop(0,"rgba(15,4,9,.78)");shadow.addColorStop(1,"rgba(15,4,9,0)");
-    g.fillStyle=shadow;g.fillRect(-120,-120,240,240);g.restore();
-    cylinder([0,0,0],[0,0,6],35,35,graphite,28);
-    cylinder([0,0,6],[0,0,16],30,28,graphite,28);
-    cylinder([0,0,16],[0,0,22],27,26,orange,28);
+    cylinder([0,0,0],[0,0,5],36,36,graphite,40,.35);
+    cylinder([0,0,5],[0,0,7],36,32,metal,40,.77);
+    cylinder([0,0,7],[0,0,15],30,29,graphite,40,.37);
+    cylinder([0,0,15],[0,0,23],29,26,orange,40);
+    for(let i=0;i<6;i++){
+      const angle=i*tau/6, bx=33*Math.cos(angle), by=33*Math.sin(angle);
+      cylinder([bx,by,6],[bx,by,8],1.45,1.3,graphite,8);
+    }
     block(radial(0,30),38,31,19,yaw,orange);
     link(shoulder,elbow,15,11.5);
     link(elbow,wrist,13,8.5);
-    cylinder(offset(shoulder,axis,14),offset(elbow,axis,11),1.9,1.5,collar,10);
-    cylinder(offset(elbow,axis,11),offset(wrist,axis,8),1.5,1.2,collar,10);
     bearing(shoulder,16,34);bearing(elbow,13,26);bearing(wrist,9,18);
-    cylinder([x,y,z+13],wrist,7,7,graphite);block([x,y,z+12],38,12,8,roll,metal);
+    cylinder([x,y,z+13],wrist,6.6,7.2,graphite,24,.36);
+    block([x,y,z+12],30,16,9,roll,graphite);
     const gripAxis=[Math.cos(roll),Math.sin(roll),0];
+    const gripNormal=[-Math.sin(roll),Math.cos(roll),0];
     for(const side of [-1,1]){
-      const finger=offset([x,y,z+3],gripAxis,side*(11+jaws));
-      block(finger,4.5,10,15,roll,metal);
-      const tip=offset([finger[0],finger[1],z-5],gripAxis,-side*2.5);
-      block(tip,6,8,5,roll,graphite);
+      const base=offset([x,y,z+6],gripAxis,side*(9+jaws));
+      const segments=[
+        [[-2,4],[3,4],[7,-5],[2,-5]],
+        [[2,-5],[7,-5],[4,-15],[-1,-13]]
+      ];
+      for(const segment of segments){
+        const outline=side===1?segment:segment.slice().reverse();
+        const rim=depth=>outline.map(([out,height])=>offset(offset([base[0],base[1],base[2]+height],gripAxis,out*side),gripNormal,depth));
+        const near=rim(4.4), far=rim(-4.4);
+        face(near,metal,.91);
+        face(far.slice().reverse(),metal,.91);
+        for(let i=0;i<4;i++){
+          const j=(i+1)%4;
+          face([near[i],far[i],far[j],near[j]],metal,.91);
+        }
+      }
     }
-    faces.sort((a,b)=>a.depth-b.depth);
-    // Cover antialiasing seams between adjacent metal facets.
-    g.lineWidth=.6;g.lineJoin="round";
-    for(const f of faces){polygon(g,f.points,f.fill);g.strokeStyle=f.fill;g.stroke();}
+    return scene.render(faces,project,view);
+  }
+  function robotFloor(g) {
+    g.save();g.translate(199,172);g.scale(1,.18);
+    const shadow=g.createRadialGradient(0,0,5,0,0,120);
+    shadow.addColorStop(0,"rgba(21,8,3,.78)");shadow.addColorStop(1,"rgba(21,8,3,0)");
+    g.fillStyle=shadow;g.fillRect(-120,-120,240,240);
     g.restore();
   }
   function code(g,t) {
@@ -315,7 +352,9 @@ const courseFilms = (() => {
       g.strokeStyle=(x+y)%3?"#d0a181":"#fae5c5";g.stroke();g.restore();
     }
   }
-  const painters={ai:network,graphics:vector,modeling,robotics:robot,code,spectrum,drafting,layout,text:typography,film:filmstrip,score,pattern};
+  const photoScenes={ai:[1440,533,network],electronics:[1254,355,circuit]};
+  const solidScenes={modeling:[modeling,modelFloor],robotics:[robot,robotFloor]};
+  const painters={graphics:vector,code,spectrum,drafting,layout,text:typography,film:filmstrip,score,pattern};
   let stop=()=>{},paused=false;
   return {
     mount(root) {
@@ -323,14 +362,29 @@ const courseFilms = (() => {
       const cards=Array.from(root.querySelectorAll("canvas[data-film]"));
       if(!cards.length) return;
       const motion=matchMedia("(prefers-reduced-motion: reduce)");
-      const visible=new Set(),sizes=new Map();let frame=0,elapsed=0,last=0;
+      const visible=new Set(),sizes=new Map(),layers=new Map();let frame=0,elapsed=0,last=0;
+      function showStill(canvas) {
+        canvas.parentElement.classList.add("film-still");
+        const layer=layers.get(canvas);
+        if(layer){layer.renderer.destroy();layer.surface.remove();layers.delete(canvas);}
+        visible.delete(canvas);
+      }
       function paint(canvas) {
-        const size=sizes.get(canvas);if(!size) return;
+        const size=sizes.get(canvas);if(!size || canvas.parentElement.classList.contains("film-still")) return;
+        const {film,offset}=canvas.dataset, time=elapsed+Number(offset);
+        const layer=layers.get(canvas);
+        if(layer){
+          if(!solidScenes[film][0](layer.renderer,time)) showStill(canvas);
+          return;
+        }
         const [width,height,ratio]=size, g=canvas.getContext("2d");if(!g)return;
         g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,width,height);
-        const {film,offset}=canvas.dataset, time=elapsed+Number(offset);
-        if(film==="electronics"){
-          circuit(g,time,width,height);
+        const photo=photoScenes[film];
+        if(photo){
+          const [photoWidth,photoHeight,draw]=photo;
+          const scale=Math.max(width/photoWidth,height/photoHeight);
+          g.translate((width-photoWidth*scale)/2,(height-photoHeight*scale)/2);g.scale(scale,scale);
+          draw(g,time);
           return;
         }
         const scale=Math.min(width/435,height/183);
@@ -339,7 +393,7 @@ const courseFilms = (() => {
       }
       function tick(now) {
         frame=0;if(now-last>=30){elapsed+=Math.min(now-last,100)/1000;last=now;visible.forEach(paint);}
-        frame=requestAnimationFrame(tick);
+        if(visible.size) frame=requestAnimationFrame(tick);
       }
       function sync() {
         cancelAnimationFrame(frame);frame=0;last=performance.now();
@@ -347,17 +401,44 @@ const courseFilms = (() => {
         const control=root.querySelector("[data-film-toggle]");
         if(control){control.hidden=motion.matches;control.textContent=paused?"Включить движение":"Пауза анимации";control.setAttribute("aria-pressed",String(paused));}
       }
-      const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);}sync();});
+      const io=new IntersectionObserver(entries=>{for(const e of entries){
+        if(e.isIntersecting&&!e.target.parentElement.classList.contains("film-still")) visible.add(e.target);
+        else visible.delete(e.target);
+      }sync();});
       const ro=new ResizeObserver(entries=>{for(const e of entries){
         const {width,height}=e.contentRect, ratio=Math.min(devicePixelRatio||1,1.5);
-        e.target.width=Math.max(1,Math.round(width*ratio));e.target.height=Math.max(1,Math.round(height*ratio));
-        sizes.set(e.target,[width,height,ratio]);paint(e.target);
+        const canvas=e.target, solid=solidScenes[canvas.dataset.film];
+        if(!width || !height || canvas.parentElement.classList.contains("film-still")) continue;
+        canvas.width=Math.max(1,Math.round(width*ratio));canvas.height=Math.max(1,Math.round(height*ratio));
+        sizes.set(canvas,[width,height,ratio]);
+        if(solid){
+          let layer=layers.get(canvas);
+          if(!layer){
+            const surface=document.createElement("canvas");
+            const renderer=courseDepth(surface);
+            if(!renderer){showStill(canvas);continue;}
+            canvas.after(surface);
+            layer={surface,renderer};
+            layers.set(canvas,layer);
+          }
+          layer.surface.width=canvas.width;layer.surface.height=canvas.height;
+          const scale=Math.min(width/435,height/183), g=canvas.getContext("2d");
+          layer.renderer.resize(width,height,scale);
+          g.setTransform(ratio,0,0,ratio,0,0);
+          g.translate(width/2-250*scale,height/2-100*scale);g.scale(scale,scale);
+          solid[1](g);
+        }
+        paint(canvas);
       }});
       cards.forEach(c=>{io.observe(c);ro.observe(c);});
       const toggle=root.querySelector("[data-film-toggle]");
       if(toggle)toggle.onclick=()=>{paused=!paused;sync();};
       motion.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);sync();
-      stop=()=>{cancelAnimationFrame(frame);io.disconnect();ro.disconnect();document.removeEventListener("visibilitychange",sync);motion.removeEventListener("change",sync);stop=()=>{};};
+      stop=()=>{
+        cancelAnimationFrame(frame);io.disconnect();ro.disconnect();
+        layers.forEach(({renderer})=>renderer.destroy());
+        document.removeEventListener("visibilitychange",sync);motion.removeEventListener("change",sync);stop=()=>{};
+      };
     }
   };
 })();
