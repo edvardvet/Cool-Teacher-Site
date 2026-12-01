@@ -259,6 +259,7 @@ function setupLab() {
     if (sendEffect) sendEffect.href = `prompts.html?task=animation&effect=${effect.value}&duration=${ms}`;
     if (inlinePrompt) {
       inlinePrompt.value = inlinePrompt.value.replace(previousRules, () => rules);
+      fitPromptField(inlinePrompt);
       previousRules = rules;
     }
   }

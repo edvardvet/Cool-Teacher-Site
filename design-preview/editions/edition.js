@@ -139,7 +139,7 @@ function stepPanel(item,index) {
     ${image?`<figure class="step-picture"><img src="${image}" width="1200" height="520" alt="${heading}" decoding="async"></figure>`:""}
     ${lessonIllustration(entry,index)}
     ${prompt?`<div class="lesson-prompt"><label for="lesson-prompt-${index}">Запрос к ИИ</label>
-      <textarea id="lesson-prompt-${index}" rows="5" spellcheck="false">${prompt}</textarea>
+      <textarea id="lesson-prompt-${index}" class="prompt-text" rows="5" spellcheck="false">${prompt}</textarea>
       <div class="prompt-controls"><button type="button" data-copy-prompt>Скопировать запрос</button><span role="status"></span></div></div>`:""}
     ${guide?`<details class="full-only guide-actions" open><summary>Подробно по действиям</summary><ol>${guide.actions.map(action=>`<li>${action}</li>`).join("")}</ol></details>
       <details class="full-only guide-why" open><summary>${guide.question}</summary><p>${guide.answer}</p>${guide.example?`<p>${guide.example}</p>`:""}</details>`:""}
@@ -330,6 +330,7 @@ function render() {
   const homeViews = {journal, library, culture, workshop:courseHome};
   const views={read:()=>reading(entry),browse:()=>browsed(n),project:()=>projectPage(entry),course:()=>coursePage(entry),module:()=>modulePage(entry),home:homeViews[edition],welcome:()=>welcome.outerHTML};
   main.innerHTML=views[page]();
+  watchPromptFields(main);
   setupScenes(main);
   courseFilms.mount(main);
   if (page==="home" && edition!=="workshop") main.insertAdjacentHTML("afterbegin",featuredLesson("instructions"));

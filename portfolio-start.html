@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Разработка структуры сайта-портфолио и создание главной страницы</title>
 <link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
+<script defer src="prompt-fit.js?v=1"></script>
+<script defer src="app.js?v=prompt-fit"></script>
 <link rel="stylesheet" href="site-ui.css?v=1">
 </head>
 <body id="site-top">
@@ -62,7 +63,7 @@
 </select>
 <div class="start-prompt-option" data-start-prompt="own">
 <label for="start-prompt">Запрос на создание главной страницы</label>
-<textarea id="start-prompt" rows="11" spellcheck="false">Создай главную страницу моего портфолио.
+<textarea id="start-prompt" class="prompt-text" rows="11" spellcheck="false">Создай главную страницу моего портфолио.
 
 Её будут смотреть [кто]. Я хочу показать [что].
 Блоки сверху вниз: [названия блоков и что в них разместить].
@@ -76,7 +77,7 @@
 <div class="start-prompt-option" data-start-prompt="reference" hidden>
 <label for="start-reference-prompt">Запрос на создание главной по примеру</label>
 <p>Укажи конкретные детали. Например: «Имя слева, большая фотография справа, работы в два столбца».</p>
-<textarea id="start-reference-prompt" rows="12" spellcheck="false">Создай главную страницу моего портфолио по этому примеру.
+<textarea id="start-reference-prompt" class="prompt-text" rows="12" spellcheck="false">Создай главную страницу моего портфолио по этому примеру.
 
 Пример: [ссылка на сайт или приложенный скриншот].
 Хочу похожие [расположение блоков, оформление карточек или другую конкретную деталь].
@@ -100,7 +101,7 @@
 <p>Выбери одну проблему. Например, если меню «Работы» не прокручивает страницу, попроси ИИ исправить именно этот переход. После изменения нажми на тот же пункт ещё раз.</p>
 <div class="inline-prompt">
 <label for="start-fix">Запрос на исправление</label>
-<textarea id="start-fix" rows="5" spellcheck="false">На главной странице я [что делаю]. Сейчас [что вижу].
+<textarea id="start-fix" class="prompt-text" rows="5" spellcheck="false">На главной странице я [что делаю]. Сейчас [что вижу].
 
 Исправь это так, чтобы [что должно происходить]. Остальные блоки и оформление сохрани.</textarea>
 <div class="copy-row"><button type="button" data-copy="start-fix">Скопировать запрос</button><span role="status"></span></div>

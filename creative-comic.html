@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Модуль 3. Комикс. История и раскадровка · Информатика</title>
 <link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
+<script defer src="prompt-fit.js?v=1"></script>
+<script defer src="app.js?v=prompt-fit"></script>
 <link rel="stylesheet" href="site-ui.css?v=1">
 </head>
 <body id="site-top">
@@ -34,7 +35,7 @@
 <p><strong>Пример.</strong> Робот Бип хочет сам собрать бумажный домик. Он принимает крышу за стену, и домик падает. Бип просит Машу помочь. Вместе они заканчивают работу.</p>
 <div class="inline-prompt">
 <label for="comic-story">Запрос для проверки истории</label>
-<textarea id="comic-story" rows="5" spellcheck="false">Проверь замысел моего комикса: [вставь историю].
+<textarea id="comic-story" class="prompt-text" rows="5" spellcheck="false">Проверь замысел моего комикса: [вставь историю].
 
 Скажи, понятно ли, чего хочет герой, что ему мешает и чем заканчивается история. Если один переход непонятен, задай мне вопрос. Сохрани моих героев и мою задумку.</textarea>
 <div class="copy-row"><button type="button" data-copy="comic-story">Скопировать запрос</button><span role="status"></span></div>
@@ -61,7 +62,7 @@
 <details class="inline-fix"><summary>Запрос для первого кадра</summary>
 <div class="inline-prompt">
 <label for="comic-frame">Создание изображения по раскадровке</label>
-<textarea id="comic-frame" rows="7" spellcheck="false">Создай один кадр моего комикса по этому описанию.
+<textarea id="comic-frame" class="prompt-text" rows="7" spellcheck="false">Создай один кадр моего комикса по этому описанию.
 Место действия: [где]. Герои: [как выглядят и где стоят].
 Что видно в этот момент: [действие, эмоции и важные предметы].
 Покажи [общий, средний или крупный план].

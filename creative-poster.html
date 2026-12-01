@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Модуль 4. Плакат или афиша. Замысел и материалы · Информатика</title>
 <link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
+<script defer src="prompt-fit.js?v=1"></script>
+<script defer src="app.js?v=prompt-fit"></script>
 <link rel="stylesheet" href="site-ui.css?v=1">
 </head>
 <body id="site-top">
@@ -178,7 +179,7 @@
 <p>Если выбрал тему для 5–6 классов, сохрани черновик и оставь места для дат, выездов и QR-кода. Заполни их, когда получишь данные.</p>
 <div class="inline-prompt">
 <label for="poster-text">Запрос для короткого текста</label>
-<textarea id="poster-text" rows="8" spellcheck="false">Подготовь короткий текст афиши для родителей и школьников.
+<textarea id="poster-text" class="prompt-text" rows="8" spellcheck="false">Подготовь короткий текст афиши для родителей и школьников.
 Абонемент: [точное название]. Классы: [классы].
 Выезды: [вставь даты и места из карточки].
 
@@ -196,7 +197,7 @@
 </ol>
 <div class="inline-prompt">
 <label for="poster-image">Запрос для главного изображения</label>
-<textarea id="poster-image" rows="7" spellcheck="false">Создай вертикальную иллюстрацию для афиши абонемента «[название]».
+<textarea id="poster-image" class="prompt-text" rows="7" spellcheck="false">Создай вертикальную иллюстрацию для афиши абонемента «[название]».
 Главный объект: [что зритель заметит первым].
 Стиль и настроение: [твои решения]. Фон: [какой].
 Оставь свободное место [где] для заголовка, списка выездов и QR-кода. Сделай только изображение. Текст и QR-код я добавлю отдельно.</textarea>

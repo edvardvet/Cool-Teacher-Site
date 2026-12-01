@@ -18,7 +18,7 @@ function portfolioExample(index) {
     `<div class="paper-outline"><div><b>Варя</b><span>Мои работы ↓</span></div><p>Я делаю аппликации и рисую город.</p>
        <div class="plan-projects">${works}</div></div>`,
     `<label for="sample-prompt">Замени имя, работы и оформление своими.</label>
-     <textarea id="sample-prompt" rows="5" spellcheck="false">${prompt}</textarea>
+     <textarea id="sample-prompt" class="prompt-text" rows="5" spellcheck="false">${prompt}</textarea>
      <div class="prompt-controls"><button type="button" data-copy-prompt>Скопировать запрос</button><span role="status"></span></div>`,
     `<div class="site-proof"><div class="proof-home">${projectArt(city)}<div><strong>Привет, я Варя!</strong><p>Я делаю аппликации и рисую город.</p></div></div>
        <div id="proof-projects" hidden><div class="plan-projects">${works}</div></div>

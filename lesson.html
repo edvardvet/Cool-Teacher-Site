@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Многостраничность и анимации сайта-портфолио</title>
 <link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
+<script defer src="prompt-fit.js?v=1"></script>
+<script defer src="app.js?v=prompt-fit"></script>
 <link rel="stylesheet" href="site-ui.css?v=1">
 </head>
 <body id="site-top">
@@ -45,7 +46,7 @@
 <ol><li><strong>Выбери работу.</strong> Подготовь название, описание и изображение, если оно есть.</li><li><strong>Продумай маршрут.</strong> Карточка на главной открывает страницу работы. Ссылка «Все работы» возвращает к списку.</li><li><strong>Отправь запрос.</strong> Подставь свои данные в заготовку ниже и передай текст ИИ вместе с проектом.</li><li><strong>Проверь в браузере.</strong> Открой карточку и вернись по ссылке «Все работы».</li></ol>
 <p>В этом проекте ИИ создаёт отдельный HTML-файл для каждой новой страницы. Общие <code>styles.css</code> и <code>app.js</code> помогают сохранить оформление и поведение сайта.</p>
 <div class="inline-prompt"><label for="page-prompt">Запрос на добавление страницы</label>
-<textarea id="page-prompt" rows="7" spellcheck="false">Добавь отдельную HTML-страницу для моей работы «[название]». Размести на ней [текст и изображение].
+<textarea id="page-prompt" class="prompt-text" rows="7" spellcheck="false">Добавь отдельную HTML-страницу для моей работы «[название]». Размести на ней [текст и изображение].
 
 Карточка этой работы на index.html должна открывать новую страницу. Ссылка «Все работы» должна возвращать к списку на главной.
 
@@ -67,7 +68,7 @@
 </div></div>
 <div class="effect-meter" aria-hidden="true"><span id="effect-meter-fill"></span></div>
 <div class="inline-prompt" id="preset-motion"><label for="motion-prompt">Запрос на добавление эффекта</label>
-<textarea id="motion-prompt" rows="8" spellcheck="false">Добавь эффект на [странице и элементе]. Он нужен, чтобы [зачем].
+<textarea id="motion-prompt" class="prompt-text" rows="8" spellcheck="false">Добавь эффект на [странице и элементе]. Он нужен, чтобы [зачем].
 
 [Описание эффекта]
 
@@ -75,18 +76,18 @@
 <div class="copy-row"><button type="button" data-copy="motion-prompt">Скопировать запрос</button><span role="status"></span></div></div>
 <div class="inline-prompt" id="custom-motion" hidden><label for="custom-prompt">Промпт для своего эффекта</label>
 <p>Замени текст в квадратных скобках своими ответами.</p>
-<textarea id="custom-prompt" rows="8" spellcheck="false"></textarea>
+<textarea id="custom-prompt" class="prompt-text" rows="8" spellcheck="false"></textarea>
 <div class="copy-row"><button type="button" data-copy="custom-prompt">Скопировать запрос</button><span role="status"></span></div></div>
 <div class="inline-prompt" id="reference-motion" hidden><label for="reference-prompt">Промпт для эффекта из примера</label>
 <p>Вставь ссылку и опиши движение своими словами. Если можешь, приложи к запросу короткую запись экрана.</p>
-<textarea id="reference-prompt" rows="10" spellcheck="false"></textarea>
+<textarea id="reference-prompt" class="prompt-text" rows="10" spellcheck="false"></textarea>
 <div class="copy-row"><button type="button" data-copy="reference-prompt">Скопировать запрос</button><span role="status"></span></div></div></section>
 <section class="lesson-step" id="check"><h2><span class="step-index">04</span> Проверь и исправь сайт</h2>
 <ul class="checklist"><li><label><input type="checkbox">Карточка открывает нужную работу, а «Все работы» возвращает к списку.</label></li><li><label><input type="checkbox">Страница оформлена в общем стиле. Текст читается в узком окне.</label></li><li><label><input type="checkbox">Эффект срабатывает в нужный момент. Ссылки работают и без мыши.</label></li></ul>
 <p>Если что-то не работает, запиши, на какой странице это происходит, что ты сделал, что увидел и чего ожидал. Передай уточнение ИИ и повтори то же действие в браузере.</p>
 <details class="inline-fix"><summary>Запрос на исправление</summary>
 <div class="inline-prompt"><label for="fix-prompt">Подставь то, что увидел при проверке</label>
-<textarea id="fix-prompt" rows="5" spellcheck="false">На странице [название], когда я [действие], происходит [что вижу].
+<textarea id="fix-prompt" class="prompt-text" rows="5" spellcheck="false">На странице [название], когда я [действие], происходит [что вижу].
 
 Исправь это так, чтобы [что должно происходить]. Сохрани работу остальных ссылок.</textarea>
 <div class="copy-row"><button type="button" data-copy="fix-prompt">Скопировать запрос</button><span role="status"></span></div></div></details>

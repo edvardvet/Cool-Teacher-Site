@@ -6,7 +6,8 @@
 <title>Модуль 4. Плакат или афиша. Оформление · Информатика</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="course-photos.css">
-<script defer src="app.js"></script>
+<script defer src="prompt-fit.js?v=1"></script>
+<script defer src="app.js?v=prompt-fit"></script>
 <link rel="stylesheet" href="site-ui.css?v=1">
 </head>
 <body id="site-top">
@@ -65,7 +66,7 @@
 </ol>
 <div class="inline-prompt">
 <label for="poster-layout-prompt">Запрос к ИИ для выбора расположения</label>
-<textarea id="poster-layout-prompt" rows="8" spellcheck="false">Помоги расположить элементы моего [плаката или афиши].
+<textarea id="poster-layout-prompt" class="prompt-text" rows="8" spellcheck="false">Помоги расположить элементы моего [плаката или афиши].
 Заголовок: [название]. Главный образ: [что на изображении].
 Остальной текст: [что нужно разместить]. Формат листа: [вертикальный или горизонтальный].
 
@@ -87,7 +88,7 @@
 <summary>Запрос на доработку</summary>
 <div class="inline-prompt">
 <label for="poster-review-prompt">Запрос для исправления одной проблемы</label>
-<textarea id="poster-review-prompt" rows="5" spellcheck="false">Посмотри мой макет. При проверке заметили, что [что плохо видно или сложно найти].
+<textarea id="poster-review-prompt" class="prompt-text" rows="5" spellcheck="false">Посмотри мой макет. При проверке заметили, что [что плохо видно или сложно найти].
 Предложи одно изменение расположения, размера или цвета, чтобы [что должно стать понятнее].
 Сохрани текст и изображение. QR-код я проверю сам.</textarea>
 <div class="copy-row"><button type="button" data-copy="poster-review-prompt">Скопировать запрос</button><span role="status"></span></div>

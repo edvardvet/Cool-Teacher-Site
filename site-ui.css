@@ -53,3 +53,10 @@ body > main { flex: 1 0 auto; }
 .lesson-figure figcaption { max-width: 65ch; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
 .lesson-figure-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
 .lesson-figure.single-example { max-width: 27rem; }
+
+textarea.prompt-text {
+  field-sizing: content;
+  min-block-size: 3rem;
+  overflow-wrap: anywhere;
+  resize: none;
+}
