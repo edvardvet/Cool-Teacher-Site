@@ -164,7 +164,9 @@ function lesson(id,title,nav) {
   const submission=lessonSubmission(m);
   const picker = workshop ? `<label class="step-picker"><span class="step-count" aria-hidden="true"></span><select aria-label="Выбрать шаг">${m.steps.map(([name],i)=>`<option value="${i+1}">${i+1}. ${name}</option>`).join("")}</select></label>` : "";
   const advance = '<a class="action" data-step-next></a>';
-  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a>${picker}${advance}</nav>`;
+  const stepControls = workshop ? `<div class="step-controls">${picker}${guided?`<a class="lesson-view" data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>`:""}</div>` : "";
+  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a>${stepControls}${advance}</nav>`;
+  const previousLink = previous ? `<p class="lesson-previous"><a href="${lessonLink(previous,fullLesson)}">Предыдущий урок «${catalog[previous].title}»</a></p>` : "";
   const stops = workshop ? "" : `<p class="step-count"></p><nav aria-label="Шаги задания">${m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}">${i+1}</a>`).join("")}</nav>`;
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
     m.image ? '<figure>'+pic(id)+credit(id)+'</figure>' : '';
@@ -173,13 +175,12 @@ function lesson(id,title,nav) {
       ${m.goal ? '<p class="lesson-goal"><strong>Цель урока</strong> '+m.goal+'</p>' : ''}
       ${m.intro && !workshop?`<p class="lesson-intro">${m.intro}</p>`:""}
     </header>
-    ${guided || previous?`<div class="lesson-tools">${guided?`<nav class="lesson-format" aria-label="Формат урока">
-      <a data-view="steps" href="${stepRoute(id,step+1)}">По шагам</a>
-      <a data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>
-    </nav>`:""}${previous?`<p class="lesson-previous"><a href="${lessonLink(previous,fullLesson)}">Предыдущий урок «${catalog[previous].title}»</a></p>`:""}</div>`:""}
     ${workshop?stepActions:""}
     ${workshop && !m.intro && !m.visualSteps ? materialScene(id) : ""}
-    ${guided?`<nav class="full-only reading-toc" aria-label="Содержание урока"><h2>Содержание</h2><ol>${m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,true)}">${name}</a></li>`).join("")}</ol></nav>`:""}
+    ${guided?`<nav class="full-only reading-toc" aria-label="Содержание урока">
+      <div class="reading-toc-header"><h2>Содержание</h2><a class="lesson-view" data-view="steps" href="${stepRoute(id,step+1)}">По шагам</a></div>
+      <ol>${m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,true)}">${name}</a></li>`).join("")}</ol>
+    </nav>`:""}
     <div class="exercise-body${workshop && !illustration?" no-sidebar":""}">
       ${stops || illustration?`<aside class="progress">${stops}${illustration}</aside>`:""}
       <div class="single">
@@ -190,7 +191,8 @@ function lesson(id,title,nav) {
         </section>`:""}
       </div>
     </div>${workshop && id==="instructions" ? robotDemo() : ""}
-    ${workshop?`<div class="step-bottom">${advance}</div>`:""}</article>`;
+    ${workshop?`<div class="step-bottom">${advance}</div>`:""}
+    ${previousLink}</article>`;
 }
 
 function showStep(previous,modeChanged=false) {
@@ -220,7 +222,10 @@ function showStep(previous,modeChanged=false) {
   updateStepLinks();
   if (modeChanged) {
     main.querySelector(".exercise").classList.toggle("full-view",fullLesson);
-    if(step===previous) return;
+    if(step===0 && step===previous) {
+      main.querySelector(`[data-view="${fullLesson?"steps":"full"}"]`).focus();
+      return;
+    }
   }
   incoming.querySelector("h2").focus({preventScroll:true});
   const stepTop = incoming.getBoundingClientRect().top;
@@ -231,12 +236,9 @@ function showStep(previous,modeChanged=false) {
 }
 
 function updateStepLinks() {
-  main.querySelectorAll(".lesson-format a").forEach(link=>{
-    const showsFull=link.dataset.view==="full";
-    link.href=stepRoute(entry,step+1,showsFull);
-    if(showsFull===fullLesson) link.setAttribute("aria-current","page");
-    else link.removeAttribute("aria-current");
-  });
+  for(const link of main.querySelectorAll("a[data-view]")) {
+    link.href=stepRoute(entry,step+1,link.dataset.view==="full");
+  }
   const back = main.querySelector(".step-actions .back");
   const lesson = catalog[entry];
   const picker = main.querySelector(".step-picker select");
