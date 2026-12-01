@@ -163,7 +163,8 @@ function lesson(id,title,nav) {
   const previous=m.previousLesson;
   const submission=lessonSubmission(m);
   const picker = workshop ? `<label class="step-picker"><span class="step-count" aria-hidden="true"></span><select aria-label="Выбрать шаг">${m.steps.map(([name],i)=>`<option value="${i+1}">${i+1}. ${name}</option>`).join("")}</select></label>` : "";
-  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a>${picker}<a class="action"></a></nav>`;
+  const advance = '<a class="action" data-step-next></a>';
+  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a>${picker}${advance}</nav>`;
   const stops = workshop ? "" : `<p class="step-count"></p><nav aria-label="Шаги задания">${m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}">${i+1}</a>`).join("")}</nav>`;
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
     m.image ? '<figure>'+pic(id)+credit(id)+'</figure>' : '';
@@ -188,7 +189,8 @@ function lesson(id,title,nav) {
           <h2 id="lesson-end-title">Что показать учителю</h2><p>${submission}</p><a></a>
         </section>`:""}
       </div>
-    </div>${workshop && id==="instructions" ? robotDemo() : ""}</article>`;
+    </div>${workshop && id==="instructions" ? robotDemo() : ""}
+    ${workshop?`<div class="step-bottom">${advance}</div>`:""}</article>`;
 }
 
 function showStep(previous,modeChanged=false) {
@@ -236,7 +238,6 @@ function updateStepLinks() {
     else link.removeAttribute("aria-current");
   });
   const back = main.querySelector(".step-actions .back");
-  const next = main.querySelector(".step-actions .action");
   const lesson = catalog[entry];
   const picker = main.querySelector(".step-picker select");
   main.querySelector(".step-count").textContent = `Шаг ${step+1} из ${lesson.steps.length}`;
@@ -258,11 +259,14 @@ function updateStepLinks() {
     back.removeAttribute("href");
     back.setAttribute("aria-disabled","true");
   }
-  next.href = last ? (following ? lessonLink(following) : returnHref) : stepRoute(entry,step+2);
-  if(last && !following) next.textContent = endLabel;
-  else next.textContent = picker ? "Дальше" : last ? "Следующий урок" : "Следующий шаг";
-  if(last && following) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
-  else next.removeAttribute("aria-label");
+  const advanceHref = last ? (following ? lessonLink(following) : returnHref) : stepRoute(entry,step+2);
+  const advanceLabel = last && !following ? endLabel : picker ? "Дальше" : last ? "Следующий урок" : "Следующий шаг";
+  for(const next of main.querySelectorAll("[data-step-next]")) {
+    next.href = advanceHref;
+    next.textContent = advanceLabel;
+    if(last && following) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
+    else next.removeAttribute("aria-label");
+  }
   if(end) {
     end.hidden = !(last || fullLesson);
     const link = end.querySelector("a");
@@ -352,7 +356,7 @@ main.addEventListener("change",event=>{
   location.hash = stepRoute(entry,event.target.value);
 });
 main.addEventListener("click",event=>{
-  if (event.target.closest(".step-actions a, .progress nav a")) keyboardStep = event.detail === 0;
+  if (event.target.closest(".step-actions .back, [data-step-next], .progress nav a")) keyboardStep = event.detail === 0;
   const button=event.target.closest("button");
   if(!button) return;
   if(button.hasAttribute("data-copy-prompt")) copyLessonPrompt(button);
