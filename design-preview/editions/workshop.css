@@ -233,6 +233,12 @@ body[data-edition="workshop"] {
 .lesson-reading p { text-wrap: pretty; }
 .portfolio-lesson.full-view .step-panel { row-gap:.4rem; }
 .reading-done { display:inline-block; margin:1rem 0; font-weight:650; }
+.picture-lesson .step-picture { margin: 1.1rem 0; background: white; border-radius: .6rem; overflow: hidden; }
+.picture-lesson .step-picture img { display: block; width: 100%; height: clamp(14rem, 32vw, 25rem); object-fit: contain; }
+.picture-lesson .instruction { color: var(--ink); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; }
+.picture-lesson .step-task { max-width: 100%; }
+.picture-lesson.full-view .step-panel { max-width: 56rem; margin-inline: auto; padding-block: 2rem; }
+.picture-lesson .exercise-title .meta { color: var(--ink); }
 @media(max-width:700px){.reading-toc ol { columns:1; }.exercise.full-view .step-panel { padding-block:1rem; }}
 @media(max-width:720px) {
   .lesson-format { display: grid; width: min(100%,22rem); }

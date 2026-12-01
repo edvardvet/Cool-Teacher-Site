@@ -12,6 +12,7 @@
 | [Цифровой аватар](index.html#workshop/module/games) | 24 занятия по разработке игрового приложения |
 | [Сайт-портфолио](index.html#workshop/module/sites) | 8 занятий по созданию и представлению сайта с аватаром |
 | [Нейросети для творчества](index.html#workshop/module/creative) | 30 занятий в 10 темах, от первого запроса к ИИ до фестиваля |
+| [Моделирование сафари-парка](index.html#workshop/module/safari) | [Моделирование животных в Tinkercad](index.html#workshop/read/tinkercad-animals/1/safari) — слонёнок по 16 картинкам, с режимом [«Весь урок»](index.html#workshop/full/tinkercad-animals/1/safari) |
 
 ## Как открыть и обновить сайт
 

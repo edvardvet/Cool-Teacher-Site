@@ -13,7 +13,7 @@ const covers=["stairs","rain","pattern"];
 const route=(...parts)=>"#"+[edition,...parts].join("/");
 const stepRoute=(id,n,full=false)=>route(full?"full":"read",id,String(n),...(activeModule?[activeModule]:[]));
 const own=(obj,key)=>Object.hasOwn(obj,key);
-const hasFullLesson=id=>Boolean(catalog[id]?.intro || lessonGuides[id]);
+const hasFullLesson=id=>Boolean(catalog[id]?.intro || catalog[id]?.visualSteps || lessonGuides[id]);
 const lessonLink=(id,full=false)=>route(full?"full":"read",id,"1",...(edition==="workshop"?[moduleForMaterial(id)].filter(Boolean):[]));
 const imageWidths={city:689,pattern:728,rain:605};
 const imageDirectory=new URL("images/",document.currentScript.src);
@@ -127,15 +127,16 @@ function stepPanel(item,index) {
   const last=index===catalog[entry].steps.length-1;
   const inactive = fullLesson || index === step ? "" : ' inert aria-hidden="true"';
   return `<section class="step-panel" data-panel="${index}"${inactive}>
-    <div class="step-task"><h2 tabindex="-1">${heading}</h2>
+    <div class="step-task"><h2 tabindex="-1">${catalog[entry].visualSteps?`${index+1}. `:""}${heading}</h2>
     ${reading && index===0?`<section class="full-only lesson-reading"><h3>${reading[0]}</h3><p>${reading[1]}</p></section>`:""}
+    ${catalog[entry].stepImages?.[index]?`<figure class="step-picture"><img src="${catalog[entry].stepImages[index]}" width="1200" height="520" alt="${heading}" decoding="async"></figure>`:""}
     <p class="instruction">${text}</p>
     ${prompt?`<div class="lesson-prompt"><label for="lesson-prompt-${index}">Запрос к ИИ</label>
       <textarea id="lesson-prompt-${index}" rows="5" spellcheck="false">${prompt}</textarea>
       <div class="prompt-controls"><button type="button" data-copy-prompt>Скопировать запрос</button><span role="status"></span></div></div>`:""}
     ${guide?`<details class="full-only guide-actions" open><summary>Подробно по действиям</summary><ol>${guide.actions.map(action=>`<li>${action}</li>`).join("")}</ol></details>
       <details class="full-only guide-why" open><summary>${guide.question}</summary><p>${guide.answer}</p>${guide.example?`<p>${guide.example}</p>`:""}</details>`:""}
-    <div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>
+    ${check?`<div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>`:""}
     ${reading && last?`<section class="full-only lesson-reading"><h3>Попробуй сам</h3><p>${reading[2]}</p></section>`:""}
     </div>
     ${entry==="portfolio" ? portfolioExample(index) : ""}
@@ -151,7 +152,7 @@ function lesson(id,title,nav) {
   const stops = m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}"${i===step?' aria-current="step"':''}>${i+1}</a>`).join("");
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
     m.image ? '<figure>'+pic(id)+credit(id)+'</figure>' : '';
-  return `<article class="frame exercise${m.intro?" course-lesson":""}${edition==="workshop" && id==="portfolio" ? " portfolio-lesson" : ""}${fullLesson?" full-view":""}">${nav}
+  return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${edition==="workshop" && id==="portfolio" ? " portfolio-lesson" : ""}${fullLesson?" full-view":""}">${nav}
     <header class="exercise-title">${title}
       ${m.goal ? '<p class="lesson-goal"><strong>Цель урока</strong> '+m.goal+'</p>' : ''}
       ${m.intro?`<p class="lesson-intro">${m.intro}</p>`:""}
@@ -161,7 +162,7 @@ function lesson(id,title,nav) {
       <a data-view="steps" href="${stepRoute(id,step+1)}">По шагам</a>
       <a data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>
     </nav>`:""}
-    ${edition==="workshop" && !m.intro ? materialScene(id) : ""}
+    ${edition==="workshop" && !m.intro && !m.visualSteps ? materialScene(id) : ""}
     ${guided?`<nav class="full-only reading-toc" aria-label="Содержание урока"><h2>Содержание</h2><ol>${m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,true)}">${name}</a></li>`).join("")}</ol></nav>`:""}
     <div class="exercise-body">
       <aside class="progress"><p class="step-count">Шаг ${step+1} из ${m.steps.length}</p>

@@ -2,7 +2,7 @@ const courseCopy = {
   ai:"Разрабатывай игры и сайты с ИИ. Пробуй нейросети в работе с текстом, музыкой и видео.",
   electronics:"Собери игру на Arduino от виртуальной схемы до испытаний устройства.",
   graphics:"Работай с узлами, кривыми и точными размерами в Inkscape.",
-  modeling:"Собирай объёмные детали, проверяй размеры и посадку крышки.",
+  modeling:"Моделируй животных и собирай объёмные детали из простых фигур.",
   robotics:"Составляй алгоритмы движения и проверяй маршрут на препятствиях."
 };
 const learningModules = {
@@ -12,6 +12,7 @@ const learningModules = {
   devices:{course:"electronics",name:"Arduino и устройства",film:"electronics"},
   plans:{course:"graphics",name:"Чертежи в Inkscape",film:"drafting"},
   vectors:{course:"graphics",name:"Векторная графика",film:"graphics"},
+  safari:{course:"modeling",name:"Моделирование сафари-парка",film:"drafting"},
   solids:{course:"modeling",name:"Модели из простых тел",film:"drafting"},
   commands:{course:"robotics",name:"Движение и команды",film:"robotics"}
 };
