@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эффект для обложки портфолио</title>
+  <style>
+    body {
+      margin: 0;
+      background: #faf9f5;
+      color: #201f1b;
+      font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    main {
+      max-inline-size: 58rem;
+      margin-inline: auto;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+    h1 {
+      margin: 0 0 .65rem;
+      font-size: clamp(1.75rem, 1.15rem + 3vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    p { margin: 0 0 1.25rem; max-inline-size: 62ch; text-wrap: pretty; }
+    [role="status"]:empty { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Эффект для обложки портфолио</h1>
+    <p>Запусти поворот и нажми «Сбросить» до конца движения.</p>
+    <p id="preview-status" role="status">Загружаем 3D-обложку…</p>
+    <portfolio-cover></portfolio-cover>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

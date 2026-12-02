@@ -145,7 +145,6 @@ function stepPanel(item,index) {
     ${check && !(last && lessonSubmission(material)===check)?`<div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>`:""}
     ${reading && last?`<section class="full-only lesson-reading"><h3>Попробуй сам</h3><p>${reading[2]}</p></section>`:""}
     </div>
-    ${entry==="portfolio" ? portfolioExample(index) : ""}
     ${guide && entry==="instructions"?`<figure class="full-only route-sketch">${routeSketch(index)}</figure>`:""}
   </section>`;
 }
@@ -154,6 +153,19 @@ function lessonSubmission(material) {
   if(material.type!=="Урок") return "";
   const check=material.steps.at(-1)[2];
   return material.submission || (/^(Покажи|Сохрани|Представь)\s/.test(check) ? check : "Покажи результат и объясни, как ты его проверил.");
+}
+
+async function copyLessonPrompt(button) {
+  const field = button.parentElement.previousElementSibling;
+  const status = button.parentNode.querySelector('[role="status"]');
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent = "Скопировано";
+  } catch {
+    field.focus();
+    field.select();
+    status.textContent = "Текст выделен. Нажми Ctrl+C.";
+  }
 }
 
 function lesson(id,title,nav) {
@@ -170,7 +182,7 @@ function lesson(id,title,nav) {
   const stops = workshop ? "" : `<p class="step-count"></p><nav aria-label="Шаги задания">${m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}">${i+1}</a>`).join("")}</nav>`;
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
     m.image ? '<figure>'+pic(id)+credit(id)+'</figure>' : '';
-  return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${workshop && id==="portfolio" ? " portfolio-lesson" : ""}${fullLesson?" full-view":""}">${nav}
+  return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${fullLesson?" full-view":""}">${nav}
     <header class="exercise-title">${title}
       ${m.goal ? '<p class="lesson-goal"><strong>Цель урока</strong> '+m.goal+'</p>' : ''}
       ${m.intro && !workshop?`<p class="lesson-intro">${m.intro}</p>`:""}
@@ -362,7 +374,6 @@ main.addEventListener("click",event=>{
   const button=event.target.closest("button");
   if(!button) return;
   if(button.hasAttribute("data-copy-prompt")) copyLessonPrompt(button);
-  if(button.hasAttribute("data-proof-toggle")) togglePortfolioWorks(button);
   if(button.hasAttribute("data-run")) runRobot(button);
   if(button.dataset.preview) {
     previewId=button.dataset.preview;
