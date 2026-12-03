@@ -195,7 +195,7 @@ function lesson(id,title,nav) {
   const stepActions=`<nav class="step-actions" aria-label="Переход между шагами">${portfolioLayout?`${stepControls}${sideSteps}`:`${back}${stepControls}${advance}`}</nav>`;
   const previousHref = previous ? lessonLink(previous,fullLesson) : "";
   const previousButton = previous ? `<a class="portfolio-previous-lesson" href="${previousHref}">Предыдущий урок</a>` : "";
-  const stepBottom = portfolioLayout ? `<div class="portfolio-step-buttons">${back}${advance}${previousButton}</div>` : `<div class="step-bottom">${advance}</div>`;
+  const stepBottom = portfolioLayout ? `<div class="portfolio-step-buttons">${advance}${back}${previousButton}</div>` : `<div class="step-bottom">${advance}</div>`;
   const previousLink = previous && !portfolioLayout ? `<p class="lesson-previous"><a href="${previousHref}">Предыдущий урок «${catalog[previous].title}»</a></p>` : "";
   const stops = workshop ? "" : `<p class="step-count"></p><nav aria-label="Шаги задания">${m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}">${i+1}</a>`).join("")}</nav>`;
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
@@ -322,12 +322,7 @@ function updateStepLinks() {
     next.textContent = last && following && portfolioButtons ? "Следующий урок" : advanceLabel;
     if(last && following && !portfolioButtons) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
     else next.removeAttribute("aria-label");
-    if (portfolioButtons) {
-      next.hidden = fullLesson;
-      portfolioButtons.classList.toggle("stacked",step===0 || last || fullLesson);
-      if (last) portfolioButtons.prepend(next);
-      else portfolioButtons.insertBefore(back,next);
-    }
+    if (portfolioButtons) next.hidden = fullLesson;
   }
   if(end) {
     end.hidden = !(last || fullLesson);
