@@ -244,3 +244,47 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
   :root:has([data-edition="workshop"] .exercise:not(.full-view) .step-controls [data-view="full"]) { scroll-padding-block-start: calc(5.25rem + env(safe-area-inset-top, 0px)); }
 }
 @media(max-width:700px){.reading-toc ol { columns:1; }.exercise.full-view .step-panel { padding-block:1rem; }}
+
+.portfolio-step-list, .portfolio-lesson-examples { display: none; }
+@media (min-width: 75rem) {
+  [data-edition="workshop"] .portfolio-layout-lesson {
+    display: grid;
+    grid-template-columns: minmax(11rem, .7fr) minmax(0, 2.2fr) minmax(17rem, 1fr);
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+    align-items: start;
+    max-width: 92rem;
+  }
+  .portfolio-layout-lesson > :is(.learn-crumbs, .exercise-title, .portfolio-lesson-content) { grid-column: 2; }
+  .portfolio-lesson-content { grid-row: 3; min-width: 0; }
+  [data-edition="workshop"] .portfolio-lesson-content .exercise-body,
+  .portfolio-layout-lesson.full-view .step-panel:first-child { padding-block-start: 0; }
+  [data-edition="workshop"] .portfolio-layout-lesson:not(.full-view) > .step-actions,
+  .portfolio-layout-lesson > .reading-toc {
+    grid-area: 3 / 1;
+    position: sticky;
+    top: 1rem;
+    margin: 0;
+    padding: .65rem 0;
+    border-block: 1px solid var(--rule);
+  }
+  [data-edition="workshop"] .portfolio-layout-lesson:not(.full-view) > .step-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .portfolio-layout-lesson .step-actions :is(.back, .action) { margin: 0; text-align: center; }
+  .portfolio-layout-lesson .step-actions .back[aria-disabled],
+  .portfolio-layout-lesson :is(.step-picker, .step-task > .lesson-figure) { display: none; }
+  .portfolio-layout-lesson .step-controls { justify-content: start; }
+  .portfolio-layout-lesson .reading-toc ol { columns: 1; }
+  .portfolio-step-list { display: block; margin: 0 0 .65rem; padding-inline-start: 1.4rem; }
+  .portfolio-step-list a { display: block; padding-block: .4rem; line-height: 1.4; }
+  .portfolio-step-list a[aria-current="step"] { font-weight: 700; }
+  .portfolio-lesson-examples { display: block; grid-area: 3 / 3; }
+  .portfolio-layout-lesson .portfolio-lesson-examples .lesson-figure { margin: 0; }
+  .portfolio-lesson-examples .lesson-figure-pair { grid-template-columns: 1fr; }
+  :root:has([data-edition="workshop"] .portfolio-layout-lesson:not(.full-view)) { scroll-padding-block-start: 1rem; }
+}
+@media (min-width: 75rem) and (min-height: 43rem) {
+  .portfolio-lesson-examples { position: sticky; top: 1rem; }
+}
