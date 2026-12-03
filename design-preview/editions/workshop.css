@@ -297,7 +297,7 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
     overflow-y: auto;
     z-index: 2;
     padding: .65rem .25rem;
-    border-block: 1px solid var(--rule);
+    border-block: 0;
     background: var(--paper);
   }
   .portfolio-lesson-modes { margin-block-end: 1.15rem; }
