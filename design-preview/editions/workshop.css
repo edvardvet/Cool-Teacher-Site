@@ -249,7 +249,7 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
 .portfolio-lesson-navigation { padding-block: .35rem; }
 .portfolio-layout-lesson:not(.full-view) > .portfolio-lesson-navigation {
   position: sticky;
-  top: var(--portfolio-navigation-top, env(safe-area-inset-top, 0px));
+  top: env(safe-area-inset-top, 0px);
   z-index: 2;
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
@@ -265,7 +265,7 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
 }
 .portfolio-lesson-modes .lesson-view { border-radius: .35rem; color: var(--ink); text-decoration: none; }
 .portfolio-lesson-modes .lesson-view:hover { text-decoration: underline; }
-.portfolio-lesson-modes .lesson-view[aria-current] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.portfolio-lesson-modes .lesson-view[aria-current] { background: var(--orange); font-weight: 700; }
 .portfolio-lesson-navigation .step-actions { margin: 0; grid-template-columns: 1fr; gap: 0; }
 .portfolio-step-buttons { display: flex; flex-direction: column; gap: .5rem; width: min(100%, 22rem); margin-inline: auto; }
 .reading-toc > .portfolio-step-buttons { margin-block-start: 1.15rem; }
@@ -275,23 +275,30 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
 :root:has([data-edition="workshop"] .portfolio-layout-lesson:not(.full-view)) { scroll-padding-block-start: calc(7.5rem + env(safe-area-inset-top, 0px)); }
 @media (min-width: 75rem) {
   [data-edition="workshop"] .portfolio-layout-lesson {
+    --portfolio-navigation-width: clamp(11rem, 14.7vw, 15rem);
     display: grid;
-    grid-template-columns: minmax(11rem, .7fr) minmax(0, 2.2fr) minmax(17rem, 1fr);
+    grid-template-columns: var(--portfolio-navigation-width) minmax(0, 2.2fr) minmax(17rem, 1fr);
     column-gap: clamp(1.25rem, 2vw, 2rem);
     align-items: start;
     max-width: 92rem;
+    overflow-anchor: none;
   }
   .portfolio-layout-lesson > :is(.learn-crumbs, .exercise-title, .portfolio-lesson-content) { grid-column: 2; }
   .portfolio-lesson-content { grid-row: 3; min-width: 0; }
   [data-edition="workshop"] .portfolio-lesson-content .exercise-body,
   .portfolio-layout-lesson.full-view .step-panel:first-child { padding-block-start: 0; }
-  .portfolio-lesson-navigation {
-    --portfolio-navigation-top: 1rem;
-    grid-area: 3 / 1;
-    position: sticky;
+  [data-edition="workshop"] .portfolio-layout-lesson > .portfolio-lesson-navigation {
+    --portfolio-navigation-top: 5.75rem;
+    position: fixed;
     top: var(--portfolio-navigation-top);
-    padding: .65rem 0;
+    justify-self: start;
+    width: var(--portfolio-navigation-width);
+    max-height: calc(100dvh - var(--portfolio-navigation-top) - 1rem);
+    overflow-y: auto;
+    z-index: 2;
+    padding: .65rem .25rem;
     border-block: 1px solid var(--rule);
+    background: var(--paper);
   }
   .portfolio-lesson-modes { margin-block-end: 1.15rem; }
   .portfolio-layout-lesson :is(.step-controls, .step-task > .lesson-figure) { display: none; }

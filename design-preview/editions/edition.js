@@ -274,8 +274,10 @@ function showStep(previous,modeChanged=false) {
     }
   }
   incoming.querySelector("h2").focus({preventScroll:true});
+  const portfolioNavigation = main.querySelector(".portfolio-lesson-navigation");
+  if (portfolioNavigation && portfolioWideLayout.matches && !fullLesson && !modeChanged) return;
   const panelBounds = incoming.getBoundingClientRect();
-  const actions = main.querySelector(".portfolio-lesson-navigation, .step-actions").getBoundingClientRect();
+  const actions = (portfolioNavigation || main.querySelector(".step-actions")).getBoundingClientRect();
   const visibleTop = actions.right > panelBounds.left ? actions.bottom : 0;
   if (fullLesson || (edition==="workshop" && (panelBounds.top < visibleTop || panelBounds.top >= innerHeight))) {
     incoming.scrollIntoView({block:"start"});
