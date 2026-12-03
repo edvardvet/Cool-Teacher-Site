@@ -288,12 +288,12 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
   [data-edition="workshop"] .portfolio-lesson-content .exercise-body,
   .portfolio-layout-lesson.full-view .step-panel:first-child { padding-block-start: 0; }
   [data-edition="workshop"] .portfolio-layout-lesson > .portfolio-lesson-navigation {
-    --portfolio-navigation-top: 5.75rem;
     position: fixed;
-    top: var(--portfolio-navigation-top);
+    top: 50%;
+    translate: 0 -50%;
     justify-self: start;
     width: var(--portfolio-navigation-width);
-    max-height: calc(100dvh - var(--portfolio-navigation-top) - 1rem);
+    max-height: calc(100dvh - 2rem);
     overflow-y: auto;
     z-index: 2;
     padding: .65rem .25rem;
