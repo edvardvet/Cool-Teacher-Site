@@ -4,6 +4,7 @@ const types = {articles:"Статья",practices:"Практика",lessons:"У�
 const keys = Object.keys(catalog);
 const main = document.getElementById("main");
 const welcome = main.querySelector(".welcome");
+const portfolioWideLayout = matchMedia("(min-width: 75rem)");
 let edition, page, entry, step, cover=0;
 let activeModule;
 let fullLesson=false;
@@ -184,11 +185,13 @@ function lesson(id,title,nav) {
   const previous=m.previousLesson;
   const submission=lessonSubmission(m);
   const picker = workshop ? `<label class="step-picker"><span class="step-count" aria-hidden="true"></span><select aria-label="Выбрать шаг">${m.steps.map(([name],i)=>`<option value="${i+1}">${i+1}. ${name}</option>`).join("")}</select></label>` : "";
+  const back = '<a class="back">Назад</a>';
   const advance = '<a class="action" data-step-next></a>';
   const stepControls = workshop ? `<div class="step-controls">${picker}${guided?`<a class="lesson-view" data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>`:""}</div>` : "";
   const stepList = full => m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,full)}">${name}</a></li>`).join("");
   const sideSteps = portfolioLayout ? `<ol class="portfolio-step-list">${stepList(false)}</ol>` : "";
-  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами"><a class="back">Назад</a>${stepControls}${sideSteps}${advance}</nav>`;
+  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами">${portfolioLayout?`${stepControls}${sideSteps}`:`${back}${stepControls}${advance}`}</nav>`;
+  const stepBottom = portfolioLayout ? `<div class="step-bottom portfolio-step-buttons">${back}${advance}</div>` : `<div class="step-bottom">${advance}</div>`;
   const previousLink = previous ? `<p class="lesson-previous"><a href="${lessonLink(previous,fullLesson)}">Предыдущий урок «${catalog[previous].title}»</a></p>` : "";
   const stops = workshop ? "" : `<p class="step-count"></p><nav aria-label="Шаги задания">${m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}">${i+1}</a>`).join("")}</nav>`;
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
@@ -215,10 +218,19 @@ function lesson(id,title,nav) {
         </section>`:""}
       </div>
     </div>${workshop && id==="instructions" ? robotDemo() : ""}
-    ${workshop?`<div class="step-bottom">${advance}</div>`:""}
+    ${workshop?stepBottom:""}
     ${previousLink}
     ${portfolioLayout?`</div><aside class="portfolio-lesson-examples" aria-label="Примеры карточек">${lessonIllustration(id,0)}</aside>`:""}
   </article>`;
+}
+
+function placePortfolioStepButtons() {
+  const buttons = main.querySelector(".portfolio-step-buttons");
+  if (!buttons) return;
+  const focused = document.activeElement;
+  if (portfolioWideLayout.matches) main.querySelector(".step-actions").append(buttons);
+  else main.querySelector(".portfolio-lesson-content > .exercise-body").after(buttons);
+  if (buttons.contains(focused)) focused.focus({preventScroll:true});
 }
 
 function showStep(previous,modeChanged=false) {
@@ -266,7 +278,8 @@ function updateStepLinks() {
   for(const link of main.querySelectorAll("a[data-view]")) {
     link.href=stepRoute(entry,step+1,link.dataset.view==="full");
   }
-  const back = main.querySelector(".step-actions .back");
+  const back = main.querySelector(".step-actions .back, .portfolio-step-buttons .back");
+  const portfolioLayout = back.parentElement.classList.contains("portfolio-step-buttons");
   const lesson = catalog[entry];
   const picker = main.querySelector(".step-picker select");
   main.querySelector(".step-count").textContent = `Шаг ${step+1} из ${lesson.steps.length}`;
@@ -281,7 +294,7 @@ function updateStepLinks() {
   const end = main.querySelector(".lesson-end");
   const returnHref = activeModule ? route("module",activeModule) : edition==="workshop" ? route("browse","all") : route();
   const endLabel = following ? `Следующий урок «${catalog[following].title}»` : activeModule ? "К модулю" : "К материалам";
-  back.hidden = !picker && step === 0;
+  back.hidden = step === 0 && (!picker || portfolioLayout);
   if(step>0) {
     back.href = stepRoute(entry,step);
     back.removeAttribute("aria-disabled");
@@ -293,8 +306,8 @@ function updateStepLinks() {
   const advanceLabel = last && !following ? endLabel : picker ? "Дальше" : last ? "Следующий урок" : "Следующий шаг";
   for(const next of main.querySelectorAll("[data-step-next]")) {
     next.href = advanceHref;
-    next.textContent = advanceLabel;
-    if(last && following) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
+    next.textContent = last && portfolioLayout ? endLabel : advanceLabel;
+    if(last && following && !portfolioLayout) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
     else next.removeAttribute("aria-label");
   }
   if(end) {
@@ -370,6 +383,7 @@ function render() {
   const homeViews = {journal, library, culture, workshop:courseHome};
   const views={read:()=>reading(entry),browse:()=>browsed(n),project:()=>projectPage(entry),course:()=>coursePage(entry),module:()=>modulePage(entry),home:homeViews[edition],welcome:()=>welcome.outerHTML};
   main.innerHTML=views[page]();
+  placePortfolioStepButtons();
   watchPromptFields(main);
   setupScenes(main);
   courseFilms.mount(main);
@@ -380,13 +394,14 @@ function render() {
   const titles={course:directions[entry]?.name,module:learningModules[entry]?.name,read:catalog[entry]?.title,project:projects[entry]?.name,browse:formats[entry],home:edition==="workshop"?"Курсы":editions[edition],welcome:"Информатика и проекты"};
   document.title=titles[page]+" · Крутой учитель";
 }
+portfolioWideLayout.addEventListener("change",placePortfolioStepButtons);
 main.addEventListener("change",event=>{
   if(!event.target.matches(".step-picker select")) return;
   keyboardStep = true;
   location.hash = stepRoute(entry,event.target.value);
 });
 main.addEventListener("click",event=>{
-  if (event.target.closest(".step-actions .back, [data-step-next], .progress nav a, .portfolio-step-list a")) keyboardStep = event.detail === 0;
+  if (event.target.closest(".step-actions .back, .portfolio-step-buttons .back, [data-step-next], .progress nav a, .portfolio-step-list a")) keyboardStep = event.detail === 0;
   const button=event.target.closest("button");
   if(!button) return;
   if(button.hasAttribute("data-copy-prompt")) copyLessonPrompt(button);
