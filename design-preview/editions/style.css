@@ -104,10 +104,14 @@ figcaption{margin-top:8px;font-size:.82rem;color:inherit;line-height:1.35}
 .step-panel[inert]{visibility:hidden;pointer-events:none}
 .step-panel h2{font:normal clamp(1.85rem,3vw,3rem)/1.1 var(--display);letter-spacing:-.035em;margin:0;text-align:left;text-wrap:balance}
 .step-panel h2:focus-visible{outline:2px solid currentColor;outline-offset:0}
-.instruction,.check p,.prose p{max-width:65ch;text-wrap:pretty}
-.instruction{font-size:clamp(1.05rem,1rem + .28vw,1.24rem);margin-top:.85rem}
+.lesson-copy{max-width:65ch;text-wrap:pretty}
+.lesson-copy > :where(ol){margin:0;padding-inline-start:1.55em}
+.lesson-copy > * + *{margin-block-start:.7em}
+.lesson-copy li + li{margin-block-start:.55em}
+.lesson-copy :is(p,li) strong,.lesson-copy li::marker{font-weight:700}
+.instruction{font-size:clamp(1.05rem,1rem + .28vw,1.24rem);line-height:1.55;margin-top:.85rem}
 .check{border-top:1px solid var(--rule);margin:1.1rem 0 .2rem;padding-top:.65rem}
-.check strong{color:var(--accent);font-size:.9rem}
+.check > strong{color:var(--accent);font-size:.9rem}
 .step-actions{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;margin-top:1.2rem}
 .step-actions .back{justify-self:start}.step-actions .action{grid-column:2;min-width:10.5rem;text-align:center;justify-content:center;background:var(--ink);color:var(--paper);padding:.68rem 1.2rem;min-height:44px;border:0}
 [data-edition=journal] .exercise-title{border-bottom:2px solid var(--ink)}

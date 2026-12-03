@@ -53,7 +53,11 @@
 Сохрани стиль портфолио. Используй общий styles.css и относительные ссылки.</textarea>
 <div class="copy-row"><button type="button" data-copy="page-prompt">Скопировать запрос</button><span role="status"></span></div></div></section>
 <section class="lesson-step" id="motion"><h2><span class="step-index">03</span> Настрой анимацию</h2>
-<p>Выбери вариант в списке. Готовый эффект можно запустить и сравнить при 150 и 600 мс. Для своей идеи или эффекта с другого сайта заполни промпт ниже.</p>
+<p><strong>Выбери эффект</strong> в списке.</p>
+<ul>
+<li><strong>Готовый эффект:</strong> запусти его и сравни, как он выглядит при 150 и 600 мс.</li>
+<li><strong>Своя идея или эффект с другого сайта:</strong> заполни промпт ниже.</li>
+</ul>
 <div class="lab inline-lab" aria-label="Настройка анимации">
 <div class="controls"><label for="effect">Эффект</label><select id="effect"><option value="lift">Подъём карточки</option><option value="color">Смена цвета кнопки</option><option value="reveal">Появление блока</option><option value="expand">Раскрытие панели</option><option value="custom">Свой эффект</option><option value="reference">Эффект из примера</option></select>
 <label id="duration-label" for="duration">Длительность <output id="duration-value" for="duration">300 мс</output></label><input type="range" id="duration" min="100" max="900" step="50" value="300">
@@ -84,7 +88,13 @@
 <div class="copy-row"><button type="button" data-copy="reference-prompt">Скопировать запрос</button><span role="status"></span></div></div></section>
 <section class="lesson-step" id="check"><h2><span class="step-index">04</span> Проверь и исправь сайт</h2>
 <ul class="checklist"><li><label><input type="checkbox">Карточка открывает нужную работу, а «Все работы» возвращает к списку.</label></li><li><label><input type="checkbox">Страница оформлена в общем стиле. Текст читается в узком окне.</label></li><li><label><input type="checkbox">Эффект срабатывает в нужный момент. Ссылки работают и без мыши.</label></li></ul>
-<p>Если что-то не работает, запиши, на какой странице это происходит, что ты сделал, что увидел и чего ожидал. Передай уточнение ИИ и повтори то же действие в браузере.</p>
+<p>Если что-то не работает, <strong>опиши проблему</strong> в запросе к ИИ:</p>
+<ul>
+<li>На какой странице это происходит?</li>
+<li>Что ты сделал?</li>
+<li>Что ты увидел и чего ожидал?</li>
+</ul>
+<p>После исправления <strong>повтори то же действие в браузере</strong>.</p>
 <details class="inline-fix"><summary>Запрос на исправление</summary>
 <div class="inline-prompt"><label for="fix-prompt">Подставь то, что увидел при проверке</label>
 <textarea id="fix-prompt" class="prompt-text" rows="5" spellcheck="false">На странице [название], когда я [действие], происходит [что вижу].

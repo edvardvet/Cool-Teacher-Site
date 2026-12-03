@@ -120,6 +120,13 @@ function routeSketch(index) {
   return '<div class="map-grid" aria-hidden="true">'+cells.join("")+'<span></span>'+axis+'</div><figcaption><strong>Пример маршрута</strong> '+captions[index]+'</figcaption>';
 }
 
+function lessonText(content) {
+  const blocks = Array.isArray(content) ? content : [content];
+  return blocks.map(block => Array.isArray(block)
+    ? `<ol>${block.map(item => `<li>${item}</li>`).join("")}</ol>`
+    : `<p>${block}</p>`).join("");
+}
+
 function stepPanel(item,index) {
   const [heading,text,check,prompt] = item;
   const material = catalog[entry];
@@ -131,9 +138,9 @@ function stepPanel(item,index) {
   const result = entry==="tinkercad-animals" && index===0 && material.stepImages.at(-1);
   return `<section class="step-panel" data-panel="${index}"${inactive}>
     <div class="step-task"><h2 tabindex="-1">${material.visualSteps?`${index+1}. `:""}${heading}</h2>
-    ${index===0 && edition==="workshop" && material.intro?`<p class="lesson-intro">${material.intro}</p>`:""}
-    ${reading && index===0?`<section class="full-only lesson-reading"><h3>${reading[0]}</h3><p>${reading[1]}</p></section>`:""}
-    <p class="instruction">${text}</p>
+    ${index===0 && edition==="workshop" && material.intro?`<div class="lesson-intro lesson-copy">${lessonText(material.intro)}</div>`:""}
+    ${reading && index===0?`<section class="full-only lesson-reading lesson-copy"><h3>${reading[0]}</h3>${lessonText(reading[1])}</section>`:""}
+    <div class="instruction lesson-copy">${lessonText(text)}</div>
     ${result?`<figure class="lesson-figure single-example lesson-preview"><img src="${result.src}" width="${result.width}" height="${result.height}" alt="Готовый слонёнок на рабочей плоскости Tinkercad"><figcaption>Сравни с готовой моделью, когда соберёшь слонёнка. Уши, хобот и ноги соединены с фигурой, а рот и уши сохранили свой цвет.</figcaption></figure>`:""}
     ${image?`<figure class="step-picture"><img src="${image.src}" width="${image.width}" height="${image.height}" alt="${heading}" decoding="async" loading="lazy"></figure>`:""}
     ${lessonIllustration(entry,index)}
@@ -142,8 +149,8 @@ function stepPanel(item,index) {
       <div class="prompt-controls"><button type="button" data-copy-prompt>Скопировать запрос</button><span role="status"></span></div></div>`:""}
     ${guide?`<details class="full-only guide-actions" open><summary>Подробно по действиям</summary><ol>${guide.actions.map(action=>`<li>${action}</li>`).join("")}</ol></details>
       <details class="full-only guide-why" open><summary>${guide.question}</summary><p>${guide.answer}</p>${guide.example?`<p>${guide.example}</p>`:""}</details>`:""}
-    ${check && !(last && lessonSubmission(material)===check)?`<div class="check"><strong>Как проверить себя</strong><p>${check}</p></div>`:""}
-    ${reading && last?`<section class="full-only lesson-reading"><h3>Попробуй сам</h3><p>${reading[2]}</p></section>`:""}
+    ${check && !(last && lessonSubmission(material)===check)?`<div class="check lesson-copy"><strong>Как проверить себя</strong>${lessonText(check)}</div>`:""}
+    ${reading && last?`<section class="full-only lesson-reading lesson-copy"><h3>Попробуй сам</h3>${lessonText(reading[2])}</section>`:""}
     </div>
     ${guide && entry==="instructions"?`<figure class="full-only route-sketch">${routeSketch(index)}</figure>`:""}
   </section>`;
@@ -152,7 +159,8 @@ function stepPanel(item,index) {
 function lessonSubmission(material) {
   if(material.type!=="Урок") return "";
   const check=material.steps.at(-1)[2];
-  return material.submission || (/^(Покажи|Сохрани|Представь)\s/.test(check) ? check : "Покажи результат и объясни, как ты его проверил.");
+  const first = Array.isArray(check) ? check.flat()[0] : check;
+  return material.submission || (/^(?:<strong>)?(Покажи|Сохрани|Представь)\s/.test(first) ? check : "Покажи результат и объясни, как ты его проверил.");
 }
 
 async function copyLessonPrompt(button) {
@@ -185,7 +193,7 @@ function lesson(id,title,nav) {
   return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${fullLesson?" full-view":""}">${nav}
     <header class="exercise-title">${title}
       ${m.goal ? '<p class="lesson-goal"><strong>Цель урока</strong> '+m.goal+'</p>' : ''}
-      ${m.intro && !workshop?`<p class="lesson-intro">${m.intro}</p>`:""}
+      ${m.intro && !workshop?`<div class="lesson-intro lesson-copy">${lessonText(m.intro)}</div>`:""}
     </header>
     ${workshop?stepActions:""}
     ${workshop && !m.intro && !m.visualSteps ? materialScene(id) : ""}
@@ -199,7 +207,7 @@ function lesson(id,title,nav) {
         <div class="step-stage">${m.steps.map(stepPanel).join("")}</div>
         ${!workshop?stepActions:""}
         ${submission?`<section class="lesson-end" aria-labelledby="lesson-end-title" hidden>
-          <h2 id="lesson-end-title">Что показать учителю</h2><p>${submission}</p><a></a>
+          <h2 id="lesson-end-title">Что показать учителю</h2><div class="lesson-copy">${lessonText(submission)}</div><a></a>
         </section>`:""}
       </div>
     </div>${workshop && id==="instructions" ? robotDemo() : ""}
@@ -296,8 +304,8 @@ function reading(id) {
   const nav=edition==="workshop" ? learningContext(id,activeModule) : '<a class="back" href="'+route()+'">← На главную</a>';
   const meta = m.type==="Урок" ? "Тема урока" : info(id)+' · '+m.time;
   const title='<p class="meta">'+meta+'</p><h1>'+m.title+'</h1>';
-  if(m.scene && !steps) return `<article class="frame article">${nav}<header class="article-title">${title}<p class="deck">${m.dek}</p></header><div class="project-spread article-scene"><div class="prose">${m.sections.map(([h,t])=>`<section><h2>${h}</h2><p>${t}</p></section>`).join("")}</div>${workshopScene(m.scene)}</div></article>`;
-  if(!steps) return '<article class="frame article">'+nav+'<header class="article-title">'+title+'<p class="deck">'+m.dek+'</p></header><div class="essay"><figure>'+pic(id)+credit(id)+'</figure><div class="prose">'+m.sections.map(([h,t])=>'<section><h2>'+h+'</h2><p>'+t+'</p></section>').join("")+'<a class="action" href="'+route("browse","articles")+'">К статьям</a></div></div></article>';
+  if(m.scene && !steps) return `<article class="frame article">${nav}<header class="article-title">${title}<p class="deck">${m.dek}</p></header><div class="project-spread article-scene"><div class="prose">${m.sections.map(([h,t])=>`<section class="lesson-copy"><h2>${h}</h2>${lessonText(t)}</section>`).join("")}</div>${workshopScene(m.scene)}</div></article>`;
+  if(!steps) return '<article class="frame article">'+nav+'<header class="article-title">'+title+'<p class="deck">'+m.dek+'</p></header><div class="essay"><figure>'+pic(id)+credit(id)+'</figure><div class="prose">'+m.sections.map(([h,t])=>'<section class="lesson-copy"><h2>'+h+'</h2>'+lessonText(t)+'</section>').join("")+'<a class="action" href="'+route("browse","articles")+'">К статьям</a></div></div></article>';
   return lesson(id,title,nav);
 }
 function showModuleSection() {

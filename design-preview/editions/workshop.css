@@ -188,7 +188,7 @@ body[data-edition="workshop"]:has(.exercise) { --paper: #fff; --rule: #d7d7d7; }
 [data-edition="workshop"] .exercise:not(.full-view) .step-panel[inert] { position: absolute; inset: 0 0 auto; }
 :root:has([data-edition="workshop"] .exercise:not(.full-view)) { scroll-padding-block-start: calc(3.75rem + env(safe-area-inset-top, 0px)); }
 [data-edition="workshop"] .step-panel h2 { font-weight: 680; }
-[data-edition="workshop"] .check strong { color: inherit; }
+[data-edition="workshop"] .check > strong { color: inherit; }
 [data-edition="workshop"] :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .work-demo button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 @media(max-width:760px) {

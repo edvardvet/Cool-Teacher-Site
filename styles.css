@@ -249,6 +249,7 @@ body:has(main > .lesson) { --paper: #fff; --pale: #fff; --line: #d7d7d7; --dark-
 .lesson-contents a[aria-current="location"] { font-weight: 750; text-decoration-thickness: .13em; }
 .lesson-step { margin-top: 2.4rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5.5rem; }
 .lesson-step h2 { display: flex; align-items: baseline; gap: .55rem; text-wrap: balance; overflow-wrap: anywhere; }
+.lesson-step > p { max-width: 65ch; text-wrap: pretty; }
 .step-index { color: var(--blue); font: 700 .75em/1.25 Consolas, monospace; }
 .lesson-step ol, .lesson-step ul { max-width: 61ch; padding-left: 1.35rem; }
 .lesson-step li + li { margin-top: .65rem; }
