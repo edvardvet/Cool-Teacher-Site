@@ -4,7 +4,7 @@ const types = {articles:"Статья",practices:"Практика",lessons:"У�
 const keys = Object.keys(catalog);
 const main = document.getElementById("main");
 const welcome = main.querySelector(".welcome");
-const portfolioWideLayout = matchMedia("(min-width: 75rem)");
+const wideLessonLayout = matchMedia("(min-width: 75rem)");
 let edition, page, entry, step, cover=0;
 let activeModule;
 let fullLesson=false;
@@ -181,7 +181,8 @@ function lesson(id,title,nav) {
   const m = catalog[id];
   const workshop=edition==="workshop";
   const guided=workshop && hasFullLesson(id);
-  const portfolioLayout=workshop && id==="portfolio-layout";
+  const sideLayout=workshop && m.type===types.lessons;
+  const comparison=sideLayout && id==="portfolio-layout" ? lessonIllustration(id,0) : "";
   const previous=m.previousLesson;
   const submission=lessonSubmission(m);
   const picker = workshop ? `<label class="step-picker"><span class="step-count" aria-hidden="true"></span><select aria-label="Выбрать шаг">${m.steps.map(([name],i)=>`<option value="${i+1}">${i+1}. ${name}</option>`).join("")}</select></label>` : "";
@@ -189,30 +190,29 @@ function lesson(id,title,nav) {
   const advance = '<a class="action" data-step-next></a>';
   const fullModeLink = `<a class="lesson-view" data-view="full" href="${stepRoute(id,step+1,true)}">Весь урок</a>`;
   const stepModeLink = `<a class="lesson-view" data-view="steps" href="${stepRoute(id,step+1)}">По шагам</a>`;
-  const stepControls = workshop ? `<div class="step-controls">${picker}${guided && !portfolioLayout?fullModeLink:""}</div>` : "";
+  const stepControls = workshop ? `<div class="step-controls">${picker}${guided && !sideLayout?fullModeLink:""}</div>` : "";
   const stepList = full => m.steps.map(([name],i)=>`<li><a href="${stepRoute(id,i+1,full)}">${name}</a></li>`).join("");
-  const sideSteps = portfolioLayout ? `<ol class="portfolio-step-list">${stepList(false)}</ol>` : "";
-  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами">${portfolioLayout?`${stepControls}${sideSteps}`:`${back}${stepControls}${advance}`}</nav>`;
+  const stepActions=`<nav class="step-actions" aria-label="Переход между шагами">${sideLayout?`${stepControls}<ol class="lesson-step-list">${stepList(false)}</ol>`:`${back}${stepControls}${advance}`}</nav>`;
   const previousHref = previous ? lessonLink(previous,fullLesson) : "";
-  const previousButton = previous ? `<a class="portfolio-previous-lesson" href="${previousHref}">Предыдущий урок</a>` : "";
-  const stepBottom = portfolioLayout ? `<div class="portfolio-step-buttons">${advance}${back}${previousButton}</div>` : `<div class="step-bottom">${advance}</div>`;
-  const previousLink = previous && !portfolioLayout ? `<p class="lesson-previous"><a href="${previousHref}">Предыдущий урок «${catalog[previous].title}»</a></p>` : "";
+  const previousButton = previous ? `<a class="previous-lesson-button" href="${previousHref}">Предыдущий урок</a>` : "";
+  const stepBottom = sideLayout ? `<div class="lesson-step-buttons">${advance}${back}${previousButton}</div>` : `<div class="step-bottom">${advance}</div>`;
+  const previousLink = previous && !sideLayout ? `<p class="lesson-previous"><a href="${previousHref}">Предыдущий урок «${catalog[previous].title}»</a></p>` : "";
   const stops = workshop ? "" : `<p class="step-count"></p><nav aria-label="Шаги задания">${m.steps.map(([name],i)=>`<a href="${stepRoute(id,i+1)}" aria-label="Шаг ${i+1}. ${name}">${i+1}</a>`).join("")}</nav>`;
   const illustration = id === "instructions" ? '<figure class="route-sketch">'+routeSketch(step)+'</figure>' :
     m.image ? '<figure>'+pic(id)+credit(id)+'</figure>' : '';
-  return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${fullLesson?" full-view":""}${portfolioLayout?" portfolio-layout-lesson":""}">${nav}
+  return `<article class="frame exercise${m.intro || m.visualSteps?" course-lesson":""}${m.visualSteps?" picture-lesson":""}${fullLesson?" full-view":""}${sideLayout?" lesson-side-layout":""}">${nav}
     <header class="exercise-title">${title}
       ${m.goal ? '<p class="lesson-goal"><strong>Цель урока</strong> '+m.goal+'</p>' : ''}
       ${m.intro && !workshop?`<div class="lesson-intro lesson-copy">${lessonText(m.intro)}</div>`:""}
     </header>
-    ${portfolioLayout?`<div class="portfolio-lesson-navigation"><nav class="portfolio-lesson-modes" aria-label="Режим урока">${stepModeLink}${fullModeLink}</nav>`:""}
+    ${sideLayout?`<div class="lesson-navigation">${guided?`<nav class="lesson-mode-switch" aria-label="Режим урока">${stepModeLink}${fullModeLink}</nav>`:""}`:""}
     ${workshop?stepActions:""}
-    ${workshop && !m.intro && !m.visualSteps ? materialScene(id) : ""}
     ${guided?`<nav class="full-only reading-toc" aria-label="Содержание урока">
-      <div class="reading-toc-header"><h2>Содержание</h2>${portfolioLayout?"":stepModeLink}</div>
+      <div class="reading-toc-header"><h2>Содержание</h2>${sideLayout?"":stepModeLink}</div>
       <ol>${stepList(true)}</ol>
     </nav>`:""}
-    ${portfolioLayout?'</div><div class="portfolio-lesson-content">':""}
+    ${sideLayout?'</div><div class="lesson-content">':""}
+    ${workshop && !m.intro && !m.visualSteps ? materialScene(id) : ""}
     <div class="exercise-body${workshop && !illustration?" no-sidebar":""}">
       ${stops || illustration?`<aside class="progress">${stops}${illustration}</aside>`:""}
       <div class="single">
@@ -225,17 +225,18 @@ function lesson(id,title,nav) {
     </div>${workshop && id==="instructions" ? robotDemo() : ""}
     ${workshop?stepBottom:""}
     ${previousLink}
-    ${portfolioLayout?`</div><aside class="portfolio-lesson-examples" aria-label="Примеры карточек">${lessonIllustration(id,0)}</aside>`:""}
+    ${sideLayout?"</div>":""}
+    ${comparison?`<aside class="portfolio-lesson-examples" aria-label="Примеры карточек">${comparison}</aside>`:""}
   </article>`;
 }
 
-function placePortfolioStepButtons() {
-  const buttons = main.querySelector(".portfolio-step-buttons");
+function placeLessonStepButtons() {
+  const buttons = main.querySelector(".lesson-step-buttons");
   if (!buttons) return;
   const focused = document.activeElement;
   if (fullLesson) main.querySelector(".reading-toc").append(buttons);
-  else if (portfolioWideLayout.matches) main.querySelector(".step-actions").append(buttons);
-  else main.querySelector(".portfolio-lesson-content > .exercise-body").after(buttons);
+  else if (wideLessonLayout.matches) main.querySelector(".step-actions").append(buttons);
+  else main.querySelector(".lesson-content").append(buttons);
   if (buttons.contains(focused)) focused.focus({preventScroll:true});
 }
 
@@ -263,21 +264,21 @@ function showStep(previous,modeChanged=false) {
   }
   const sketch = main.querySelector(".progress .route-sketch");
   if (sketch) sketch.innerHTML = routeSketch(step);
+  if (modeChanged) main.querySelector(".exercise").classList.toggle("full-view",fullLesson);
+  if (modeChanged) placeLessonStepButtons();
   updateStepLinks();
   if (modeChanged) {
-    main.querySelector(".exercise").classList.toggle("full-view",fullLesson);
-    placePortfolioStepButtons();
     if(step===0 && step===previous) {
-      const currentMode = main.querySelector(".portfolio-lesson-modes [aria-current]");
+      const currentMode = main.querySelector(".lesson-mode-switch [aria-current]");
       (currentMode || main.querySelector(`[data-view="${fullLesson?"steps":"full"}"]`)).focus();
       return;
     }
   }
   incoming.querySelector("h2").focus({preventScroll:true});
-  const portfolioNavigation = main.querySelector(".portfolio-lesson-navigation");
-  if (portfolioNavigation && portfolioWideLayout.matches && !fullLesson && !modeChanged) return;
+  const lessonNavigation = main.querySelector(".lesson-navigation");
+  if (lessonNavigation && wideLessonLayout.matches && !fullLesson && !modeChanged) return;
   const panelBounds = incoming.getBoundingClientRect();
-  const actions = (portfolioNavigation || main.querySelector(".step-actions")).getBoundingClientRect();
+  const actions = (lessonNavigation || main.querySelector(".step-actions")).getBoundingClientRect();
   const visibleTop = actions.right > panelBounds.left ? actions.bottom : 0;
   if (fullLesson || (edition==="workshop" && (panelBounds.top < visibleTop || panelBounds.top >= innerHeight))) {
     incoming.scrollIntoView({block:"start"});
@@ -288,18 +289,18 @@ function updateStepLinks() {
   for(const link of main.querySelectorAll("a[data-view]")) {
     const opensFull = link.dataset.view==="full";
     link.href=stepRoute(entry,step+1,opensFull);
-    if (link.closest(".portfolio-lesson-modes")) {
+    if (link.closest(".lesson-mode-switch")) {
       if (opensFull===fullLesson) link.setAttribute("aria-current","true");
       else link.removeAttribute("aria-current");
     }
   }
-  const back = main.querySelector(".step-actions .back, .portfolio-step-buttons .back");
-  const portfolioButtons = back.closest(".portfolio-step-buttons");
+  const back = main.querySelector(".step-actions .back, .lesson-step-buttons .back");
+  const lessonButtons = back.closest(".lesson-step-buttons");
   const lesson = catalog[entry];
   const picker = main.querySelector(".step-picker select");
   main.querySelector(".step-count").textContent = `Шаг ${step+1} из ${lesson.steps.length}`;
   if(picker) picker.value=String(step+1);
-  const stepLinks = picker ? ".portfolio-step-list a" : ".progress nav a";
+  const stepLinks = picker ? ".lesson-step-list a" : ".progress nav a";
   main.querySelectorAll(stepLinks).forEach((a,i)=>{
     if (i===step) a.setAttribute("aria-current","step");
     else a.removeAttribute("aria-current");
@@ -309,7 +310,7 @@ function updateStepLinks() {
   const end = main.querySelector(".lesson-end");
   const returnHref = activeModule ? route("module",activeModule) : edition==="workshop" ? route("browse","all") : route();
   const endLabel = following ? `Следующий урок «${catalog[following].title}»` : activeModule ? "К модулю" : "К материалам";
-  back.hidden = (step === 0 && (!picker || portfolioButtons)) || Boolean(portfolioButtons && fullLesson);
+  back.hidden = (step === 0 && (!picker || lessonButtons)) || Boolean(lessonButtons && fullLesson);
   if(step>0) {
     back.href = stepRoute(entry,step);
     back.removeAttribute("aria-disabled");
@@ -321,10 +322,10 @@ function updateStepLinks() {
   const advanceLabel = last && !following ? endLabel : picker ? "Дальше" : last ? "Следующий урок" : "Следующий шаг";
   for(const next of main.querySelectorAll("[data-step-next]")) {
     next.href = advanceHref;
-    next.textContent = last && following && portfolioButtons ? "Следующий урок" : advanceLabel;
-    if(last && following && !portfolioButtons) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
+    next.textContent = last && following && lessonButtons ? "Следующий урок" : advanceLabel;
+    if(last && following && !lessonButtons) next.setAttribute("aria-label",picker ? `Дальше. ${endLabel}` : endLabel);
     else next.removeAttribute("aria-label");
-    if (portfolioButtons) next.hidden = fullLesson;
+    if (lessonButtons) next.hidden = fullLesson;
   }
   if(end) {
     end.hidden = !(last || fullLesson);
@@ -332,10 +333,13 @@ function updateStepLinks() {
     link.href = following ? lessonLink(following,fullLesson && hasFullLesson(following)) : returnHref;
     link.textContent = endLabel;
   }
-  const previous = main.querySelector(".lesson-previous a, .portfolio-previous-lesson");
+  const previous = main.querySelector(".lesson-previous a, .previous-lesson-button");
   if(previous) {
-    previous.href=lessonLink(lesson.previousLesson,fullLesson);
-    if (portfolioButtons) previous.hidden = step !== 0 && !fullLesson;
+    previous.href=lessonLink(lesson.previousLesson,fullLesson && hasFullLesson(lesson.previousLesson));
+    if (lessonButtons) previous.hidden = step !== 0 && !fullLesson;
+  }
+  if (lessonButtons && !fullLesson && wideLessonLayout.matches) {
+    main.querySelector(".lesson-step-list [aria-current]")?.scrollIntoView({block:"nearest"});
   }
 }
 
@@ -402,7 +406,7 @@ function render() {
   const homeViews = {journal, library, culture, workshop:courseHome};
   const views={read:()=>reading(entry),browse:()=>browsed(n),project:()=>projectPage(entry),course:()=>coursePage(entry),module:()=>modulePage(entry),home:homeViews[edition],welcome:()=>welcome.outerHTML};
   main.innerHTML=views[page]();
-  placePortfolioStepButtons();
+  placeLessonStepButtons();
   watchPromptFields(main);
   setupScenes(main);
   courseFilms.mount(main);
@@ -413,14 +417,14 @@ function render() {
   const titles={course:directions[entry]?.name,module:learningModules[entry]?.name,read:catalog[entry]?.title,project:projects[entry]?.name,browse:formats[entry],home:edition==="workshop"?"Курсы":editions[edition],welcome:"Информатика и проекты"};
   document.title=titles[page]+" · Крутой учитель";
 }
-portfolioWideLayout.addEventListener("change",placePortfolioStepButtons);
+wideLessonLayout.addEventListener("change",placeLessonStepButtons);
 main.addEventListener("change",event=>{
   if(!event.target.matches(".step-picker select")) return;
   keyboardStep = true;
   location.hash = stepRoute(entry,event.target.value);
 });
 main.addEventListener("click",event=>{
-  if (event.target.closest(".step-actions .back, .portfolio-step-buttons .back, [data-step-next], .progress nav a, .portfolio-step-list a")) keyboardStep = event.detail === 0;
+  if (event.target.closest(".step-actions .back, .lesson-step-buttons .back, [data-step-next], .progress nav a, .lesson-step-list a")) keyboardStep = event.detail === 0;
   const button=event.target.closest("button");
   if(!button) return;
   if(button.hasAttribute("data-copy-prompt")) copyLessonPrompt(button);
