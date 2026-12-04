@@ -18,14 +18,14 @@
 <p class="lesson-path"><a href="creative-ai.html">Все уроки курса «Нейросети для творчества»</a></p>
 <h1><span class="lesson-label">Тема урока</span>Модуль 4. Плакат или афиша. Замысел и материалы</h1>
 <p class="lesson-goal"><strong>Цель урока</strong> Подготовить короткий текст, главное изображение и QR-код для афиши школьного абонемента.</p>
-<p class="lesson-goal"><strong>Понадобится</strong> Данные абонемента из списка ниже, черновик и инструмент, в котором ты сможешь нарисовать или сгенерировать изображение.</p>
+<p class="lesson-goal"><strong>Понадобится</strong> Данные абонемента из списка ниже, черновик и <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer">Qwen Chat</a>.</p>
 </header>
 <nav class="lesson-contents" aria-labelledby="lesson-contents">
 <h2 id="lesson-contents">Содержание</h2>
 <ol>
 <li><a href="#idea">Выбери абонемент</a></li>
 <li><a href="#text">Подготовь текст и QR-код</a></li>
-<li><a href="#image">Подготовь главное изображение</a></li>
+<li><a href="#image">Создай иллюстрацию в Qwen</a></li>
 <li><a href="#check">Проверь и сохрани</a></li>
 </ol>
 </nav>
@@ -37,7 +37,7 @@
 <select id="affiche-program-choice">
 <optgroup label="1–2 классы"><option value="masters">Мастера и мастерские</option><option value="books">Где живет книга</option><option value="light">Свет рождает цвет</option><option value="animals">В мире животных</option></optgroup>
 <optgroup label="3–4 классы"><option value="camera">За кадром</option><option value="moscow">Удивительная Москва</option><option value="transport">Транспорт будущего</option><option value="treasure">Где прячут сокровища</option></optgroup>
-<optgroup label="5–6 классы · пока только темы"><option value="fashion">Где начинается мода</option><option value="tretyakov">Братья Третьяковы</option><option value="industry">Тайны производств</option><option value="cell">Как запрограммировать клетку</option></optgroup>
+<optgroup label="5–6 классы"><option value="fashion">Где начинается мода</option><option value="tretyakov">Братья Третьяковы</option><option value="industry">Тайны производств</option><option value="cell">Как запрограммировать клетку</option></optgroup>
 </select>
 <section class="affiche-program" data-affiche-program="masters">
 <h3>Мастера и мастерские</h3>
@@ -153,19 +153,59 @@
 </section>
 <section class="affiche-program" data-affiche-program="fashion" hidden>
 <h3>Где начинается мода</h3>
-<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Модный дом Алёны Ахмадуллиной</dd></div>
+<div><dt>6 февраля</dt><dd>Лекция и мастер-класс от Школы дефиле Андрея Макиенко</dd></div>
+<div><dt>20 марта</dt><dd>ЦУМ и Петровский пассаж</dd></div>
+<div><dt>17 апреля</dt><dd>Учебный швейный ЦЕХ</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="assets/qr/timepad-4330499.png" width="148" height="148" alt="QR-код регистрации на абонемент «Где начинается мода»">
+<div><a href="https://letovojunior.timepad.ru/event/4330499/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="assets/qr/timepad-4330499.png" download>Скачать QR-код</a></div>
+</div>
 </section>
 <section class="affiche-program" data-affiche-program="tretyakov" hidden>
 <h3>Братья Третьяковы</h3>
-<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Музей предпринимателей, меценатов и благотворителей</dd></div>
+<div><dt>6 февраля</dt><dd>Занятие и мастер-класс от Музея русского импрессионизма</dd></div>
+<div><dt>20 марта</dt><dd>Дом-музей Третьяковых и пешеходная экскурсия</dd></div>
+<div><dt>17 апреля</dt><dd>Третьяковская галерея и прогулка по Замоскворечью</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="assets/qr/timepad-4330509.png" width="148" height="148" alt="QR-код регистрации на абонемент «Братья Третьяковы»">
+<div><a href="https://letovojunior.timepad.ru/event/4330509/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="assets/qr/timepad-4330509.png" download>Скачать QR-код</a></div>
+</div>
 </section>
 <section class="affiche-program" data-affiche-program="industry" hidden>
 <h3>Тайны производств</h3>
-<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Пекарня «Хлебные традиции»</dd></div>
+<div><dt>6 февраля</dt><dd>Роботизированный завод Группы «Черкизово»</dd></div>
+<div><dt>20 марта</dt><dd>Фабрика мороженого «Чистая линия»</dd></div>
+<div><dt>17 апреля</dt><dd>Истринская сыроварня Олега Сироты</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="assets/qr/timepad-4333533.png" width="148" height="148" alt="QR-код регистрации на абонемент «Тайны производств»">
+<div><a href="https://letovojunior.timepad.ru/event/4333533/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="assets/qr/timepad-4333533.png" download>Скачать QR-код</a></div>
+</div>
 </section>
 <section class="affiche-program" data-affiche-program="cell" hidden>
 <h3>Как запрограммировать клетку</h3>
-<p>Даты, места и ссылка на регистрацию ещё не получены. Пока придумай образ и оставь место для списка выездов и QR-кода.</p>
+<dl class="affiche-trips">
+<div><dt>16 января</dt><dd>Технопарк «Сколково»</dd></div>
+<div><dt>6 февраля</dt><dd>Музей БИОТЕХ</dd></div>
+<div><dt>20 марта</dt><dd>Лаборатория компании «СимургФарм»</dd></div>
+<div><dt>17 апреля</dt><dd>Мастер-класс «Биоинженерия» от проекта Sciencely</dd></div>
+</dl>
+<div class="affiche-qr">
+<img src="assets/qr/timepad-4333519.png" width="148" height="148" alt="QR-код регистрации на абонемент «Как запрограммировать клетку»">
+<div><a href="https://letovojunior.timepad.ru/event/4333519/" target="_blank" rel="noopener noreferrer">Страница регистрации Timepad</a><br>
+<a href="assets/qr/timepad-4333519.png" download>Скачать QR-код</a></div>
+</div>
 </section>
 </div>
 </section>
@@ -174,11 +214,10 @@
 <ol>
 <li><strong>Заголовок.</strong> Перепиши название абонемента. Под ним укажи, для каких классов программа.</li>
 <li><strong>Даты и места.</strong> На каждый выезд оставь одну строку. Напиши дату и куда едем. Время на афише не указывай.</li>
-<li><strong>Запись.</strong> Скачай QR-код из карточки выбранного абонемента. Для афиши рядом с кодом подготовь подпись «Записаться в Timepad».</li>
+<li><strong>Запись.</strong> Скачай QR-код из карточки выбранного абонемента. Сохрани этот PNG отдельно от иллюстрации. На следующем уроке ты вставишь его в афишу после генерации.</li>
 </ol>
-<p>Если выбрал тему для 5–6 классов, сохрани черновик и оставь места для дат, выездов и QR-кода. Заполни их, когда получишь данные.</p>
 <div class="inline-prompt">
-<label for="poster-text">Запрос для короткого текста</label>
+<label for="poster-text">Запрос для короткого текста в обычном чате Qwen</label>
 <textarea id="poster-text" class="prompt-text" rows="8" spellcheck="false">Подготовь короткий текст афиши для родителей и школьников.
 Абонемент: [точное название]. Классы: [классы].
 Выезды: [вставь даты и места из карточки].
@@ -188,7 +227,7 @@
 </div>
 </section>
 <section class="lesson-step" id="image">
-<h2><span class="step-index">03</span> Подготовь главное изображение</h2>
+<h2><span class="step-index">03</span> Создай иллюстрацию в Qwen</h2>
 <p><strong>Выбери один образ,</strong> по которому зритель догадается о теме.</p>
 <ul>
 <li>«Где живет книга» — раскрытая книга.</li>
@@ -197,11 +236,11 @@
 </ul>
 <ol>
 <li>Реши, что зритель должен заметить первым. Выбери фон и стиль: фотография, рисунок или коллаж.</li>
-<li>Сделай рисунок сам или создай изображение с помощью ИИ. Оставь свободное место под название, список выездов и QR-код. Текст и QR-код добавишь отдельно.</li>
-<li>Посмотри на результат. Если главный предмет теряется, попроси ИИ увеличить его или упростить фон.</li>
+<li>Открой <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer">Qwen Chat</a> и выбери «Генерация изображений» (Image Generation). Заполни шаблон ниже и отправь его.</li>
+<li>Посмотри, заметен ли главный предмет и осталось ли место под надписи и QR-код. Если фон слишком пёстрый, уточни запрос. Скачай выбранную иллюстрацию.</li>
 </ol>
 <div class="inline-prompt">
-<label for="poster-image">Запрос для главного изображения</label>
+<label for="poster-image">Запрос для генерации иллюстрации в Qwen</label>
 <textarea id="poster-image" class="prompt-text" rows="7" spellcheck="false">Создай вертикальную иллюстрацию для афиши абонемента «[название]».
 Главный объект: [что зритель заметит первым].
 Стиль и настроение: [твои решения]. Фон: [какой].
@@ -216,7 +255,6 @@
 <li><label><input type="checkbox">Я навёл камеру телефона на QR-код и сверил адрес с кнопкой Timepad в карточке.</label></li>
 <li><label><input type="checkbox">Иллюстрация подходит программе, а на афише хватит места для текста и кода.</label></li>
 </ul>
-<p>Если готовишь черновик для 5–6 классов, отметь, каких данных ещё не хватает.</p>
 </section>
 <section class="lesson-end" aria-labelledby="lesson-end-title">
 <h2 id="lesson-end-title">Что показать учителю</h2>
